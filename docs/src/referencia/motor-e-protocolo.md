@@ -10,9 +10,10 @@ Você pode chamar o motor via `beremiz` (quando instalado via npm), `npx @diasga
 | --- | --- |
 | `new [pasta] [--agent <id>] [--force]` | Cria um workspace limpo de estudos a partir do scaffold embutido (sem `engine/`) e configura o adaptador do agente |
 | `setup-agent <id>` | Adiciona o adaptador fino do agente escolhido (`opencode`, `claude`, `cursor`, `copilot`, `padrao`, `todos`) no workspace atual |
+| `update [--dry-run]` | Atualiza arquivos da plataforma (`AGENTS.md`, skills, agentes, currículo, packs e scripts) preservando `trilhas/`, `estado.json` e `armadilhas.json` |
 | `doctor --lang <id> [--json]` | Valida se o compilador/runtime do Language Pack está instalado |
 | `init --lang <id> [--json]` | Materializa `trilhas/<id>/` e inicializa `.beremiz/estado.json` + `PROGRESSO.md` |
-| `run [--lang <id>] [--file <path>] [--modulo <id>] [--json]` | Compila/valida, executa testes, calcula CCN, aplica lint AST e observa escala |
+| `run [arquivo] [--lang <id>] [--file <path>] [--modulo <id>] [--json]` | Compila/valida, executa testes, calcula CCN, aplica lint AST e observa escala (aceita qualquer exercício anterior) |
 | `ccn --file <path> --gramatica <g> --methods <m1,m2> --limit <n>` | Mede CCN isoladamente em qualquer arquivo |
 | `status [--json]` | Verifica consistência entre `estado.json`, arquivos no disco e branch Git atual |
 | `sync-progresso` | Regenera `PROGRESSO.md` a partir de `.beremiz/estado.json` |

@@ -19,9 +19,10 @@ Depois, abra a pasta no seu editor (VS Code, Cursor, Neovim...) junto com seu ag
 
 - `beremiz new [pasta] [--agent <id>]` — cria um workspace limpo de estudos do Beremiz e configura o adaptador do agente.
 - `beremiz setup-agent <id>` — adiciona ou troca o adaptador de agente (`opencode`, `claude`, `cursor`, `copilot`, `padrao`, `todos`) no workspace atual.
+- `beremiz update [--dry-run]` — atualiza arquivos da plataforma no workspace preservando `trilhas/`, `estado.json` e `armadilhas.json`.
 - `beremiz doctor --lang <id>` — verifica o runtime/compilador da linguagem escolhida.
 - `beremiz init --lang <id>` — materializa `trilhas/<id>/` e inicializa `.beremiz/estado.json`.
-- `beremiz run [--file <arquivo>] [--json]` — valida compilação/tipos, executa testes, calcula CCN (`tree-sitter` ou heurístico), aplica lint pedagógico e observa escala Big-O (não bloqueante).
+- `beremiz run [arquivo] [--file <arquivo>] [--json]` — valida compilação/tipos, executa testes, calcula CCN (`tree-sitter` ou heurístico), aplica lint pedagógico e observa escala Big-O (não bloqueante).
 - `beremiz status [--json]` — verifica consistência entre progresso, disco e branch Git.
 - `beremiz sync-progresso` — sincroniza `PROGRESSO.md` a partir de `.beremiz/estado.json`.
 
