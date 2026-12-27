@@ -11,7 +11,7 @@
   },
   "check": {
     "comando": "g++",
-    "args": ["-std=c++20", "-O2", "-Wall", "-Wextra", "-I{trilha_dir}/include", "{file}", "-o", "{temp_bin}"]
+    "args": ["-std=c++20", "-O2", "-Wall", "-Wextra", "-I{trilha_dir}/include", "-I{trilha_dir}", "{file}", "-o", "{temp_bin}"]
   },
   "run": {
     "comando": "{temp_bin}",
@@ -21,6 +21,8 @@
   "convencoes": {
     "arquivo_exercicio": "exercicio_{nn}.cpp",
     "arquivo_vida_real": "pratica_{nn}.cpp",
+    "arquivo_teste": "test_exercicio_{nn}.cpp",
+    "arquivo_teste_vida_real": "test_pratica_{nn}.cpp",
     "estilo_comentario": "bloco_cpp"
   },
   "restricoes_ast": {

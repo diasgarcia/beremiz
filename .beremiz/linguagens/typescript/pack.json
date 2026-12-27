@@ -18,6 +18,8 @@
   "convencoes": {
     "arquivo_exercicio": "Exercicio{NN}.ts",
     "arquivo_vida_real": "Pratica{NN}.ts",
+    "arquivo_teste": "Exercicio{NN}.test.ts",
+    "arquivo_teste_vida_real": "Pratica{NN}.test.ts",
     "estilo_comentario": "jsdoc_texto_simples"
   },
   "restricoes_ast": {

@@ -32,7 +32,7 @@ Cada linguagem no Beremiz segue um contrato declarativo único — seja um **Pac
   },
   "check": {
     "comando": "python",
-    "args": ["-m", "py_compile", "{file}"]
+    "args": ["-m", "py_compile", "{solution_file}", "{file}"]
   },
   "run": {
     "comando": "python",
@@ -45,6 +45,8 @@ Cada linguagem no Beremiz segue um contrato declarativo único — seja um **Pac
   "convencoes": {
     "arquivo_exercicio": "exercicio_{nn}.py",
     "arquivo_vida_real": "pratica_{nn}.py",
+    "arquivo_teste": "test_exercicio_{nn}.py",
+    "arquivo_teste_vida_real": "test_pratica_{nn}.py",
     "estilo_comentario": "docstring_python"
   },
   "restricoes_ast": {
@@ -61,13 +63,16 @@ Cada linguagem no Beremiz segue um contrato declarativo único — seja um **Pac
 ```
 
 ### Placeholders suportados em `check` e `run`
-- `{file}`: caminho absoluto do arquivo do exercício.
-- `{file_rel}`: caminho relativo à raiz da trilha (`trilhas/<id>/`).
-- `{file_stem}`: nome do arquivo sem extensão.
-- `{file_dir}`: diretório onde está o arquivo do exercício.
+- `{file}`: caminho absoluto do arquivo executado (o arquivo de teste em `testes/` / `src/test/java/`, ou o próprio arquivo de exercício no modo legado de arquivo único).
+- `{file_rel}`: caminho de `{file}` relativo à raiz da trilha (`trilhas/<id>/`).
+- `{solution_file}`: caminho absoluto do arquivo de solução do aluno (em `exercicios/`, `vida_real/` ou `src/main/java/`; coincide com `{file}` no modo arquivo único).
+- `{solution_rel}`: caminho de `{solution_file}` relativo à raiz da trilha.
+- `{file_stem}`: nome de `{file}` sem extensão.
+- `{file_dir}`: diretório onde está `{file}`.
 - `{trilha_dir}`: diretório raiz da trilha (`trilhas/<id>`).
 - `{root_dir}`: diretório raiz do repositório Beremiz.
-- `{java_class}`: nome qualificado de classe Java derivado de `src/main/java/...` (útil para Java/Maven).
+- `{path_sep}`: separador de caminhos do sistema operacional (`;` no Windows, `:` no Linux/macOS — útil para `-sourcepath` / `-cp` em Java).
+- `{java_class}`: nome qualificado de classe Java derivado de `src/main/java/...` ou `src/test/java/...`.
 - `{temp_bin}`: caminho de binário temporário gerenciado pelo motor (útil para linguagens compiladas como C++, C, Rust, Zig).
 
 ---
