@@ -101,10 +101,12 @@ Use sempre o launcher do sistema operacional (nunca chame compiladores soltos pu
 Comandos disponíveis do motor:
 - `doctor --lang <id> [--json]` — valida runtime/compilador da linguagem.
 - `init --lang <id>` — materializa `trilhas/<id>/` e inicializa a trilha em `estado.json`.
-- `run [--file <caminho>] [--json]` — valida compilação/tipos, executa testes, calcula CCN, aplica lint pedagógico (em `modo: "fundamentos"`), observa escala Big-O (não-bloqueante) e exibe tabela unificada ou JSON.
+- `run [arquivo] [--file <caminho>] [--json]` — valida compilação/tipos, executa testes, calcula CCN, aplica lint pedagógico (em `modo: "fundamentos"`), observa escala Big-O (não-bloqueante) e exibe tabela unificada ou JSON. Passando um caminho (posicional ou `--file`), executa qualquer exercício específico (inclusive anteriores).
 - `ccn --file <caminho> --methods <m1,m2> --limit <n> [--json]` — mede CCN isoladamente.
 - `status [--json]` — checa consistência entre `estado.json`, arquivos no disco e branch Git.
 - `sync-progresso` — regenera `PROGRESSO.md` a partir de `.beremiz/estado.json`.
+- `setup-agent <id>` — adiciona ou troca o adaptador de agente (`opencode`, `claude`, `cursor`, `copilot`, `padrao`, `todos`).
+- `update [--dry-run]` — atualiza arquivos da plataforma no workspace preservando `trilhas/`, `estado.json`, `armadilhas.json` e `linguagens-locais/`.
 
 ---
 

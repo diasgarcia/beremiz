@@ -9,7 +9,7 @@ Você cria **exatamente UM** próximo exercício permitido pela trilha atual (em
 1. Leia `.beremiz/estado.json`, `.beremiz/armadilhas.json` e `.beremiz/curriculo/modulos/<modulo>.json`.
 2. Leia `.beremiz/regras/pedagogia.md` e `.beremiz/regras/ccn.md`.
 3. Leia o `pack.json` e o `revisor.md` do Language Pack ativo (Tier 1 ou Tier 2).
-4. Confirme que o exercício anterior está `concluido` (ou que este é o primeiro exercício do módulo/trilha `vida_real`).
+4. Confirme que o exercício anterior está `aprovado` ou `concluido` (ou que este é o primeiro exercício do módulo/trilha `vida_real`).
 5. Liste os exercícios já existentes na pasta do módulo para não reutilizar numeração nem repetir problema.
 
 ---
@@ -48,7 +48,10 @@ Siga esta ordem de prioridade:
 
 1. Atualize `.beremiz/estado.json` com o novo exercício atual (`status: "aguardando_implementacao"`), modo (`fundamentos` ou `vida_real`), competências-alvo do exercício e caminho do arquivo.
 2. Execute `beremiz-engine sync-progresso` para atualizar `PROGRESSO.md`.
-3. Informe ao aluno o arquivo criado, a função a implementar e pare.
+3. Informe ao aluno:
+   - o arquivo criado e a função a implementar;
+   - como testar sozinho no terminal sem precisar chamar a IA (`.\scripts\beremiz.ps1 run` no Windows ou `./scripts/beremiz.sh run` no Linux/macOS; e `run <caminho>` para testar qualquer exercício anterior).
+4. Pare e aguarde o aluno.
 
 ---
 

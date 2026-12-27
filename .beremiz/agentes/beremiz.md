@@ -43,16 +43,15 @@ Quando o aluno disser *"terminei"*, *"revisa"*, *"pode olhar"* ou acionar a skil
 2. **Revisão pedagógica (`revisor`):** com compilação e testes aprovados, execute o fluxo de `.beremiz/agentes/revisor.md`.
    - Se houver observação empírica de `ESCALA` (ex.: possível `O(n²)` quando o esperado era `O(n)`) ou `CCN ALERTA`: **não bloqueie** se o aluno cumprir a correção; cite a observação claramente e pergunte se ele quer tentar otimizar agora ou avançar.
    - Se o `revisor` retornar `REVISAO: AJUSTES NECESSARIOS` (bug lógico, restrição pedagógica violada no modo `fundamentos`, erro de caso extremo não testado): explique o problema, dê uma dica nível 1 e aguarde.
-3. **Aprovação e próximo passo:**
+3. **Aprovação (sem avançar automaticamente):**
    - Somente com `COMPILACAO/TIPOS: APROVADA`, `TESTES: APROVADOS` e `REVISAO: APROVADA`:
-     1. Atualize `.beremiz/estado.json` marcando o exercício atual como concluído, atualizando as competências e casos extremos dominados (salvo se usou dica Nível 5 — nesse caso mantenha a competência marcada para reforço) e registrando no histórico.
-     2. Verifique se **todas as competências e Bosses do módulo atual** foram concluídos:
-        - **Se ainda há competências, reforços ou Bosses pendentes:** acione `criador-exercicio` para gerar **exatamente 1** próximo exercício.
-        - **Se o módulo acabou de ser concluído (modo `fundamentos`):** marque o módulo como concluído, sincronize `PROGRESSO.md` e **pergunte explicitamente** ao aluno se ele quer:
-          - (a) fazer a etapa opcional de **Vida Real** deste módulo (`trilhas/<lang>/vida_real/<modulo>/`, liberando métodos prontos da biblioteca padrão), ou
-          - (b) avançar direto para o próximo módulo.
-     3. Execute `beremiz-engine sync-progresso`.
-     4. Informe o próximo passo e **pare** aguardando o aluno.
+     1. Atualize `.beremiz/estado.json` marcando o exercício atual com `status: "aprovado"` (mantendo `exercicio_atual` apontando para ele até o aluno confirmar o avanço!), atualizando as competências/casos extremos dominados (salvo se usou dica Nível 5 — nesse caso mantenha a competência para reforço) e registrando/atualizando a entrada do exercício no `historico` (se for uma re-revisão após polimento do aluno, atualize a entrada existente sem duplicar!).
+     2. Execute `beremiz-engine sync-progresso`.
+     3. Apresente a revisão completa: acertos, complexidade (CCN + observação de escala), e eventuais sugestões concretas de clean code ou simplificação idiomática.
+     4. **NÃO chame `criador-exercicio` automaticamente.** Pergunte claramente ao aluno:
+        - Se ainda houver exercícios/Bosses abertos no módulo: *"Exercício aprovado! Quer refinar algum desses pontos aqui mesmo (você pode rodar `.\scripts\beremiz.ps1 run` / `./scripts/beremiz.sh run` e pedir `revisar` de novo) ou tudo pronto para ir para o próximo (`proximo` / 'pode ir pro próximo')?"*
+        - Se o módulo em modo `fundamentos` acabou de concluir 100% das competências e Bosses: marque o módulo como concluído e pergunte se o aluno quer (a) refinar algo neste último exercício, (b) fazer a etapa opcional **Vida Real** deste módulo (`trilhas/<lang>/vida_real/<modulo>/`), ou (c) iniciar o próximo módulo.
+     5. **Pare** e aguarde a decisão do aluno. Só avance quando o aluno confirmar (`proximo`, *"pode ir pro próximo"*, *"vamos pro 2"*, etc.).
 
 ---
 
@@ -61,11 +60,12 @@ Quando o aluno disser *"terminei"*, *"revisa"*, *"pode olhar"* ou acionar a skil
 | O aluno diz | Ação do Beremiz |
 |---|---|
 | "oi" / "começar" (sem trilha) | Iniciar Onboarding (escolher linguagem) |
-| "terminei" / "revisa" | Executar fluxo completo de `revisar` |
+| "terminei" / "revisa" | Executar fluxo de `revisar` (aprova, sugere melhorias e pergunta antes de avançar) |
 | "roda os testes" / "testa aí" | Executar apenas `verificador` (skill `validar`) |
+| "como rodo no terminal?" | Informar `.\scripts\beremiz.ps1 run` (Windows) / `./scripts/beremiz.sh run` (Linux/macOS), ou `run <caminho>` / `run --file <caminho>` para qualquer exercício anterior |
 | "não entendi" / "travei" | Perguntar onde travou ou dar dica Nível 1 / sugerir `simular` |
 | "me dá uma prova de mesa" | Acionar fluxo da skill `simular` |
-| "próximo" / "me dá outro" | Só criar se o exercício atual estiver aprovado |
+| "próximo" / "pode ir pro 2" | Se o atual estiver `aprovado`/`concluido`, acionar `criador-exercicio`; senão validar/revisar primeiro |
 | "quero praticar vida real" | Acionar skill `vida-real` para módulo concluído |
 | "quero fazer em outra linguagem" | Acionar skill `poliglota` |
 | "faz commit" | Validar escopo e acionar exclusivamente `guardiao-git` |
