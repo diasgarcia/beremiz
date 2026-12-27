@@ -31,31 +31,47 @@ Siga esta ordem de prioridade:
 
 ---
 
-## 3. Checklist Técnico do Arquivo Criado
+## 3. Separação Obrigatória: Arquivo do Aluno vs Arquivo de Testes
 
-- Segue rigorosamente a convenção de nomes e estrutura do `pack.json` da linguagem ativa.
-- Cabeçalho de enunciado em **texto simples** (sem HTML nem Markdown): Título, `Enunciado:`, `Exemplos:`, `Restrições:`, `Complexidade esperada:`.
-- Assinatura 100% idiomática para a linguagem ativa (tipos explícitos quando a linguagem usa tipos, imutabilidade de entrada quando aplicável).
-- Corpo da função contém apenas `TODO` e retorno temporário mínimo que compila/executa e **falha** em pelo menos parte dos testes.
-- **Mínimo de 6 testes** via SDK do pack cobrindo casos comuns, extremos (vazio, unitário, negativos, zeros, duplicados, limites) e variações de posição.
-- Quando a complexidade assintótica for ponto central (ex.: evitar `O(n²)`), inclua casos de medição de escala (`escala(...)`) para alimentar o observador não-bloqueante do motor.
-- Defina um **`limite_ccn` realista** (CCN da solução ideal + 1 ou 2 de margem, conforme `.beremiz/regras/ccn.md` — nunca use `10` sem calcular).
-- **Validação obrigatória após criar o arquivo:** execute `beremiz-engine run --file <arquivo> --json` para confirmar que o arquivo **compila/passa no typecheck** e que os testes **executam e falham** com o retorno stub (provando que o exercício está bem formado e não passa por coincidência).
+Todo exercício é composto por **dois arquivos paralelos** para manter o arquivo do aluno completamente limpo (e evitar falsos positivos do lint AST sobre código de teste):
+
+1. **Arquivo de solução (editado pelo aluno):** contém **apenas** o cabeçalho de enunciado em texto simples, os imports/headers estritamente necessários para os tipos da assinatura, a assinatura da função/método, o comentário `TODO` e o retorno temporário mínimo. **Não** inclua chamadas ao SDK (`iniciar`, `resultado`, `escala`, `finalizar`) nem `main()` neste arquivo.
+   - `fundamentos`: `trilhas/<lang>/exercicios/<modulo>/<arquivo_exercicio>` (Java: `trilhas/java/src/main/java/exercicios/<modulo>/ExercicioNN.java`)
+   - `vida_real`: `trilhas/<lang>/vida_real/<modulo>/<arquivo_vida_real>` (Java: `trilhas/java/src/main/java/vida_real/<modulo>/PraticaNN.java`)
+2. **Arquivo de testes (gerenciado pelo Beremiz):** fica na pasta paralela de testes, importa/inclui a função do aluno e executa os casos de teste e medições de escala via SDK do pack.
+   - **Python:** `trilhas/python/testes/<modulo>/test_exercicio_NN.py` (ou `testes/vida_real/<modulo>/test_pratica_NN.py`) — usa `from beremiz_sdk import carregar_solucao, iniciar, resultado, escala, finalizar` e `sol = carregar_solucao("exercicios/<modulo>/exercicio_NN.py")` (com `arquivo_fonte="exercicios/<modulo>/exercicio_NN.py"`).
+   - **TypeScript / JavaScript:** `trilhas/<lang>/testes/<modulo>/ExercicioNN.test.<ext>` (ou `testes/vida_real/<modulo>/PraticaNN.test.<ext>`) — importa a função exportada (`export function ...`) do arquivo de solução e o SDK de `../../src/util/index.<ext>` (ou `../../../src/util/index.<ext>` em `vida_real`).
+   - **Java:** `trilhas/java/src/test/java/exercicios/<modulo>/ExercicioNNTest.java` (mesmo `package` da solução) — chama os métodos de `ExercicioNN` dentro de `public static void main(String[] args)` usando `util.Testar`.
+   - **C++:** `trilhas/cpp/testes/<modulo>/test_exercicio_NN.cpp` (ou `testes/vida_real/<modulo>/test_pratica_NN.cpp`) — inclui `#include "beremiz_sdk.hpp"` e `#include "exercicios/<modulo>/exercicio_NN.cpp"` e define `int main()`.
+   - **Tier 2 (Universal):** siga o mesmo padrão de pasta paralela `testes/<modulo>/` sempre que a linguagem suportar import/include; se a linguagem exigir arquivo único (ex.: script AWK), o motor mantém retrocompatibilidade automática.
 
 ---
 
-## 4. Atualização de Estado
+## 4. Checklist Técnico dos Arquivos Criados
 
-1. Atualize `.beremiz/estado.json` com o novo exercício atual (`status: "aguardando_implementacao"`), modo (`fundamentos` ou `vida_real`), competências-alvo do exercício e caminho do arquivo.
+- Segue rigorosamente a convenção de nomes e estrutura do `pack.json` da linguagem ativa (`arquivo_exercicio` / `arquivo_teste` ou `arquivo_vida_real` / `arquivo_teste_vida_real`).
+- Cabeçalho de enunciado no arquivo de solução em **texto simples** (sem HTML nem Markdown): Título, `Enunciado:`, `Exemplos:`, `Restrições:`, `Complexidade esperada:`.
+- Assinatura 100% idiomática para a linguagem ativa (tipos explícitos quando a linguagem usa tipos, `export` em TS/JS, `#pragma once` em C++, imutabilidade de entrada quando aplicável).
+- Corpo da função contém apenas `TODO` e retorno temporário mínimo que compila/executa e **falha** em pelo menos parte dos testes.
+- **Mínimo de 6 testes** no arquivo de testes via SDK do pack cobrindo casos comuns, extremos (vazio, unitário, negativos, zeros, duplicados, limites) e variações de posição.
+- Quando a complexidade assintótica for ponto central (ex.: evitar `O(n²)`), inclua casos de medição de escala (`escala(...)`) para alimentar o observador não-bloqueante do motor (se a função modificar a entrada in-place, passe uma cópia dentro do callback de `escala` porque o SDK executa warm-up + mediana de 3).
+- Defina um **`limite_ccn` realista** (CCN da solução ideal + 1 ou 2 de margem, conforme `.beremiz/regras/ccn.md` — nunca use `10` sem calcular).
+- **Validação obrigatória após criar os arquivos:** execute `beremiz-engine run <arquivo_solucao> --json` para confirmar que o motor pareia automaticamente o teste, **compila/passa no typecheck** e que os testes **executam e falham** com o retorno stub (provando que o exercício está bem formado e não passa por coincidência).
+
+---
+
+## 5. Atualização de Estado
+
+1. Atualize `.beremiz/estado.json` com o novo exercício atual (`status: "aguardando_implementacao"`), modo (`fundamentos` ou `vida_real`), competências-alvo, `arquivo` (caminho da solução do aluno) e `arquivo_teste` (caminho do arquivo de testes paralelo).
 2. Execute `beremiz-engine sync-progresso` para atualizar `PROGRESSO.md`.
 3. Informe ao aluno:
-   - o arquivo criado e a função a implementar;
-   - como testar sozinho no terminal sem precisar chamar a IA (`.\scripts\beremiz.ps1 run` no Windows ou `./scripts/beremiz.sh run` no Linux/macOS; e `run <caminho>` para testar qualquer exercício anterior).
+   - o arquivo de solução criado (limpo, só enunciado e função) e a função a implementar (mencionando o caminho do arquivo de teste apenas como referência);
+   - como testar sozinho no terminal sem precisar chamar a IA (`.\scripts\beremiz.ps1 run` no Windows ou `./scripts/beremiz.sh run` no Linux/macOS; e `run <caminho_do_exercicio>` para testar qualquer exercício anterior).
 4. Pare e aguarde o aluno.
 
 ---
 
-## 5. Restrições Absolutas
+## 6. Restrições Absolutas
 
 - Crie no máximo **UM** exercício.
 - Nunca implemente a função principal nem coloque pseudocódigo revelador nos comentários.

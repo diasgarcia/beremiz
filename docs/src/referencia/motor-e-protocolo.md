@@ -41,7 +41,16 @@ BEREMIZ_EVENT {"tipo":"fim"}
 
 Status possíveis na tabela: `OK`, `ALERTA` (informativo, não reprova), `SKIP` (quando algum teste falhou), `INDISP` (arquivo inacessível) e `ERRO` (função não encontrada).
 
+## Separação entre solução e testes (`exercicios/` ↔ `testes/`)
+
+Para manter o código do aluno limpo (apenas enunciado e função) e eliminar falsos positivos do lint pedagógico sobre o código de teste, o Beremiz separa cada exercício em dois arquivos paralelos:
+
+- **Solução do aluno:** `trilhas/<lang>/exercicios/<modulo>/...` ou `trilhas/<lang>/vida_real/<modulo>/...` (em Java: `trilhas/java/src/main/java/...`).
+- **Harness de testes:** `trilhas/<lang>/testes/<modulo>/...` ou `trilhas/<lang>/testes/vida_real/<modulo>/...` (em Java: `trilhas/java/src/test/java/.../*Test.java`).
+
+Ao executar `beremiz run` (ou `beremiz run <caminho_da_solucao>`), o motor pareia os dois arquivos automaticamente via `.beremiz/estado.json` ou convenção de diretório, roda `check` e `run` sobre o arquivo de testes e mede **CCN** e **lint AST** estritamente sobre o arquivo de solução. Exercícios antigos em arquivo único continuam funcionando com 100% de retrocompatibilidade.
+
 ## Lint pedagógico via AST e observação de escala
 
 - **Lint pedagógico (`REGRA`):** cruza `restricoes_abstratas` do módulo com `restricoes_ast` do `pack.json`, inspecionando apenas nós reais da AST (nunca comentários ou strings). É desligado automaticamente em `modo: "vida_real"`.
-- **Observação empírica de Big-O (`ESCALA`):** compara razões de tempo entre o menor e o maior `n` medidos e classifica em `O(1) / O(n)`, `O(n log n)` ou `possível O(n²)+`. **Nunca reprova os testes** — serve exclusivamente como sinal para o `revisor` e o aluno.
+- **Observação empírica de Big-O (`ESCALA`):** usa aquecimento (*warm-up*) + mediana de 3 execuções nos SDKs, exibe a duração mediana real (`µs`/`ms`/`s`) e classifica em `O(1) / O(log n)`, `O(n)`, `O(n log n)` ou `possível O(n²)+`. **Nunca reprova os testes** — serve exclusivamente como sinal para o `revisor` e o aluno.
