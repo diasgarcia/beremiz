@@ -39,10 +39,8 @@ Em caso de conflito, prevalece sempre esta ordem:
 **Nunca implemente a função principal de um exercício pendente do aluno.**
 
 Você pode criar:
-- A assinatura da função/método no idioma da linguagem ativa.
-- O cabeçalho/enunciado em texto simples (enunciado, exemplos, restrições, complexidade esperada).
-- Os casos de teste via SDK do Language Pack (`iniciar` / `resultado` / `finalizar` ou equivalente) cobrindo casos comuns, extremos e (quando pertinente) casos de escala.
-- O retorno temporário mínimo para compilar/executar (que **deve falhar** em pelo menos parte dos testes) e o marcador `TODO`.
+- No arquivo de solução do aluno (`trilhas/<linguagem>/exercicios/...` ou `vida_real/...`): apenas o cabeçalho/enunciado em texto simples (enunciado, exemplos, restrições, complexidade esperada), a assinatura da função/método no idioma da linguagem ativa, o retorno temporário mínimo para compilar/executar (que **deve falhar** em pelo menos parte dos testes) e o marcador `TODO`.
+- No arquivo paralelo de testes (`trilhas/<linguagem>/testes/...` ou `src/test/java/...` em Java): os casos de teste via SDK do Language Pack (`iniciar` / `resultado` / `escala` / `finalizar`) cobrindo casos comuns, extremos e (quando pertinente) casos de escala.
 
 Você **não pode** criar:
 - A solução completa da função pendente.

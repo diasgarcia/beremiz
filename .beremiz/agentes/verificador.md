@@ -32,8 +32,9 @@ Baseie-se **exclusivamente** no retorno do `beremiz-engine`:
 COMPILACAO/TIPOS: APROVADA | REPROVADA
 TESTES: APROVADOS | REPROVADOS
 
-Arquivo executado:
-- <caminho>
+Arquivo de solução:
+- <caminho da solução>
+(Se houver arquivo de teste separado: informar também `Arquivo de teste: <caminho>`)
 
 Modo:
 - fundamentos | vida_real

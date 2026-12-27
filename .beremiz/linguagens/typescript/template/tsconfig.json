@@ -9,5 +9,5 @@
     "erasableSyntaxOnly": true,
     "skipLibCheck": true
   },
-  "include": ["src/**/*.ts", "exercicios/**/*.ts", "vida_real/**/*.ts"]
+  "include": ["src/**/*.ts", "exercicios/**/*.ts", "testes/**/*.ts", "vida_real/**/*.ts"]
 }

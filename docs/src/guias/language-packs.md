@@ -12,7 +12,7 @@ Toda linguagem no Beremiz segue o mesmo contrato declarativo (`pack.json`, `revi
 | **TypeScript** | `typescript` | Node 22+ nativo | `node {file}` | `map`, `filter`, `reduce`, `forEach`, `sort`, `Map`, `Set`, `RegExp` |
 | **JavaScript** | `javascript` | `node --check` | `node {file}` | `map`, `filter`, `reduce`, `forEach`, `sort`, `Map`, `Set`, `RegExp` |
 
-Cada pack inclui um `revisor.md` com as convenções idiomáticas da linguagem (ex.: `readonly` em TypeScript, `const std::vector<T>&` em C++, `StringBuilder` em Java, type hints e PEP 8 em Python).
+Cada pack inclui um `revisor.md` com as convenções idiomáticas da linguagem (ex.: `readonly` em TypeScript, `const std::vector<T>&` em C++, `StringBuilder` em Java, type hints e PEP 8 em Python) e separa automaticamente o arquivo de solução (`exercicios/` ou `src/main/java/`) do arquivo de testes (`testes/` ou `src/test/java/`).
 
 ## Tier 2 — Modo universal (`.beremiz/linguagens-locais/`)
 

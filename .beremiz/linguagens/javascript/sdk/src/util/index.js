@@ -72,9 +72,23 @@ export function escala(caso, n, fn) {
   if (!ativa || finalizada) {
     throw new Error("iniciar() deve ser chamado antes de escala()");
   }
-  const inicio = process.hrtime.bigint();
+  const t0 = process.hrtime.bigint();
   fn();
-  const duracao = process.hrtime.bigint() - inicio;
+  const warmup = process.hrtime.bigint() - t0;
+  let duracao;
+  if (warmup >= 250_000_000n) {
+    duracao = warmup;
+  } else {
+    const amostras = [];
+    for (let i = 0; i < 3; i++) {
+      const inicio = process.hrtime.bigint();
+      fn();
+      const d = process.hrtime.bigint() - inicio;
+      amostras.push(d > 0n ? d : 1n);
+    }
+    amostras.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+    duracao = amostras[1];
+  }
   emitir({
     tipo: "escala",
     caso,

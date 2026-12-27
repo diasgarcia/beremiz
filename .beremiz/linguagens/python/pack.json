@@ -11,7 +11,7 @@
   },
   "check": {
     "comando": "python",
-    "args": ["-m", "py_compile", "{file}"]
+    "args": ["-m", "py_compile", "{solution_file}", "{file}"]
   },
   "run": {
     "comando": "python",
@@ -25,6 +25,8 @@
   "convencoes": {
     "arquivo_exercicio": "exercicio_{nn}.py",
     "arquivo_vida_real": "pratica_{nn}.py",
+    "arquivo_teste": "test_exercicio_{nn}.py",
+    "arquivo_teste_vida_real": "test_pratica_{nn}.py",
     "estilo_comentario": "docstring_python"
   },
   "restricoes_ast": {

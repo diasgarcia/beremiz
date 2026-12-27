@@ -11,7 +11,7 @@
   },
   "check": {
     "comando": "javac",
-    "args": ["-encoding", "UTF-8", "-d", "{trilha_dir}/target/classes", "-sourcepath", "{trilha_dir}/src/main/java", "{file}"],
+    "args": ["-encoding", "UTF-8", "-d", "{trilha_dir}/target/classes", "-sourcepath", "{trilha_dir}/src/main/java{path_sep}{trilha_dir}/src/test/java", "{file}"],
     "criar_dirs": ["{trilha_dir}/target/classes"]
   },
   "run": {
@@ -22,6 +22,8 @@
   "convencoes": {
     "arquivo_exercicio": "Exercicio{NN}.java",
     "arquivo_vida_real": "Pratica{NN}.java",
+    "arquivo_teste": "Exercicio{NN}Test.java",
+    "arquivo_teste_vida_real": "Pratica{NN}Test.java",
     "estilo_comentario": "javadoc_texto_simples"
   },
   "restricoes_ast": {

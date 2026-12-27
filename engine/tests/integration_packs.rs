@@ -480,25 +480,501 @@ fn ponta_a_ponta_update_preserva_estado_e_trilhas() {
     )
     .unwrap();
 
-    // Simula progresso e solução do aluno + alteração antiga em AGENTS.md
+    // Simula progresso, solução do aluno, SDK desatualizado e alteração antiga em AGENTS.md
     let estado_custom = "{\n  \"versao_schema\": 1,\n  \"trilha_ativa\": \"python\",\n  \"trilhas\": {}\n}\n";
     std::fs::write(destino.join(".beremiz/estado.json"), estado_custom).unwrap();
     let ex_aluno = destino.join("trilhas/python/exercicios/01_arrays_e_loops/exercicio_01.py");
     std::fs::create_dir_all(ex_aluno.parent().unwrap()).unwrap();
     std::fs::write(&ex_aluno, "# codigo do aluno").unwrap();
+    let sdk_antigo = destino.join("trilhas/python/beremiz_sdk.py");
+    std::fs::write(&sdk_antigo, "# sdk antigo sem carregar_solucao").unwrap();
     std::fs::write(destino.join("AGENTS.md"), "# versao antiga").unwrap();
 
     // Dry-run detecta alteração mas não escreve
     let dry = beremiz_engine::scaffold::atualizar_workspace(&destino, true).unwrap();
     assert!(dry.atualizados.contains(&"AGENTS.md".to_string()));
+    assert!(dry
+        .atualizados
+        .contains(&"trilhas/python/beremiz_sdk.py".to_string()));
     assert_eq!(std::fs::read_to_string(destino.join("AGENTS.md")).unwrap(), "# versao antiga");
+    assert_eq!(
+        std::fs::read_to_string(&sdk_antigo).unwrap(),
+        "# sdk antigo sem carregar_solucao"
+    );
 
-    // Update real restaura AGENTS.md mas preserva estado.json, trilhas/ e opencode.json
+    // Update real restaura AGENTS.md e SDK da trilha, mas preserva estado.json, exercícios e opencode.json
     let real = beremiz_engine::scaffold::atualizar_workspace(&destino, false).unwrap();
     assert!(real.atualizados.contains(&"AGENTS.md".to_string()));
+    assert!(real
+        .atualizados
+        .contains(&"trilhas/python/beremiz_sdk.py".to_string()));
     assert_ne!(std::fs::read_to_string(destino.join("AGENTS.md")).unwrap(), "# versao antiga");
+    assert!(std::fs::read_to_string(&sdk_antigo)
+        .unwrap()
+        .contains("def carregar_solucao"));
+    assert!(destino.join("trilhas/python/testes").is_dir());
     assert_eq!(std::fs::read_to_string(destino.join(".beremiz/estado.json")).unwrap(), estado_custom);
     assert_eq!(std::fs::read_to_string(&ex_aluno).unwrap(), "# codigo do aluno");
     assert!(destino.join("opencode.json").is_file());
+}
+
+#[test]
+fn ponta_a_ponta_testes_separados_python_sem_falso_positivo_ast() {
+    let tmp = preparar_workspace_temporario();
+    let root = tmp.path();
+
+    let p = pack::carregar_pack(root, "python").unwrap();
+    if !pack::executar_doctor(&p.pack).disponivel {
+        return;
+    }
+
+    init::inicializar_trilha(root, "python").unwrap();
+    assert!(root.join("trilhas/python/testes").is_dir());
+
+    let sol = root.join("trilhas/python/exercicios/01_arrays_e_loops/exercicio_01.py");
+    std::fs::create_dir_all(sol.parent().unwrap()).unwrap();
+    std::fs::write(
+        &sol,
+        r#""""
+Exercício 01 — Soma de positivos
+"""
+
+
+def somar_positivos(numeros: list[int]) -> int:
+    total = 0
+    for n in numeros:
+        if n > 0:
+            total += n
+    return total
+"#,
+    )
+    .unwrap();
+
+    // O arquivo de testes usa sum() intencionalmente para montar caso esperado:
+    // o lint AST deve ignorar o arquivo de testes e analisar apenas a solução do aluno.
+    let teste = root.join("trilhas/python/testes/01_arrays_e_loops/test_exercicio_01.py");
+    std::fs::create_dir_all(teste.parent().unwrap()).unwrap();
+    std::fs::write(
+        &teste,
+        r#"from beremiz_sdk import carregar_solucao, finalizar, iniciar, resultado
+
+sol = carregar_solucao("exercicios/01_arrays_e_loops/exercicio_01.py")
+
+iniciar(
+    arquivo_fonte="exercicios/01_arrays_e_loops/exercicio_01.py",
+    limite_ccn=4,
+    metodos=["somar_positivos"],
+    modo="fundamentos",
+)
+resultado("comum", sum([1, 2, 3]), sol.somar_positivos([1, -5, 2, 0, 3]))
+resultado("vazio", 0, sol.somar_positivos([]))
+finalizar()
+"#,
+    )
+    .unwrap();
+
+    // Rodando a partir do arquivo do aluno
+    let rel = runner::executar_exercicio(
+        root,
+        &OpcoesRun {
+            lang_override: Some("python".into()),
+            file_override: Some(sol.clone()),
+            modulo_override: None,
+        },
+    )
+    .unwrap();
+
+    assert!(rel.compilacao_ok, "erro compilacao: {:?}", rel.erro_compilacao);
+    assert!(rel.testes_aprovados);
+    assert_eq!(rel.total_testes, 2);
+    assert_eq!(
+        rel.arquivo,
+        "trilhas/python/exercicios/01_arrays_e_loops/exercicio_01.py"
+    );
+    assert_eq!(
+        rel.arquivo_teste.as_deref(),
+        Some("trilhas/python/testes/01_arrays_e_loops/test_exercicio_01.py")
+    );
+    assert_eq!(rel.ccn_modo, ModoCcn::Ast);
+    assert_eq!(rel.ccn[0].ccn, Some(3));
+    assert!(rel.restricoes_ast.is_empty());
+
+    // Rodando diretamente o arquivo de testes também resolve a solução para CCN e AST
+    let rel_via_teste = runner::executar_exercicio(
+        root,
+        &OpcoesRun {
+            lang_override: Some("python".into()),
+            file_override: Some(teste),
+            modulo_override: None,
+        },
+    )
+    .unwrap();
+
+    assert!(rel_via_teste.testes_aprovados);
+    assert_eq!(
+        rel_via_teste.arquivo,
+        "trilhas/python/exercicios/01_arrays_e_loops/exercicio_01.py"
+    );
+    assert_eq!(rel_via_teste.ccn[0].ccn, Some(3));
+    assert!(rel_via_teste.restricoes_ast.is_empty());
+}
+
+#[test]
+fn ponta_a_ponta_testes_separados_ts_js_java_e_cpp() {
+    let tmp = preparar_workspace_temporario();
+    let root = tmp.path();
+
+    // TypeScript
+    if pack::executar_doctor(&pack::carregar_pack(root, "typescript").unwrap().pack).disponivel {
+        init::inicializar_trilha(root, "typescript").unwrap();
+        let sol = root.join("trilhas/typescript/exercicios/01_arrays_e_loops/Exercicio01.ts");
+        let teste = root.join("trilhas/typescript/testes/01_arrays_e_loops/Exercicio01.test.ts");
+        std::fs::create_dir_all(sol.parent().unwrap()).unwrap();
+        std::fs::create_dir_all(teste.parent().unwrap()).unwrap();
+        std::fs::write(
+            &sol,
+            r#"export function somar(nums: readonly number[]): number {
+  let total = 0;
+  for (const n of nums) {
+    total += n;
+  }
+  return total;
+}
+"#,
+        )
+        .unwrap();
+        std::fs::write(
+            &teste,
+            r#"import { finalizar, iniciar, resultado } from "../../src/util/index.ts";
+import { somar } from "../../exercicios/01_arrays_e_loops/Exercicio01.ts";
+
+iniciar({
+  arquivoFonte: "exercicios/01_arrays_e_loops/Exercicio01.ts",
+  limiteCiclomatico: 3,
+  metodos: ["somar"],
+  modo: "fundamentos",
+});
+resultado("comum", [1, 2, 3].reduce((a, b) => a + b, 0), somar([1, 2, 3]));
+resultado("vazio", 0, somar([]));
+finalizar();
+"#,
+        )
+        .unwrap();
+
+        let rel = runner::executar_exercicio(
+            root,
+            &OpcoesRun {
+                lang_override: Some("typescript".into()),
+                file_override: Some(sol),
+                modulo_override: None,
+            },
+        )
+        .unwrap();
+        assert!(rel.testes_aprovados, "erro ts: {:?}", rel.erro_execucao);
+        assert_eq!(rel.ccn[0].ccn, Some(2));
+        assert!(rel.restricoes_ast.is_empty());
+        assert_eq!(
+            rel.arquivo_teste.as_deref(),
+            Some("trilhas/typescript/testes/01_arrays_e_loops/Exercicio01.test.ts")
+        );
+    }
+
+    // JavaScript
+    if pack::executar_doctor(&pack::carregar_pack(root, "javascript").unwrap().pack).disponivel {
+        init::inicializar_trilha(root, "javascript").unwrap();
+        let sol = root.join("trilhas/javascript/exercicios/01_arrays_e_loops/Exercicio01.js");
+        let teste = root.join("trilhas/javascript/testes/01_arrays_e_loops/Exercicio01.test.js");
+        std::fs::create_dir_all(sol.parent().unwrap()).unwrap();
+        std::fs::create_dir_all(teste.parent().unwrap()).unwrap();
+        std::fs::write(
+            &sol,
+            r#"export function somar(nums) {
+  let total = 0;
+  for (const n of nums) {
+    total += n;
+  }
+  return total;
+}
+"#,
+        )
+        .unwrap();
+        std::fs::write(
+            &teste,
+            r#"import { finalizar, iniciar, resultado } from "../../src/util/index.js";
+import { somar } from "../../exercicios/01_arrays_e_loops/Exercicio01.js";
+
+iniciar({
+  arquivoFonte: "exercicios/01_arrays_e_loops/Exercicio01.js",
+  limiteCiclomatico: 3,
+  metodos: ["somar"],
+  modo: "fundamentos",
+});
+resultado("comum", 6, somar([1, 2, 3]));
+finalizar();
+"#,
+        )
+        .unwrap();
+
+        let rel = runner::executar_exercicio(
+            root,
+            &OpcoesRun {
+                lang_override: Some("javascript".into()),
+                file_override: Some(sol),
+                modulo_override: None,
+            },
+        )
+        .unwrap();
+        assert!(rel.compilacao_ok);
+        assert!(rel.testes_aprovados);
+        assert_eq!(rel.ccn[0].ccn, Some(2));
+        assert!(rel.restricoes_ast.is_empty());
+    }
+
+    // Java
+    if pack::executar_doctor(&pack::carregar_pack(root, "java").unwrap().pack).disponivel {
+        init::inicializar_trilha(root, "java").unwrap();
+        let sol = root.join("trilhas/java/src/main/java/exercicios/arrays_e_loops/Exercicio01.java");
+        let teste =
+            root.join("trilhas/java/src/test/java/exercicios/arrays_e_loops/Exercicio01Test.java");
+        std::fs::create_dir_all(sol.parent().unwrap()).unwrap();
+        std::fs::create_dir_all(teste.parent().unwrap()).unwrap();
+        std::fs::write(
+            &sol,
+            r#"package exercicios.arrays_e_loops;
+
+public class Exercicio01 {
+    public static int somar(int[] numeros) {
+        int total = 0;
+        for (int n : numeros) {
+            total += n;
+        }
+        return total;
+    }
+}
+"#,
+        )
+        .unwrap();
+        std::fs::write(
+            &teste,
+            r#"package exercicios.arrays_e_loops;
+
+import util.Testar;
+
+public class Exercicio01Test {
+    public static void main(String[] args) {
+        Testar.iniciar("src/main/java/exercicios/arrays_e_loops/Exercicio01.java", 3, "somar");
+        Testar.resultado("comum", 15, Exercicio01.somar(new int[] {1, 2, 3, 4, 5}));
+        Testar.resultado("vazio", 0, Exercicio01.somar(new int[] {}));
+        Testar.finalizar();
+    }
+}
+"#,
+        )
+        .unwrap();
+
+        let rel = runner::executar_exercicio(
+            root,
+            &OpcoesRun {
+                lang_override: Some("java".into()),
+                file_override: Some(sol),
+                modulo_override: Some("01_arrays_e_loops".into()),
+            },
+        )
+        .unwrap();
+        assert!(rel.compilacao_ok, "erro java: {:?}", rel.erro_compilacao);
+        assert!(rel.testes_aprovados, "erro exec java: {:?}", rel.erro_execucao);
+        assert_eq!(rel.ccn[0].ccn, Some(2));
+        assert!(rel.restricoes_ast.is_empty());
+        assert_eq!(
+            rel.arquivo_teste.as_deref(),
+            Some("trilhas/java/src/test/java/exercicios/arrays_e_loops/Exercicio01Test.java")
+        );
+    }
+
+    // C++
+    if pack::executar_doctor(&pack::carregar_pack(root, "cpp").unwrap().pack).disponivel {
+        init::inicializar_trilha(root, "cpp").unwrap();
+        let sol = root.join("trilhas/cpp/exercicios/01_arrays_e_loops/exercicio_01.cpp");
+        let teste = root.join("trilhas/cpp/testes/01_arrays_e_loops/test_exercicio_01.cpp");
+        std::fs::create_dir_all(sol.parent().unwrap()).unwrap();
+        std::fs::create_dir_all(teste.parent().unwrap()).unwrap();
+        std::fs::write(
+            &sol,
+            r#"#pragma once
+#include <vector>
+
+inline int somar(const std::vector<int>& numeros) {
+    int total = 0;
+    for (int n : numeros) {
+        total += n;
+    }
+    return total;
+}
+"#,
+        )
+        .unwrap();
+        std::fs::write(
+            &teste,
+            r#"#include "beremiz_sdk.hpp"
+#include "exercicios/01_arrays_e_loops/exercicio_01.cpp"
+
+int main() {
+    beremiz::iniciar("exercicios/01_arrays_e_loops/exercicio_01.cpp", 3, {"somar"});
+    beremiz::resultado("comum", 15, somar({1, 2, 3, 4, 5}));
+    beremiz::resultado("vazio", 0, somar({}));
+    beremiz::finalizar();
+    return 0;
+}
+"#,
+        )
+        .unwrap();
+
+        let rel = runner::executar_exercicio(
+            root,
+            &OpcoesRun {
+                lang_override: Some("cpp".into()),
+                file_override: Some(sol),
+                modulo_override: None,
+            },
+        )
+        .unwrap();
+        assert!(rel.compilacao_ok, "erro cpp: {:?}", rel.erro_compilacao);
+        assert!(rel.testes_aprovados);
+        assert_eq!(rel.ccn[0].ccn, Some(2));
+        assert!(rel.restricoes_ast.is_empty());
+        assert_eq!(
+            rel.arquivo_teste.as_deref(),
+            Some("trilhas/cpp/testes/01_arrays_e_loops/test_exercicio_01.cpp")
+        );
+    }
+}
+
+#[test]
+fn reprova_e_exibe_erro_quando_excecao_interrompe_apos_primeiro_teste_passar() {
+    let tmp = preparar_workspace_temporario();
+    let root = tmp.path();
+
+    let p = pack::carregar_pack(root, "python").unwrap();
+    if !pack::executar_doctor(&p.pack).disponivel {
+        return;
+    }
+
+    init::inicializar_trilha(root, "python").unwrap();
+    let sol = root.join("trilhas/python/exercicios/01_arrays_e_loops/exercicio_07.py");
+    let teste = root.join("trilhas/python/testes/01_arrays_e_loops/test_exercicio_07.py");
+    std::fs::create_dir_all(sol.parent().unwrap()).unwrap();
+    std::fs::create_dir_all(teste.parent().unwrap()).unwrap();
+
+    std::fs::write(
+        &sol,
+        r#"def contar_subidas(valores: list[int]) -> int:
+    if not valores:
+        return 0
+    return valores[10]
+"#,
+    )
+    .unwrap();
+    std::fs::write(
+        &teste,
+        r#"from beremiz_sdk import carregar_solucao, finalizar, iniciar, resultado
+
+sol = carregar_solucao("exercicios/01_arrays_e_loops/exercicio_07.py")
+iniciar(
+    arquivo_fonte="exercicios/01_arrays_e_loops/exercicio_07.py",
+    limite_ccn=4,
+    metodos=["contar_subidas"],
+    modo="fundamentos",
+)
+resultado("lista vazia", 0, sol.contar_subidas([]))
+resultado("um elemento", 0, sol.contar_subidas([5]))
+finalizar()
+"#,
+    )
+    .unwrap();
+
+    let rel = runner::executar_exercicio(
+        root,
+        &OpcoesRun {
+            lang_override: Some("python".into()),
+            file_override: Some(sol),
+            modulo_override: None,
+        },
+    )
+    .unwrap();
+
+    assert!(rel.compilacao_ok);
+    assert!(!rel.execucao_ok);
+    assert!(!rel.testes_aprovados);
+    assert_eq!(rel.total_testes, 1);
+    assert_eq!(rel.ccn[0].status, "SKIP");
+    let erro = rel.erro_execucao.as_deref().unwrap_or("");
+    assert!(erro.contains("IndexError"));
+    assert!(!erro.contains("BEREMIZ_EVENT"));
+
+    let humano = runner::formatar_relatorio_humano(&rel, false);
+    assert!(humano.contains("RESUMO  FAIL"));
+    assert!(humano.contains("EXECUCAO: INTERROMPIDA"));
+    assert!(humano.contains("IndexError"));
+}
+
+#[test]
+fn nao_trava_com_stdout_grande_e_exibe_debug_limitado() {
+    let tmp = preparar_workspace_temporario();
+    let root = tmp.path();
+
+    let p = pack::carregar_pack(root, "python").unwrap();
+    if !pack::executar_doctor(&p.pack).disponivel {
+        return;
+    }
+
+    init::inicializar_trilha(root, "python").unwrap();
+    let sol = root.join("trilhas/python/exercicios/01_arrays_e_loops/exercicio_08.py");
+    let teste = root.join("trilhas/python/testes/01_arrays_e_loops/test_exercicio_08.py");
+    std::fs::create_dir_all(sol.parent().unwrap()).unwrap();
+    std::fs::create_dir_all(teste.parent().unwrap()).unwrap();
+
+    // Imprime ~200 KB no stdout (acima do buffer de pipe do SO) para garantir ausência de deadlock
+    std::fs::write(
+        &sol,
+        r#"def eco(n: int) -> int:
+    for i in range(n):
+        print(f"debug linha {i}: " + "x" * 60)
+    return n
+"#,
+    )
+    .unwrap();
+    std::fs::write(
+        &teste,
+        r#"from beremiz_sdk import carregar_solucao, finalizar, iniciar, resultado
+
+sol = carregar_solucao("exercicios/01_arrays_e_loops/exercicio_08.py")
+iniciar(
+    arquivo_fonte="exercicios/01_arrays_e_loops/exercicio_08.py",
+    limite_ccn=3,
+    metodos=["eco"],
+    modo="fundamentos",
+)
+resultado("muito stdout", 3000, sol.eco(3000))
+finalizar()
+"#,
+    )
+    .unwrap();
+
+    let rel = runner::executar_exercicio(
+        root,
+        &OpcoesRun {
+            lang_override: Some("python".into()),
+            file_override: Some(sol),
+            modulo_override: None,
+        },
+    )
+    .unwrap();
+
+    assert!(rel.execucao_ok);
+    assert!(rel.testes_aprovados);
+    assert_eq!(rel.linhas_debug.len(), 3000);
+    let humano = runner::formatar_relatorio_humano(&rel, false);
+    assert!(humano.contains("Debug (stdout):"));
+    assert!(humano.contains("linhas de debug omitidas"));
 }
 

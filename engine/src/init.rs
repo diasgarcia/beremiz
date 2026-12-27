@@ -39,9 +39,14 @@ pub fn inicializar_trilha(root: &Path, lang_id: &str) -> Result<ResultadoInit, S
     }
 
     // Garantir pastas padrão da trilha
-    for sub in ["teoria", "exercicios", "vida_real"] {
+    for sub in ["teoria", "exercicios", "testes", "vida_real"] {
         std::fs::create_dir_all(trilha_dir.join(sub))
             .map_err(|e| format!("erro ao criar subpasta {}: {}", sub, e))?;
+    }
+
+    if carregado.pack.id == "java" {
+        std::fs::create_dir_all(trilha_dir.join("src").join("test").join("java"))
+            .map_err(|e| format!("erro ao criar src/test/java: {}", e))?;
     }
 
     // Atualizar estado.json

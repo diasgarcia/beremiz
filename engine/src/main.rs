@@ -296,7 +296,7 @@ fn main() -> ExitCode {
                     } else {
                         print!("{}", runner::formatar_relatorio_humano(&rel, usar_cores()));
                     }
-                    if rel.compilacao_ok && rel.testes_aprovados {
+                    if rel.compilacao_ok && rel.execucao_ok && rel.testes_aprovados {
                         ExitCode::SUCCESS
                     } else {
                         ExitCode::FAILURE
@@ -346,6 +346,9 @@ fn main() -> ExitCode {
                     println!("Módulo atual: {}", rel.modulo_atual.as_deref().unwrap_or("-"));
                     println!("Modo atual: {}", rel.modo_atual.as_deref().unwrap_or("-"));
                     println!("Arquivo atual: {}", rel.arquivo_atual.as_deref().unwrap_or("-"));
+                    if let Some(ref arq_teste) = rel.arquivo_teste_atual {
+                        println!("Arquivo de teste: {}", arq_teste);
+                    }
                     println!(
                         "Branch: {} (esperada: {})",
                         rel.branch_atual.as_deref().unwrap_or("-"),

@@ -61,9 +61,22 @@ public final class Testar {
 
     public static void escala(String caso, long n, Runnable acao) {
         garantirAtiva();
-        long inicio = System.nanoTime();
+        long t0 = System.nanoTime();
         acao.run();
-        long duracao = Math.max(1L, System.nanoTime() - inicio);
+        long warmup = Math.max(1L, System.nanoTime() - t0);
+        long duracao;
+        if (warmup >= 250_000_000L) {
+            duracao = warmup;
+        } else {
+            long[] amostras = new long[3];
+            for (int i = 0; i < 3; i++) {
+                long inicio = System.nanoTime();
+                acao.run();
+                amostras[i] = Math.max(1L, System.nanoTime() - inicio);
+            }
+            Arrays.sort(amostras);
+            duracao = amostras[1];
+        }
         System.out.println(
                 PREFIXO
                         + "{\"tipo\":\"escala\",\"caso\":\""

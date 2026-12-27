@@ -11,7 +11,7 @@
   },
   "check": {
     "comando": "node",
-    "args": ["--check", "{file}"]
+    "args": ["--check", "{solution_file}"]
   },
   "run": {
     "comando": "node",
@@ -21,6 +21,8 @@
   "convencoes": {
     "arquivo_exercicio": "Exercicio{NN}.js",
     "arquivo_vida_real": "Pratica{NN}.js",
+    "arquivo_teste": "Exercicio{NN}.test.js",
+    "arquivo_teste_vida_real": "Pratica{NN}.test.js",
     "estilo_comentario": "jsdoc_texto_simples"
   },
   "restricoes_ast": {

@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import math
+from pathlib import Path
 import time
+from types import ModuleType
 from typing import Any, Callable, Sequence
 
 PREFIXO = "BEREMIZ_EVENT "
@@ -88,12 +91,22 @@ def resultado(
 
 
 def escala(caso: str, n: int, fn: Callable[[], Any]) -> None:
-    """Mede tempo de execução para observação empírica de escala (não bloqueante)."""
+    """Mede tempo de execução (warm-up + mediana de 3) para observação de escala (não bloqueante)."""
     if not _sessao.ativa or _sessao.finalizada:
         raise RuntimeError("iniciar() deve ser chamado antes de escala()")
-    inicio = time.perf_counter_ns()
+    t0 = time.perf_counter_ns()
     fn()
-    duracao = max(1, time.perf_counter_ns() - inicio)
+    warmup = max(1, time.perf_counter_ns() - t0)
+    if warmup >= 250_000_000:
+        duracao = warmup
+    else:
+        amostras: list[int] = []
+        for _ in range(3):
+            inicio = time.perf_counter_ns()
+            fn()
+            amostras.append(max(1, time.perf_counter_ns() - inicio))
+        amostras.sort()
+        duracao = amostras[1]
     _sessao.emitir(
         {
             "tipo": "escala",
@@ -102,6 +115,26 @@ def escala(caso: str, n: int, fn: Callable[[], Any]) -> None:
             "duracao_ns": int(duracao),
         }
     )
+
+
+def carregar_solucao(caminho_relativo: str) -> ModuleType:
+    """Carrega o arquivo de solução do aluno a partir da raiz da trilha.
+
+    Aceita caminhos relativos à raiz da trilha (ex.: 'exercicios/01_arrays_e_loops/exercicio_01.py')
+    mesmo quando pastas começam com dígitos.
+    """
+    base = Path(__file__).resolve().parent
+    alvo = Path(caminho_relativo)
+    if not alvo.is_absolute():
+        alvo = (base / alvo).resolve()
+    if not alvo.is_file():
+        raise FileNotFoundError(f"Arquivo de solução não encontrado: {alvo}")
+    spec = importlib.util.spec_from_file_location("beremiz_solucao", alvo)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Não foi possível carregar o módulo: {alvo}")
+    modulo = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(modulo)
+    return modulo
 
 
 def finalizar() -> None:

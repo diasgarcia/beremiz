@@ -1,5 +1,7 @@
 #pragma once
 
+#include <algorithm>
+#include <array>
 #include <chrono>
 #include <cmath>
 #include <iostream>
@@ -99,11 +101,26 @@ inline void resultado_com_tolerancia(
 
 template <typename Fn>
 inline void escala(const std::string& caso, long long n, Fn&& fn) {
-    auto ini = std::chrono::steady_clock::now();
+    auto t0 = std::chrono::steady_clock::now();
     fn();
-    auto fim = std::chrono::steady_clock::now();
-    auto dur = std::chrono::duration_cast<std::chrono::nanoseconds>(fim - ini).count();
-    if (dur < 1) dur = 1;
+    auto warmup = std::chrono::duration_cast<std::chrono::nanoseconds>(
+        std::chrono::steady_clock::now() - t0
+    ).count();
+    if (warmup < 1) warmup = 1;
+    long long dur = warmup;
+    if (warmup < 250000000LL) {
+        std::array<long long, 3> amostras{};
+        for (int i = 0; i < 3; ++i) {
+            auto ini = std::chrono::steady_clock::now();
+            fn();
+            auto d = std::chrono::duration_cast<std::chrono::nanoseconds>(
+                std::chrono::steady_clock::now() - ini
+            ).count();
+            amostras[i] = d < 1 ? 1 : d;
+        }
+        std::sort(amostras.begin(), amostras.end());
+        dur = amostras[1];
+    }
     std::cout << "BEREMIZ_EVENT {\"tipo\":\"escala\",\"caso\":\""
               << escapar_json(caso) << "\",\"n\":" << n
               << ",\"duracao_ns\":" << dur << "}\n"
