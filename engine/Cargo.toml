@@ -1,0 +1,27 @@
+[package]
+name = "beremiz-engine"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+description = "Motor cross-platform de validação, CCN via tree-sitter, lint pedagógico e observação de complexidade do Beremiz."
+
+[[bin]]
+name = "beremiz-engine"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tree-sitter = "0.25"
+tree-sitter-python = "0.25"
+tree-sitter-cpp = "0.23"
+tree-sitter-java = "0.23"
+tree-sitter-typescript = "0.23"
+tree-sitter-javascript = "0.25"
+tree-sitter-go = "0.25"
+tree-sitter-rust = "0.24"
+tree-sitter-c = "0.24"
+tree-sitter-c-sharp = "0.25"
+tree-sitter-ruby = "0.23"
+tempfile = "3.14"
