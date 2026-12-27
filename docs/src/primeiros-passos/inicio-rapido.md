@@ -21,7 +21,9 @@ Assim que você escolhe a linguagem, o Beremiz:
 2. Executa `init --lang <id>` para materializar `trilhas/<id>/` com o SDK e template oficiais.
 3. Orienta a criação da branch do módulo (`trilha/<id>/modulo-01-arrays-e-loops`).
 4. Gera a teoria do Módulo 1 em `trilhas/<id>/teoria/01_arrays_e_loops.md`, abrindo com o enigma do módulo.
-5. Cria o primeiro exercício com assinatura pronta, testes cobrindo casos extremos e marcador `TODO`.
+5. Cria o primeiro exercício com arquivo de solução limpo (enunciado + assinatura + `TODO`) e arquivo de testes paralelo em `trilhas/<id>/testes/` (ou `src/test/java/` em Java).
+
+> Para ver um exemplo real completo de workspace em andamento (12 exercícios + 3 Bosses LeetCode resolvidos em Python), confira a branch **[`exemplo-py`](https://github.com/diasgarcia/beremiz/tree/exemplo-py)**.
 
 ## 3. Ciclo diário de estudo
 
@@ -49,7 +51,7 @@ Sempre que você valida um exercício, o `beremiz-engine` exibe a tabela unifica
   ------  ------  -------------------------  --------  ----------  --------
   RESUMO  PASS    total                           3/3         3/3  todos passaram
   CCN     OK      somar                             2        <= 3  moderada (ast)
-  ESCALA  INFO    crescimento             O(1) / O(n)           -  observacao (nao bloqueante)
+  ESCALA  INFO    crescimento                  O(n)           -  n=2000 (151.9us) -> n=20000 (1.64ms) | 10.8x em 10.0x | ~1.03 (nao bloqueante)
 ```
 
 - `RESUMO PASS` aprova os testes.

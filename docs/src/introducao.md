@@ -32,7 +32,11 @@ O objetivo é desenvolver raciocínio algorítmico real — desmontando cada con
 
 ## Regra de ouro
 
-O agente **nunca implementa a função pendente do aluno**. Ele gera o enunciado, os casos de teste e o retorno mínimo para compilar, orienta seu raciocínio com dicas progressivas (níveis 1 a 5) ou prova de mesa guiada, valida seus testes de forma objetiva e revisa legibilidade, idioma da linguagem e complexidade.
+O agente **nunca implementa a função pendente do aluno**. Ele gera o enunciado e a assinatura no arquivo de solução, cria os casos de teste na pasta paralela `testes/` (`src/test/java/` em Java), orienta seu raciocínio com dicas progressivas (níveis 1 a 5) ou prova de mesa guiada, valida seus testes de forma objetiva e revisa legibilidade, idioma da linguagem e complexidade.
+
+## Exemplo real de workspace
+
+Quer ver um repositório de estudos real criado com o Beremiz antes de começar? Explore a branch **[`exemplo-py`](https://github.com/diasgarcia/beremiz/tree/exemplo-py)** no GitHub — uma trilha real em Python com 12 exercícios resolvidos do Módulo 1 (incluindo os Bosses LeetCode `#485`, `#1480` e `#724`), testes separados em `trilhas/python/testes/`, teoria gerada, armadilhas registradas e `PROGRESSO.md` sincronizado.
 
 ## Próximo passo
 

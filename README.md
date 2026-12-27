@@ -25,6 +25,7 @@
   <p>
     <a href="https://beremiz.diasgarcia.com/">Documentação</a> ·
     <a href="#início-rápido">Início rápido</a> ·
+    <a href="https://github.com/diasgarcia/beremiz/tree/exemplo-py">Exemplo real (Python)</a> ·
     <a href="#linguagens-suportadas">Linguagens</a> ·
     <a href="#roadmap-de-módulos">Currículo</a> ·
     <a href="#skills-disponíveis">Skills</a>
@@ -71,10 +72,13 @@ cd beremiz
 ## Como funciona
 
 - **Competências sem número fixo:** cada módulo define uma matriz de micro-habilidades e casos extremos obrigatórios — gera 5 ou 30+ exercícios, o que o domínio real exigir.
+- **Arquivo de solução limpo + testes separados:** você edita apenas enunciado e função em `trilhas/<lang>/exercicios/` (ou `src/main/java/`), enquanto os testes rodam a partir da pasta paralela `testes/` (`src/test/java/`), sem ruído nem falsos positivos de lint.
 - **Reforço adaptativo:** erros recorrentes são registrados em `.beremiz/armadilhas.json` para direcionar novos exercícios antes de avançar.
 - **Bosses reais do LeetCode:** cada problema clássico só é liberado quando 100% das competências que o compõem estão dominadas.
 - **Etapa opcional Vida Real:** ao concluir um módulo, o Beremiz oferece uma prática opcional em `trilhas/<lang>/vida_real/` liberando métodos prontos e idiomáticos da biblioteca padrão (`modo: "vida_real"`).
-- **Motor determinístico em Rust (`beremiz-engine`):** executa testes via protocolo universal `BEREMIZ_EVENT`, calcula CCN (`tree-sitter` em 10 gramáticas + fallback léxico universal), aplica lint pedagógico via AST e observa escala Big-O de forma **não bloqueante**.
+- **Motor determinístico em Rust (`beremiz-engine`):** executa testes via protocolo universal `BEREMIZ_EVENT`, calcula CCN (`tree-sitter` em 10 gramáticas + fallback léxico universal), aplica lint pedagógico via AST e observa velocidade/escala Big-O com *warm-up* + mediana de 3 de forma **não bloqueante**.
+
+> Quer ver como fica um workspace real em andamento? Confira a branch **[`exemplo-py`](https://github.com/diasgarcia/beremiz/tree/exemplo-py)** (Módulo 1 em Python com 12 exercícios, testes separados, `PROGRESSO.md`, armadilhas registradas e 3 Bosses LeetCode resolvidos: `#485`, `#1480` e `#724`).
 
 ## Linguagens suportadas
 
@@ -116,7 +120,7 @@ Todos os fluxos seguem o padrão aberto `.agents/skills/` (sem duplicação prop
 | --- | --- |
 | `continuar` | Conduz o onboarding ou aponta o próximo passo exato da trilha |
 | `validar` | Executa compilação/tipos, testes, CCN e lint pedagógico (100% objetivo) |
-| `revisar` | Valida, revisa código/clean code/complexidade e libera o próximo exercício |
+| `revisar` | Valida, revisa código/clean code/complexidade e pergunta se você quer refinar ou avançar |
 | `dica` | Entrega uma dica progressiva (níveis 1 a 5) sem spoiler prematuro |
 | `proximo` | Cria exatamente um próximo exercício se o atual estiver aprovado |
 | `analisar` | Detalha CCN, restrições AST e observação empírica de escala Big-O |
