@@ -33,6 +33,10 @@ pub struct ConvencoesPack {
     #[serde(default)]
     pub arquivo_vida_real: String,
     #[serde(default)]
+    pub arquivo_teste: String,
+    #[serde(default)]
+    pub arquivo_teste_vida_real: String,
+    #[serde(default)]
     pub estilo_comentario: String,
 }
 
@@ -205,6 +209,7 @@ pub fn criar_comando_so(programa: &str, args: &[String]) -> Command {
 
 pub struct ContextoPlaceholders<'a> {
     pub file: &'a Path,
+    pub solution_file: &'a Path,
     pub trilha_dir: &'a Path,
     pub root_dir: &'a Path,
     pub temp_bin: &'a Path,
@@ -217,6 +222,13 @@ impl<'a> ContextoPlaceholders<'a> {
             .file
             .strip_prefix(self.trilha_dir)
             .unwrap_or(self.file)
+            .to_string_lossy()
+            .replace('\\', "/");
+        let solution_str = self.solution_file.to_string_lossy();
+        let solution_rel = self
+            .solution_file
+            .strip_prefix(self.trilha_dir)
+            .unwrap_or(self.solution_file)
             .to_string_lossy()
             .replace('\\', "/");
         let file_stem = self
@@ -232,16 +244,20 @@ impl<'a> ContextoPlaceholders<'a> {
         let trilha_str = self.trilha_dir.to_string_lossy();
         let root_str = self.root_dir.to_string_lossy();
         let temp_bin_str = self.temp_bin.to_string_lossy();
+        let path_sep = if cfg!(windows) { ";" } else { ":" };
         let java_class = derivar_classe_java(&file_rel);
 
         texto
             .replace("{file}", &file_str)
             .replace("{file_rel}", &file_rel)
+            .replace("{solution_file}", &solution_str)
+            .replace("{solution_rel}", &solution_rel)
             .replace("{file_stem}", file_stem)
             .replace("{file_dir}", &file_dir)
             .replace("{trilha_dir}", &trilha_str)
             .replace("{root_dir}", &root_str)
             .replace("{temp_bin}", &temp_bin_str)
+            .replace("{path_sep}", path_sep)
             .replace("{java_class}", &java_class)
     }
 }
@@ -250,6 +266,7 @@ pub fn derivar_classe_java(file_rel: &str) -> String {
     let normalizado = file_rel.replace('\\', "/");
     let sem_prefixo = normalizado
         .strip_prefix("src/main/java/")
+        .or_else(|| normalizado.strip_prefix("src/test/java/"))
         .unwrap_or(&normalizado);
     let sem_ext = sem_prefixo.strip_suffix(".java").unwrap_or(sem_prefixo);
     sem_ext.replace('/', ".")
@@ -265,18 +282,29 @@ mod tests {
             derivar_classe_java("src/main/java/exercicios/arrays_e_loops/Exercicio01.java"),
             "exercicios.arrays_e_loops.Exercicio01"
         );
+        assert_eq!(
+            derivar_classe_java("src/test/java/exercicios/arrays_e_loops/Exercicio01Test.java"),
+            "exercicios.arrays_e_loops.Exercicio01Test"
+        );
     }
 
     #[test]
     fn interpola_todos_placeholders() {
         let ctx = ContextoPlaceholders {
-            file: Path::new("/repo/trilhas/java/src/main/java/exercicios/Ex01.java"),
+            file: Path::new("/repo/trilhas/java/src/test/java/exercicios/Ex01Test.java"),
+            solution_file: Path::new("/repo/trilhas/java/src/main/java/exercicios/Ex01.java"),
             trilha_dir: Path::new("/repo/trilhas/java"),
             root_dir: Path::new("/repo"),
             temp_bin: Path::new("/tmp/ex01"),
         };
-        assert_eq!(ctx.interpolar("{java_class}"), "exercicios.Ex01");
-        assert_eq!(ctx.interpolar("{file_stem}"), "Ex01");
+        assert_eq!(ctx.interpolar("{java_class}"), "exercicios.Ex01Test");
+        assert_eq!(ctx.interpolar("{file_stem}"), "Ex01Test");
+        assert_eq!(
+            ctx.interpolar("{solution_rel}"),
+            "src/main/java/exercicios/Ex01.java"
+        );
         assert_eq!(ctx.interpolar("{trilha_dir}"), "/repo/trilhas/java");
+        let esperado_sep = if cfg!(windows) { ";" } else { ":" };
+        assert_eq!(ctx.interpolar("{path_sep}"), esperado_sep);
     }
 }

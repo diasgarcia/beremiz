@@ -2,17 +2,12 @@ use serde::{Deserialize, Serialize};
 
 pub const PREFIXO_EVENTO: &str = "BEREMIZ_EVENT ";
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ModoExercicio {
+    #[default]
     Fundamentos,
     VidaReal,
-}
-
-impl Default for ModoExercicio {
-    fn default() -> Self {
-        Self::Fundamentos
-    }
 }
 
 impl ModoExercicio {
@@ -101,7 +96,12 @@ impl SessaoParseada {
 
         for (idx, linha) in stdout.lines().enumerate() {
             let limpa = linha.trim_end_matches('\r');
-            if let Some(json_str) = limpa.strip_prefix(PREFIXO_EVENTO) {
+            if let Some(pos) = limpa.find(PREFIXO_EVENTO) {
+                let antes = limpa[..pos].trim();
+                if !antes.is_empty() {
+                    sessao.linhas_debug.push(antes.to_string());
+                }
+                let json_str = &limpa[pos + PREFIXO_EVENTO.len()..];
                 match serde_json::from_str::<EventoProtocolo>(json_str) {
                     Ok(EventoProtocolo::Inicio {
                         arquivo,
@@ -217,5 +217,20 @@ mod tests {
         let stdout = r#"BEREMIZ_EVENT {"tipo":"inicio","arquivo":"p01.ts","limite_ccn":4,"metodos":["total"],"modo":"vida_real"}"#;
         let sessao = SessaoParseada::parsear_stdout(stdout);
         assert_eq!(sessao.modo, ModoExercicio::VidaReal);
+    }
+
+    #[test]
+    fn reconhece_evento_mesmo_apos_print_sem_quebra_de_linha() {
+        let stdout = concat!(
+            "debug sem quebra: BEREMIZ_EVENT {\"tipo\":\"inicio\",\"arquivo\":\"ex01.py\",\"limite_ccn\":3,\"metodos\":[\"f\"],\"modo\":\"fundamentos\"}\n",
+            "x=1 BEREMIZ_EVENT {\"tipo\":\"teste\",\"caso\":\"c1\",\"esperado\":\"1\",\"obtido\":\"1\",\"passou\":true,\"duracao_ns\":0}\n",
+            "BEREMIZ_EVENT {\"tipo\":\"fim\"}\n"
+        );
+        let sessao = SessaoParseada::parsear_stdout(stdout);
+
+        assert!(sessao.todos_passaram());
+        assert!(sessao.finalizada);
+        assert_eq!(sessao.total_testes(), 1);
+        assert_eq!(sessao.linhas_debug, vec!["debug sem quebra:", "x=1"]);
     }
 }

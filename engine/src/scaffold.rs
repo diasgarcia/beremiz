@@ -92,6 +92,54 @@ pub fn atualizar_workspace(root: &Path, dry_run: bool) -> Result<ResultadoUpdate
         }
     }
 
+    // Sincroniza SDKs de trilhas oficiais já inicializadas (preservando exercícios,
+    // testes, vida_real, teoria e templates do aluno) e garante a pasta testes/.
+    let trilhas_root = root.join("trilhas");
+    if trilhas_root.is_dir() {
+        for lang in ["python", "cpp", "java", "typescript", "javascript"] {
+            let trilha_dir = trilhas_root.join(lang);
+            if !trilha_dir.is_dir() {
+                continue;
+            }
+            if !dry_run {
+                let _ = std::fs::create_dir_all(trilha_dir.join("testes"));
+                if lang == "java" {
+                    let _ = std::fs::create_dir_all(trilha_dir.join("src").join("test").join("java"));
+                }
+            }
+            let sdk_prefix = format!(".beremiz/linguagens/{}/sdk/", lang);
+            for (rel, bytes) in SCAFFOLD_FILES {
+                if let Some(sub) = rel.strip_prefix(&sdk_prefix) {
+                    let dst = trilha_dir.join(sub);
+                    let dst_rel = format!("trilhas/{}/{}", lang, sub);
+                    if dst.is_file() {
+                        let atual = std::fs::read(&dst)
+                            .map_err(|e| format!("erro ao ler {}: {}", dst.display(), e))?;
+                        if atual == *bytes {
+                            inalterados += 1;
+                            continue;
+                        }
+                        if !dry_run {
+                            std::fs::write(&dst, bytes)
+                                .map_err(|e| format!("erro ao atualizar {}: {}", dst.display(), e))?;
+                        }
+                        atualizados.push(dst_rel);
+                    } else {
+                        if !dry_run {
+                            if let Some(parent) = dst.parent() {
+                                std::fs::create_dir_all(parent)
+                                    .map_err(|e| format!("erro ao criar {}: {}", parent.display(), e))?;
+                            }
+                            std::fs::write(&dst, bytes)
+                                .map_err(|e| format!("erro ao escrever {}: {}", dst.display(), e))?;
+                        }
+                        criados.push(dst_rel);
+                    }
+                }
+            }
+        }
+    }
+
     if !dry_run {
         let _ = crate::state::sincronizar_progresso(root);
     }

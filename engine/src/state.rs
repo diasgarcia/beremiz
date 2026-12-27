@@ -48,6 +48,8 @@ pub struct EstadoTrilha {
 pub struct ExercicioAtual {
     pub titulo: String,
     pub arquivo: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub arquivo_teste: Option<String>,
     pub funcao: String,
     pub status: String,
     #[serde(default)]
@@ -127,6 +129,10 @@ pub struct RelatorioStatus {
     pub modo_atual: Option<String>,
     pub arquivo_atual: Option<String>,
     pub arquivo_existe: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub arquivo_teste_atual: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub arquivo_teste_existe: Option<bool>,
     pub branch_atual: Option<String>,
     pub branch_esperada: Option<String>,
     pub branch_valida: Option<bool>,
@@ -240,6 +246,9 @@ pub fn gerar_progresso_markdown(root: &Path, estado: &EstadoGlobal) -> String {
     if let Some(ex) = &trilha.exercicio_atual {
         md.push_str(&format!("- Exercício atual: {}\n", ex.titulo));
         md.push_str(&format!("- Arquivo atual: `{}`\n", ex.arquivo));
+        if let Some(ref arq_teste) = ex.arquivo_teste {
+            md.push_str(&format!("- Arquivo de teste: `{}`\n", arq_teste));
+        }
         md.push_str(&format!("- Função atual: `{}`\n", ex.funcao));
         md.push_str(&format!("- Status: {}\n", ex.status));
     } else {
@@ -360,6 +369,8 @@ pub fn verificar_status(root: &Path) -> Result<RelatorioStatus, String> {
             modo_atual: None,
             arquivo_atual: None,
             arquivo_existe: false,
+            arquivo_teste_atual: None,
+            arquivo_teste_existe: None,
             branch_atual,
             branch_esperada: None,
             branch_valida: None,
@@ -378,6 +389,8 @@ pub fn verificar_status(root: &Path) -> Result<RelatorioStatus, String> {
             modo_atual: None,
             arquivo_atual: None,
             arquivo_existe: false,
+            arquivo_teste_atual: None,
+            arquivo_teste_existe: None,
             branch_atual,
             branch_esperada: None,
             branch_valida: None,
@@ -405,6 +418,21 @@ pub fn verificar_status(root: &Path) -> Result<RelatorioStatus, String> {
         }
     }
 
+    let arquivo_teste_atual = trilha
+        .exercicio_atual
+        .as_ref()
+        .and_then(|e| e.arquivo_teste.clone());
+    let arquivo_teste_existe = arquivo_teste_atual
+        .as_ref()
+        .map(|rel| root.join(rel).is_file());
+
+    if let (Some(ref arq_teste), Some(false)) = (&arquivo_teste_atual, arquivo_teste_existe) {
+        inconsistencias.push(format!(
+            "arquivo de teste atual não encontrado no disco: {}",
+            arq_teste
+        ));
+    }
+
     let branch_esperada = derivar_branch_esperada(root, &trilha.linguagem, &trilha.modulo_atual);
     let branch_valida = branch_atual.as_ref().map(|b| b == &branch_esperada);
 
@@ -416,6 +444,8 @@ pub fn verificar_status(root: &Path) -> Result<RelatorioStatus, String> {
         modo_atual: Some(trilha.modo_atual.as_str().to_string()),
         arquivo_atual,
         arquivo_existe,
+        arquivo_teste_atual,
+        arquivo_teste_existe,
         branch_atual,
         branch_esperada: Some(branch_esperada),
         branch_valida,

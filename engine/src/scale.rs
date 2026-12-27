@@ -5,7 +5,8 @@ use crate::protocol::PontoEscala;
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ClassificacaoEscala {
-    ConstanteOuLinear,
+    ConstanteOuLog,
+    Linear,
     NLogN,
     PossivelQuadratico,
     Insuficiente,
@@ -14,11 +15,24 @@ pub enum ClassificacaoEscala {
 impl ClassificacaoEscala {
     pub fn rotulo(&self) -> &'static str {
         match self {
-            Self::ConstanteOuLinear => "O(1) / O(n)",
+            Self::ConstanteOuLog => "O(1) / O(log n)",
+            Self::Linear => "O(n)",
             Self::NLogN => "O(n log n)",
             Self::PossivelQuadratico => "possível O(n²)+",
             Self::Insuficiente => "amostra insuficiente",
         }
+    }
+}
+
+fn formatar_duracao_ns(ns: u64) -> String {
+    if ns >= 1_000_000_000 {
+        format!("{:.2}s", (ns as f64) / 1_000_000_000.0)
+    } else if ns >= 1_000_000 {
+        format!("{:.2}ms", (ns as f64) / 1_000_000.0)
+    } else if ns >= 1_000 {
+        format!("{:.1}us", (ns as f64) / 1_000.0)
+    } else {
+        format!("{}ns", ns)
     }
 }
 
@@ -72,18 +86,19 @@ pub fn observar_escala(pontos: &[PontoEscala]) -> Option<ObservacaoEscala> {
 
     let razao_n = (maior.n as f64) / (menor.n as f64);
     let razao_t = (maior.duracao_ns as f64) / (menor.duracao_ns as f64);
+    let t_menor = formatar_duracao_ns(menor.duracao_ns);
+    let t_maior = formatar_duracao_ns(maior.duracao_ns);
 
     // Se o tempo total no maior N for muito pequeno (< 20us), jitter de relógio domina.
     if maior.duracao_ns < 20_000 {
         return Some(ObservacaoEscala {
-            classificacao: ClassificacaoEscala::ConstanteOuLinear,
+            classificacao: ClassificacaoEscala::ConstanteOuLog,
             razao_tempo: Some(razao_t),
             razao_n: Some(razao_n),
             expoente_estimado: None,
             detalhe: format!(
-                "execução muito rápida ({}µs em n={}); sem indício de gargalo (não bloqueante)",
-                maior.duracao_ns / 1_000,
-                maior.n
+                "n={} ({}) -> n={} ({}) | muito rapido (nao bloqueante)",
+                menor.n, t_menor, maior.n, t_maior
             ),
             bloqueante: false,
         });
@@ -97,15 +112,17 @@ pub fn observar_escala(pontos: &[PontoEscala]) -> Option<ObservacaoEscala> {
 
     let classificacao = if expoente >= 1.65 {
         ClassificacaoEscala::PossivelQuadratico
-    } else if expoente >= 1.25 {
+    } else if expoente >= 1.35 {
         ClassificacaoEscala::NLogN
+    } else if expoente >= 0.45 {
+        ClassificacaoEscala::Linear
     } else {
-        ClassificacaoEscala::ConstanteOuLinear
+        ClassificacaoEscala::ConstanteOuLog
     };
 
     let detalhe = format!(
-        "n: {} -> {} ({:.1}x) | tempo: {:.1}x | expoente ~{:.2} (observação não bloqueante)",
-        menor.n, maior.n, razao_n, razao_t, expoente
+        "n={} ({}) -> n={} ({}) | {:.1}x em {:.1}x | ~{:.2} (nao bloqueante)",
+        menor.n, t_menor, maior.n, t_maior, razao_t, razao_n, expoente
     );
 
     Some(ObservacaoEscala {
@@ -128,6 +145,17 @@ mod tests {
     }
 
     #[test]
+    fn identifica_constante_ou_logaritmico() {
+        let pontos = vec![
+            PontoEscala { caso: "n=1000".into(), n: 1000, duracao_ns: 30_000 },
+            PontoEscala { caso: "n=100000".into(), n: 100_000, duracao_ns: 50_000 },
+        ];
+        let obs = observar_escala(&pontos).unwrap();
+        assert_eq!(obs.classificacao, ClassificacaoEscala::ConstanteOuLog);
+        assert!(!obs.bloqueante);
+    }
+
+    #[test]
     fn identifica_crescimento_linear() {
         let pontos = vec![
             PontoEscala { caso: "n=100".into(), n: 100, duracao_ns: 50_000 },
@@ -135,7 +163,8 @@ mod tests {
             PontoEscala { caso: "n=10000".into(), n: 10000, duracao_ns: 5_000_000 },
         ];
         let obs = observar_escala(&pontos).unwrap();
-        assert_eq!(obs.classificacao, ClassificacaoEscala::ConstanteOuLinear);
+        assert_eq!(obs.classificacao, ClassificacaoEscala::Linear);
+        assert!(obs.detalhe.contains("5.00ms"));
         assert!(!obs.bloqueante);
     }
 
