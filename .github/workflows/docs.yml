@@ -49,6 +49,7 @@ jobs:
         run: |
           mdbook build docs
           node docs/scripts/postbuild-seo.mjs
+          node docs/scripts/verify-seo.mjs
 
       - name: Ensure Cloudflare Pages project
         if: github.event_name != 'pull_request'

@@ -5,7 +5,14 @@ const SITE_URL = 'https://beremiz.diasgarcia.com';
 const themeDir = path.resolve(process.cwd(), 'docs', 'theme');
 const bookDir = path.resolve(process.cwd(), 'docs', 'book');
 const today = new Date().toISOString().slice(0, 10);
-const EXTRA_ICONS = ['favicon.ico', 'favicon-48x48.png', 'favicon-96x96.png', 'apple-touch-icon.png'];
+const EXTRA_ICONS = [
+  'favicon.ico',
+  'favicon-48x48.png',
+  'favicon-96x96.png',
+  'apple-touch-icon.png',
+  'icon-192.png',
+  'icon-512.png',
+];
 
 async function collectHtmlFiles(dir, baseDir = dir) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -56,7 +63,9 @@ async function injectCanonicalAndOgUrl(relPath) {
 
 async function main() {
   const htmlFiles = await collectHtmlFiles(bookDir);
-  const indexable = htmlFiles.filter((f) => f !== '404.html' && f !== 'print.html' && f !== 'toc.html');
+  const indexable = htmlFiles.filter(
+    (f) => f !== '404.html' && f !== 'print.html' && f !== 'toc.html'
+  );
 
   for (const relPath of htmlFiles) {
     await injectCanonicalAndOgUrl(relPath);
@@ -80,6 +89,38 @@ async function main() {
 
   const robotsTxt = `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
 
+  const manifest = {
+    name: 'beremiz',
+    short_name: 'beremiz',
+    description:
+      'Mentoria progressiva de algoritmos e estruturas de dados guiada por agentes de IA até problemas reais do LeetCode.',
+    lang: 'pt-BR',
+    start_url: '/',
+    display: 'standalone',
+    background_color: '#0e1525',
+    theme_color: '#0e1525',
+    icons: [
+      { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+  };
+
+  const llmsTxt = [
+    '# beremiz',
+    '',
+    '> Mentoria progressiva de algoritmos e estruturas de dados guiada por agentes de IA — agnóstica de linguagem, do zero a problemas reais do LeetCode.',
+    '',
+    `- Documentação: ${SITE_URL}/`,
+    '- Repositório: https://github.com/diasgarcia/beremiz',
+    '- Pacote npm: https://www.npmjs.com/package/@diasgarcia/beremiz',
+    '- Licença: GNU AGPL-3.0-only',
+    '',
+    '## Páginas',
+    '',
+    ...indexable.map((rel) => `- ${pageUrlFromRel(rel)}`),
+    '',
+  ].join('\n');
+
   const headers = [
     '/*',
     '  X-Content-Type-Options: nosniff',
@@ -100,11 +141,15 @@ async function main() {
   await Promise.all([
     writeFile(path.join(bookDir, 'sitemap.xml'), sitemapXml, 'utf8'),
     writeFile(path.join(bookDir, 'robots.txt'), robotsTxt, 'utf8'),
+    writeFile(path.join(bookDir, 'manifest.webmanifest'), `${JSON.stringify(manifest, null, 2)}\n`, 'utf8'),
+    writeFile(path.join(bookDir, 'llms.txt'), llmsTxt, 'utf8'),
     writeFile(path.join(bookDir, '_headers'), headers, 'utf8'),
     ...EXTRA_ICONS.map((icon) => copyFile(path.join(themeDir, icon), path.join(bookDir, icon))),
   ]);
 
-  console.log(`beremiz SEO gerado: ${indexable.length} páginas, sitemap.xml, robots.txt e _headers.`);
+  console.log(
+    `beremiz SEO gerado: ${indexable.length} páginas, sitemap.xml, robots.txt, llms.txt, manifest.webmanifest e _headers.`
+  );
 }
 
 main().catch((err) => {
