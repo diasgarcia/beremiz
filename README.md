@@ -1,116 +1,141 @@
-# Beremiz
+<div align="center">
+  <p>
+    <img src="assets/beremiz.png" alt="beremiz" height="54" align="absmiddle" />
+    &nbsp;
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/wordmark-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="assets/wordmark-light.svg" />
+      <img src="assets/wordmark-dark.svg" alt="beremiz" height="54" align="absmiddle" />
+    </picture>
+  </p>
+
+  <p>
+    <a href="https://beremiz.diasgarcia.com/"><img src="https://img.shields.io/badge/docs-mdBook-f5a623?style=flat-square&labelColor=242428" alt="documentação mdBook" /></a>
+    <a href="https://www.npmjs.com/package/@diasgarcia/beremiz"><img src="https://img.shields.io/badge/npm-%40diasgarcia%2Fberemiz-cb3837?style=flat-square&labelColor=242428" alt="npm @diasgarcia/beremiz" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-8957e5?style=flat-square&labelColor=242428" alt="licença AGPL-3.0" /></a>
+    <a href="engine/Cargo.toml"><img src="https://img.shields.io/badge/rust-engine-ce422b?style=flat-square&labelColor=242428" alt="motor Rust" /></a>
+    <a href="#início-rápido"><img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-0078d4?style=flat-square&labelColor=242428" alt="plataforma Windows | Linux | macOS" /></a>
+  </p>
+
+  <p>
+    Mentoria progressiva de algoritmos e estruturas de dados guiada por agentes de IA.<br />
+    Agnóstica de linguagem, desmontando cada conceito até problemas reais do <b>LeetCode</b>.
+  </p>
+
+  <p>
+    <a href="https://beremiz.diasgarcia.com/">Documentação</a> ·
+    <a href="#início-rápido">Início rápido</a> ·
+    <a href="#linguagens-suportadas">Linguagens</a> ·
+    <a href="#roadmap-de-módulos">Currículo</a> ·
+    <a href="#skills-disponíveis">Skills</a>
+  </p>
+</div>
+
+<br />
 
 > *"O problema parece um labirinto apenas até encontrarmos o fio lógico que o desfaz em peças simples."*
 
-**Beremiz** é uma plataforma de mentoria progressiva de algoritmos e estruturas de dados — guiada por agentes de IA — inspirada em *O Homem que Calculava* (Malba Tahan).
+Inspirado em *O Homem que Calculava* (Malba Tahan), o **beremiz** transforma o estudo de algoritmos em uma jornada estruturada dentro do seu próprio editor (VS Code, Cursor, Neovim) com qualquer agente compatível com `AGENTS.md` e `.agents/skills/` (OpenCode, Antigravity, Claude Code, Codex).
 
-Em vez de decorar soluções de LeetCode ou ficar preso a uma única linguagem, o Beremiz:
-1. **Pergunta qual linguagem você quer usar** logo na primeira conversa (suporte oficial Top 5 LeetCode + modo universal para qualquer linguagem instalada no seu PC).
-2. **Desmonta cada conceito em competências e casos extremos reais** — quantos exercícios forem necessários (5 ou 30+), com reforço adaptativo sobre os seus próprios erros.
-3. **Constrói o caminho até problemas reais do LeetCode ("Bosses")** que combinam exatamente as peças que você acabou de dominar.
-4. **Oferece uma etapa opcional de Vida Real** ao final de cada módulo, liberando métodos prontos e idiomáticos da biblioteca padrão da sua linguagem em cenários práticos de engenharia.
+## Início rápido
 
----
+Você precisa ter instalada **apenas a linguagem que quer estudar** (por exemplo, só Python, só Node ou só Java). Não é necessário instalar Rust nem as outras linguagens.
 
-## Como começar (zero fricção)
-
-Você **só precisa ter instalada a linguagem que quer estudar** (por exemplo, apenas Python, ou apenas Node, ou apenas Java). Não é necessário instalar Rust nem as outras linguagens.
-
-### Opção 1 — Mais rápida (via `npx`, sem baixar o código-fonte do motor Rust)
+### Via npm / npx (recomendado — workspace limpo sem `engine/`)
 
 ```bash
 npx @diasgarcia/beremiz new meus-estudos
 cd meus-estudos
 ```
 
-### Opção 2 — Via Fork / Clone no GitHub (também funciona sem Node.js)
+### Via Fork / Clone no GitHub (também funciona sem Node.js)
 
 ```bash
 git clone https://github.com/diasgarcia/beremiz.git
 cd beremiz
 ```
 
-*(Com Rust instalado, o launcher compila `engine/` localmente na primeira execução; sem Rust, baixa automaticamente o binário oficial da Release validando SHA-256.)*
+> Com Rust instalado, os launchers (`scripts/beremiz.ps1` e `scripts/beremiz.sh`) compilam `engine/` automaticamente na primeira execução. Sem Rust, baixam o binário pré-compilado oficial da Release validando SHA-256.
 
 ### Primeiros passos no editor
 
-1. Abra a pasta no seu editor preferido (VS Code, Neovim, Cursor, IntelliJ...).
-2. Abra seu agente de código compatível com `AGENTS.md` + `.agents/skills/` (OpenCode, Antigravity, Claude Code, Codex, Cursor).
+1. Abra a pasta criada no seu editor preferido.
+2. Abra seu agente de código (OpenCode, Antigravity, Claude Code, Codex ou Cursor).
 3. Diga **"oi"** ou acione a skill **`continuar`**.
-4. O **Beremiz** perguntará qual linguagem você deseja usar, validará o ambiente, preparará `trilhas/<linguagem>/` e criará a teoria + primeiro exercício.
+4. O **Beremiz** pergunta a linguagem desejada, valida o ambiente com `doctor`, cria `trilhas/<linguagem>/` e gera a teoria + primeiro exercício.
 
----
+## Como funciona
+
+- **Competências sem número fixo:** cada módulo define uma matriz de micro-habilidades e casos extremos obrigatórios — gera 5 ou 30+ exercícios, o que o domínio real exigir.
+- **Reforço adaptativo:** erros recorrentes são registrados em `.beremiz/armadilhas.json` para direcionar novos exercícios antes de avançar.
+- **Bosses reais do LeetCode:** cada problema clássico só é liberado quando 100% das competências que o compõem estão dominadas.
+- **Etapa opcional Vida Real:** ao concluir um módulo, o Beremiz oferece uma prática opcional em `trilhas/<lang>/vida_real/` liberando métodos prontos e idiomáticos da biblioteca padrão (`modo: "vida_real"`).
+- **Motor determinístico em Rust (`beremiz-engine`):** executa testes via protocolo universal `BEREMIZ_EVENT`, calcula CCN (`tree-sitter` em 10 gramáticas + fallback léxico universal), aplica lint pedagógico via AST e observa escala Big-O de forma **não bloqueante**.
 
 ## Linguagens suportadas
 
-### Tier 1 — Packs Oficiais (Top 5 LeetCode)
-Prontos de fábrica com SDK didática, template, checagem de tipos/compilação, lint pedagógico via AST (`tree-sitter`) e guia idiomático de revisão:
+### Tier 1 — Packs oficiais (Top 5 LeetCode)
 
-- **Python** (`python`)
-- **C++** (`cpp` — C++20)
-- **Java** (`java` — JDK 17+ / Maven)
-- **TypeScript** (`typescript`)
-- **JavaScript** (`javascript`)
+| Linguagem | ID | Validação e execução | Análise CCN |
+| --- | --- | --- | --- |
+| **Python** | `python` | `py_compile` + `python` (3.11+) | AST (`tree-sitter`) |
+| **C++** | `cpp` | `g++ -std=c++20 -Wall -Wextra` | AST (`tree-sitter`) |
+| **Java** | `java` | `javac` + `java` (JDK 17+) | AST (`tree-sitter`) |
+| **TypeScript** | `typescript` | `node` (Node 22+ nativo) | AST (`tree-sitter`) |
+| **JavaScript** | `javascript` | `node --check` + `node` (ESM) | AST (`tree-sitter`) |
 
-### Tier 2 — Modo Universal (Qualquer Linguagem)
-Quer estudar em **Go, Rust, C#, Ruby, Lua, Zig, Elixir ou até AWK**? Basta dizer o nome da linguagem no onboarding: o Beremiz valida o runtime local, gera um pack sob medida em `.beremiz/linguagens-locais/<lang>/` conectado ao protocolo universal `BEREMIZ_EVENT` e o motor calcula CCN automaticamente (via AST `tree-sitter` quando suportado, ou via analisador léxico universal).
+### Tier 2 — Modo universal (qualquer linguagem)
 
----
+Quer estudar em **Go, Rust, C#, Ruby, Lua, Zig, Elixir ou AWK**? Basta informar a linguagem no onboarding. O Beremiz valida o runtime local, gera um pack sob medida em `.beremiz/linguagens-locais/<id>/` conectado ao protocolo `BEREMIZ_EVENT` e mede CCN via `tree-sitter` (quando embutido) ou via analisador léxico configurável (`heuristico`).
 
-## Roadmap de Módulos
+## Roadmap de módulos
 
 | Módulo | Tema | Exemplos de Bosses (LeetCode) |
-|---|---|---|
-| 01 | Arrays e loops | #1480 Running Sum, #485 Max Consecutive Ones, #724 Find Pivot Index |
-| 02 | Strings | #125 Valid Palindrome, #14 Longest Common Prefix, #344 Reverse String |
-| 03 | HashMap e HashSet | #217 Contains Duplicate, #242 Valid Anagram, #1 Two Sum, #49 Group Anagrams |
-| 04 | Dois ponteiros | #167 Two Sum II, #11 Container With Most Water, #15 3Sum |
-| 05 | Janela deslizante | #121 Best Time to Buy and Sell Stock, #3 Longest Substring Without Repeating Characters, #424 Longest Repeating Character Replacement |
-| 06 | Pilha e fila | #20 Valid Parentheses, #155 Min Stack, #739 Daily Temperatures |
-| 07 | Busca binária | #704 Binary Search, #35 Search Insert Position, #33 Search in Rotated Sorted Array, #875 Koko Eating Bananas |
-| 08 | Recursão e backtracking | #509 Fibonacci Number, #78 Subsets, #46 Permutations, #39 Combination Sum |
-| 09 | Lista encadeada | #206 Reverse Linked List, #21 Merge Two Sorted Lists, #141 Linked List Cycle, #19 Remove Nth Node From End |
-| 10 | Árvores | #104 Maximum Depth, #226 Invert Binary Tree, #102 Level Order Traversal, #98 Validate BST |
-| 11 | Grafos | #200 Number of Islands, #133 Clone Graph, #207 Course Schedule, #994 Rotting Oranges |
+| --- | --- | --- |
+| 01 | Arrays e loops | #1480 Running Sum, #1672 Richest Customer Wealth, #485 Max Consecutive Ones, #724 Find Pivot Index |
+| 02 | Strings | #344 Reverse String, #14 Longest Common Prefix, #125 Valid Palindrome, #28 First Occurrence |
+| 03 | HashMap e HashSet | #217 Contains Duplicate, #242 Valid Anagram, #1 Two Sum, #49 Group Anagrams, #560 Subarray Sum |
+| 04 | Dois ponteiros | #283 Move Zeroes, #167 Two Sum II, #11 Container With Most Water, #15 3Sum |
+| 05 | Janela deslizante | #121 Best Time to Buy/Sell Stock, #209 Min Size Subarray, #3 Longest Substring, #424 Repeating Char |
+| 06 | Pilha e fila | #20 Valid Parentheses, #155 Min Stack, #150 Evaluate RPN, #739 Daily Temperatures |
+| 07 | Busca binária | #704 Binary Search, #35 Search Insert, #34 First/Last Position, #33 Rotated Array, #875 Koko |
+| 08 | Recursão e backtracking | #509 Fibonacci, #78 Subsets, #46 Permutations, #39 Combination Sum |
+| 09 | Lista encadeada | #206 Reverse List, #21 Merge Two Lists, #141 Linked List Cycle, #19 Remove Nth From End |
+| 10 | Árvores | #104 Max Depth, #226 Invert Tree, #102 Level Order, #98 Validate BST |
+| 11 | Grafos | #200 Number of Islands, #133 Clone Graph, #994 Rotting Oranges, #207 Course Schedule |
 
----
+## Skills disponíveis
 
-## Skills disponíveis (`.agents/skills/`)
+Todos os fluxos seguem o padrão aberto `.agents/skills/` (sem duplicação proprietária):
 
-Toda interação é centralizada em skills padrão aberto:
-
-| Skill | Finalidade |
-|---|---|
-| `continuar` | Onboarding (se sem linguagem) ou mostra exatamente o próximo passo |
-| `validar` | Executa compilação/tipos, testes, CCN e lint pedagógico (objetivo) |
-| `revisar` | Fluxo completo: valida, revisa código/clean code/complexidade e libera o próximo exercício |
-| `dica` | Dica progressiva do nível 1 ao 5 sem entregar a solução prematuramente |
+| Skill | Ação |
+| --- | --- |
+| `continuar` | Conduz o onboarding ou aponta o próximo passo exato da trilha |
+| `validar` | Executa compilação/tipos, testes, CCN e lint pedagógico (100% objetivo) |
+| `revisar` | Valida, revisa código/clean code/complexidade e libera o próximo exercício |
+| `dica` | Entrega uma dica progressiva (níveis 1 a 5) sem spoiler prematuro |
 | `proximo` | Cria exatamente um próximo exercício se o atual estiver aprovado |
-| `analisar` | Executa o exercício com foco em CCN, restrições e observação empírica de escala Big-O |
-| `progresso` | Exibe o estado da trilha, competências dominadas e Bosses vencidos |
-| `simular` | Prova de mesa guiada passo a passo antes ou durante a implementação |
-| `vida-real` | Etapa opcional pós-módulo com cenários práticos liberando a biblioteca padrão |
-| `quiz-do-modulo` | Quiz interativo (uma pergunta por vez) sobre o módulo |
-| `retrospectiva-do-modulo` | Balanço baseado em evidências de um módulo concluído |
-| `leetcode` | Consulta e verifica Bosses reais do LeetCode compatíveis com o progresso |
-| `poliglota` | Abre uma nova trilha em outra linguagem ou revisita Bosses em outro idioma |
-| `commit` | Valida branch e escopo via `guardiao-git` antes de criar um commit seguro |
+| `analisar` | Detalha CCN, restrições AST e observação empírica de escala Big-O |
+| `progresso` | Exibe competências dominadas, Bosses vencidos e consistência com o disco |
+| `simular` | Conduz prova de mesa passo a passo em uma entrada pequena |
+| `vida-real` | Ativa a prática opcional pós-módulo liberando métodos prontos da stdlib |
+| `quiz-do-modulo` | Aplica quiz conceitual (uma pergunta por vez) sobre o módulo |
+| `retrospectiva-do-modulo` | Gera balanço baseado em evidências de um módulo concluído |
+| `leetcode` | Conecta competências dominadas a problemas reais do LeetCode por dificuldade |
+| `poliglota` | Abre uma nova linguagem ou revisita Bosses em outro idioma em `trilhas/` |
+| `commit` | Valida branch `trilha/<lang>/modulo-NN-slug` e cria commit via `guardiao-git` |
 
----
+## Documentação
 
-## Estrutura do Projeto
+A documentação completa está publicada em **[beremiz.diasgarcia.com](https://beremiz.diasgarcia.com/)**:
 
-```text
-beremiz/
-├── AGENTS.md               ← contrato universal do Beremiz
-├── PROGRESSO.md            ← visão humana gerada de .beremiz/estado.json
-├── .agents/skills/         ← 14 skills no padrão aberto Agent Skills
-├── .beremiz/               ← agentes, regras, currículo (11 módulos), packs e estado
-├── engine/                 ← motor cross-platform em Rust (tree-sitter CCN, lint AST, tabela)
-├── scripts/                ← launchers beremiz.ps1 (Windows) e beremiz.sh (Linux/macOS)
-└── trilhas/                ← seu código isolado por linguagem (ex: trilhas/python/, trilhas/java/)
-```
+- [Introdução](https://beremiz.diasgarcia.com/) — visão geral, filosofia pedagógica e ciclo de estudo.
+- [Instalação e Início Rápido](https://beremiz.diasgarcia.com/primeiros-passos/instalacao.html) — `npx @diasgarcia/beremiz`, Fork/Clone e onboarding.
+- [Currículo, Bosses e Vida Real](https://beremiz.diasgarcia.com/guias/curriculo-e-vida-real.html) — competências, reforço adaptativo e prática idiomática.
+- [Language Packs (Tier 1 e Tier 2)](https://beremiz.diasgarcia.com/guias/language-packs.html) — Top 5 oficiais e criação de packs universais.
+- [Skills e Fluxo de Agentes](https://beremiz.diasgarcia.com/guias/skills-e-agentes.html) — padrão `.agents/skills/`, dicas 1–5 e disciplina Git.
+- [Motor Rust e Protocolo NDJSON](https://beremiz.diasgarcia.com/referencia/motor-e-protocolo.html) — `beremiz-engine`, CCN (`tree-sitter`/heurístico), lint AST e escala Big-O.
 
----
+## Licença
 
-**Licença:** GNU Affero General Public License v3.0 ([LICENSE](LICENSE)). Projeto educacional gratuito destinado ao estudo progressivo.
+Distribuído sob a licença **GNU Affero General Public License v3.0 (AGPL-3.0)**. Veja [LICENSE](LICENSE).

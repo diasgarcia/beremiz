@@ -1,8 +1,9 @@
 # Binário local do motor Beremiz
 .beremiz/bin/
 
-# Build do motor Rust e staging npm
+# Build do motor Rust, docs mdBook e staging npm
 engine/target/
+docs/book/
 npm-dist/
 
 # Artefatos de compilação e dependências dentro das trilhas
