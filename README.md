@@ -45,8 +45,12 @@ Você precisa ter instalada **apenas a linguagem que quer estudar** (por exemplo
 
 ```bash
 npx @diasgarcia/beremiz new meus-estudos
+# ou informe o agente diretamente (opencode, claude, cursor, copilot, padrao, todos):
+npx @diasgarcia/beremiz new meus-estudos --agent opencode
 cd meus-estudos
 ```
+
+> Em terminal interativo, `beremiz new` pergunta qual agente você vai usar e cria apenas o adaptador fino correspondente (ex.: `opencode.json` apontando para `.beremiz/agentes/`). Para adicionar/trocar depois em qualquer workspace (inclusive em Fork/Clone), rode `beremiz setup-agent <agente>`.
 
 ### Via Fork / Clone no GitHub (também funciona sem Node.js)
 

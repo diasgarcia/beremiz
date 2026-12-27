@@ -23,8 +23,23 @@ Cria uma pasta limpa de estudos **sem** baixar o código-fonte Rust do motor (`e
 
 ```bash
 npx @diasgarcia/beremiz new meus-estudos
+# ou informe o agente diretamente (opencode, claude, cursor, copilot, padrao, todos):
+npx @diasgarcia/beremiz new meus-estudos --agent opencode
 cd meus-estudos
 ```
+
+Em terminal interativo, `beremiz new` pergunta qual agente de código você vai usar e gera apenas o adaptador fino correspondente (mantendo `AGENTS.md`, `.agents/skills/` e `.beremiz/` como fonte única da verdade):
+
+| Opção `--agent` | O que gera além de `AGENTS.md` + `.agents/skills/` |
+| --- | --- |
+| `opencode` | `opencode.json` (usa `{file:./.beremiz/agentes/...}`, define `beremiz` como agente padrão e isola permissões dos subagentes) |
+| `claude` | `CLAUDE.md` + `.claude/agents/*.md` com `tools` restritas |
+| `cursor` | `.cursor/rules/beremiz.mdc` (`alwaysApply: true`) |
+| `copilot` | `.github/copilot-instructions.md` |
+| `padrao` | Nenhum arquivo extra (nativo para Codex, Antigravity, Pi/OhMyPi e Gemini CLI) |
+| `todos` | Todos os adaptadores acima juntos |
+
+Para configurar ou trocar o adaptador depois (inclusive em um Fork/Clone do GitHub), execute `beremiz setup-agent <agente>` dentro do workspace.
 
 Se preferir instalar globalmente para usar o comando `beremiz` em qualquer diretório:
 

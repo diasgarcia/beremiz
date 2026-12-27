@@ -8,7 +8,8 @@ Você pode chamar o motor via `beremiz` (quando instalado via npm), `npx @diasga
 
 | Comando | Finalidade |
 | --- | --- |
-| `new [pasta] [--force]` | Cria um workspace limpo de estudos a partir do scaffold embutido (sem `engine/`) |
+| `new [pasta] [--agent <id>] [--force]` | Cria um workspace limpo de estudos a partir do scaffold embutido (sem `engine/`) e configura o adaptador do agente |
+| `setup-agent <id>` | Adiciona o adaptador fino do agente escolhido (`opencode`, `claude`, `cursor`, `copilot`, `padrao`, `todos`) no workspace atual |
 | `doctor --lang <id> [--json]` | Valida se o compilador/runtime do Language Pack está instalado |
 | `init --lang <id> [--json]` | Materializa `trilhas/<id>/` e inicializa `.beremiz/estado.json` + `PROGRESSO.md` |
 | `run [--lang <id>] [--file <path>] [--modulo <id>] [--json]` | Compila/valida, executa testes, calcula CCN, aplica lint AST e observa escala |
