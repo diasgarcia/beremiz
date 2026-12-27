@@ -1,0 +1,42 @@
+{
+  "id": "python",
+  "nome": "Python",
+  "tier": "oficial",
+  "extensoes": [".py"],
+  "gramatica_ccn": "python",
+  "doctor": {
+    "comando": "python",
+    "args": ["--version"],
+    "dica_instalacao": "Instale Python 3.11+ em https://www.python.org/downloads/ e certifique-se de que 'python' está no PATH."
+  },
+  "check": {
+    "comando": "python",
+    "args": ["-m", "py_compile", "{file}"]
+  },
+  "run": {
+    "comando": "python",
+    "args": ["{file}"],
+    "env": {
+      "PYTHONPATH": "{trilha_dir}",
+      "PYTHONUTF8": "1"
+    }
+  },
+  "timeout_segundos": 15,
+  "convencoes": {
+    "arquivo_exercicio": "exercicio_{nn}.py",
+    "arquivo_vida_real": "pratica_{nn}.py",
+    "estilo_comentario": "docstring_python"
+  },
+  "restricoes_ast": {
+    "sem_metodos_prontos_colecao": ["sum", "map", "filter", "reduce", "sorted", "Counter", "min", "max"],
+    "sem_ordenacao_pronta": ["sorted", "sort"],
+    "sem_hash_antes_modulo_3": ["dict", "set", "defaultdict", "Counter"],
+    "sem_regex": ["re"],
+    "sem_busca_binaria_pronta_da_stdlib": ["bisect", "bisect_left", "bisect_right"],
+    "sem_geradores_prontos_combinatoria": ["itertools", "permutations", "combinations", "product"]
+  },
+  "ccn_heuristico": {
+    "comentario_linha": "#",
+    "palavras_decisao": ["if", "elif", "for", "while", "and", "or", "except", "case"]
+  }
+}

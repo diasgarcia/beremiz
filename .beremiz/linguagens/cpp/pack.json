@@ -1,0 +1,40 @@
+{
+  "id": "cpp",
+  "nome": "C++ (C++20)",
+  "tier": "oficial",
+  "extensoes": [".cpp", ".cc", ".cxx"],
+  "gramatica_ccn": "cpp",
+  "doctor": {
+    "comando": "g++",
+    "args": ["--version"],
+    "dica_instalacao": "Instale g++ (MinGW-w64 / llvm-mingw no Windows, build-essential no Linux, Xcode CLI no macOS) com suporte a C++20."
+  },
+  "check": {
+    "comando": "g++",
+    "args": ["-std=c++20", "-O2", "-Wall", "-Wextra", "-I{trilha_dir}/include", "{file}", "-o", "{temp_bin}"]
+  },
+  "run": {
+    "comando": "{temp_bin}",
+    "args": []
+  },
+  "timeout_segundos": 20,
+  "convencoes": {
+    "arquivo_exercicio": "exercicio_{nn}.cpp",
+    "arquivo_vida_real": "pratica_{nn}.cpp",
+    "estilo_comentario": "bloco_cpp"
+  },
+  "restricoes_ast": {
+    "sem_metodos_prontos_colecao": ["accumulate", "transform", "copy_if", "count_if", "max_element", "min_element"],
+    "sem_ordenacao_pronta": ["sort", "stable_sort"],
+    "sem_hash_antes_modulo_3": ["unordered_map", "unordered_set", "map", "set"],
+    "sem_regex": ["regex", "regex_match", "regex_search"],
+    "sem_busca_binaria_pronta_da_stdlib": ["binary_search", "lower_bound", "upper_bound"],
+    "sem_geradores_prontos_combinatoria": ["next_permutation", "prev_permutation"]
+  },
+  "ccn_heuristico": {
+    "comentario_linha": "//",
+    "comentario_bloco_inicio": "/*",
+    "comentario_bloco_fim": "*/",
+    "palavras_decisao": ["if", "for", "while", "case", "catch"]
+  }
+}

@@ -1,0 +1,5 @@
+[project]
+name = "beremiz-python"
+version = "0.1.0"
+description = "Trilha Python do Beremiz"
+requires-python = ">=3.11"
