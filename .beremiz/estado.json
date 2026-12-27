@@ -1,0 +1,128 @@
+{
+  "versao_schema": 1,
+  "trilha_ativa": "python",
+  "trilhas": {
+    "python": {
+      "linguagem": "python",
+      "tier": "oficial",
+      "modulo_atual": "01_arrays_e_loops",
+      "modo_atual": "fundamentos",
+      "exercicio_atual": {
+        "titulo": "Exercício 12 — Find Pivot Index (LeetCode 724)",
+        "arquivo": "trilhas/python/exercicios/01_arrays_e_loops/exercicio_12.py",
+        "arquivo_teste": "trilhas/python/testes/01_arrays_e_loops/test_exercicio_12.py",
+        "funcao": "pivot_index",
+        "modo": "fundamentos",
+        "status": "aprovado",
+        "competencias_alvo": ["acumulacao_linear", "soma_prefixo", "busca_linear_indice"],
+        "boss_leetcode": 724
+      },
+      "modulos_concluidos": [],
+      "competencias_dominadas": {
+        "01_arrays_e_loops": ["acumulacao_linear", "contagem_condicional", "extremos_max_min", "busca_linear_existencia", "busca_linear_indice", "construcao_novo_array", "comparacao_vizinhos", "sequencia_consecutiva", "soma_prefixo"]
+      },
+      "bosses_vencidos": {
+        "01_arrays_e_loops": [485, 1480, 724]
+      },
+      "vida_real_concluidos": {},
+      "historico": [
+        {
+          "data": "2026-12-27",
+          "modulo": "01_arrays_e_loops",
+          "exercicio": "Exercício 01 — O Balanço da Caravana",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Competência acumulacao_linear dominada. Casos extremos: lista vazia, um elemento, negativos, zeros, todos iguais, valores grandes. Armadilha indice_vs_valor corrigida após dica Nível 1. CCN 3/3 OK (ast); restrições AST ok; escala linear (~1.00)."
+        },
+        {
+          "data": "2026-12-27",
+          "modulo": "01_arrays_e_loops",
+          "exercicio": "Exercício 02 — O Painel de Sobrecarga da Caravana",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Competência contagem_condicional dominada. Casos extremos: listas vazias, um elemento, igual ao limite (não conta), negativos, zeros, todos iguais, duplicados, valores grandes. Comparação estrita leituras[i] > limites[i] por índice nas duas listas; entrada somente leitura. CCN 3/4 OK (ast); restrições AST ok; escala linear (~0.98). Polimento pós-revisão: laço em range(len(leituras)) e linha em branco antes do return removida."
+        },
+        {
+          "data": "2026-12-27",
+          "modulo": "01_arrays_e_loops",
+          "exercicio": "Exercício 03 — Os Fardos da Caravana",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Competência extremos_max_min dominada. Casos extremos: lista vazia (None), um elemento, apenas negativos, zeros, todos iguais, extremos no início/fim, valores grandes, duplicados. Armadilha indice_vs_valor não reapareceu (laço por índice com valores[i]). CCN 5/6 OK (ast); restrições AST ok; escala linear (~0.99). Polimento pós-revisão: adotada a guarda com early return (if not valores: return None) e removido o bloco comentado."
+        },
+        {
+          "data": "2026-12-27",
+          "modulo": "01_arrays_e_loops",
+          "exercicio": "Exercício 04 — O Fardo Procurado",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Competência busca_linear_existencia dominada. Casos extremos: lista vazia, um elemento, alvo no início/meio/fim, ausente, negativos, zero, duplicados, todos iguais, valores grandes. Retorno antecipado ao encontrar o alvo e return False fora do laço; sem operador in; laço por índice com valores[i]. CCN 3/4 OK (ast); restrições AST ok; escala linear (~1.00)."
+        },
+        {
+          "data": "2026-12-27",
+          "modulo": "01_arrays_e_loops",
+          "exercicio": "Exercício 05 — As Pegadas do Fardo",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Competência busca_linear_indice dominada. Casos extremos: lista vazia, um elemento, ocorrência única, duplicados, alvo no início/fim, ausente, negativos, zero, todos iguais, valores grandes. Sentinela -1 para ausente; índices devolvidos (não valores). CCN 4/5 OK (ast); restrições AST ok; escala linear (~0.99). Polimento pós-revisão: removida a condição redundante if i > ultima, atualizando ultima = i a cada acerto."
+        },
+        {
+          "data": "2026-12-27",
+          "modulo": "01_arrays_e_loops",
+          "exercicio": "Exercício 06 — O Espelho da Caravana",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Competência construcao_novo_array dominada. Casos extremos: lista vazia, um elemento, duplicados, negativos/zero, palíndromo, todos iguais, valores grandes; verificado que a entrada permanece intacta e que a saída é nova lista (identidade). Laço por índice de trás para frente (range(len-1, -1, -1)) com append; sem fatiamento/reversed. CCN 2/3 OK (ast); restrições AST ok; escala linear (~0.97)."
+        },
+        {
+          "data": "2026-12-27",
+          "modulo": "01_arrays_e_loops",
+          "exercicio": "Exercício 07 — As Subidas da Estrada",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Competência comparacao_vizinhos dominada com apoio de dicas níveis 1, 2 e 3 (off-by-one no range(len) ao acessar i+1 e comparação invertida na 1ª tentativa; armadilha registrada). Solução final: range(len(valores) - 1) com valores[i] < valores[i + 1]. Casos extremos: vazia, um elemento, dois iguais, todos subindo/descendo/iguais, alternado, negativos, zeros, valores grandes. CCN 3/4 OK (ast); restrições AST ok; escala linear (~1.01)."
+        },
+        {
+          "data": "2026-12-27",
+          "modulo": "01_arrays_e_loops",
+          "exercicio": "Exercício 08 — A Ladeira Mais Longa",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Competência sequencia_consecutiva dominada. Reforço de off_by_one bem-sucedido: já usou range(len(valores) - 1) e comparação estrita de vizinhos desde a 1ª tentativa. Precisou de dicas (nível 3 explícito e nível 1) para corrigir contador += 0 e incluir o registro do melhor. Solução com dois contadores (atual e melhor) e reset do atual na quebra. Casos extremos: vazia, um elemento, todos subindo/descendo/iguais, alternado, empate quebrando, negativos, valores grandes, sequência no início/fim. CCN 4/5 OK (ast); restrições AST ok; escala linear (~1.01)."
+        },
+        {
+          "data": "2026-12-27",
+          "modulo": "01_arrays_e_loops",
+          "exercicio": "Exercício 09 — Max Consecutive Ones (LeetCode 485)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Boss LeetCode 485 vencido (competências exigidas já dominadas: contagem_condicional, extremos_max_min, sequencia_consecutiva). Solução com dois contadores (atual e melhor), reset do atual no zero, laço por índice em range(len(nums)); devolve 0 para vazia/sem 1. Casos extremos: vazia, apenas zeros, um elemento (0 e 1), todos uns, exemplos do LeetCode, sequência no início/fim/meio, alternado, duas sequências iguais, cem uns. CCN 4/5 OK (ast); restrições AST ok; escala linear (~0.97)."
+        },
+        {
+          "data": "2026-12-27",
+          "modulo": "01_arrays_e_loops",
+          "exercicio": "Exercício 10 — O Peso Acumulado da Caravana",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Competência soma_prefixo dominada (soma prefixa estrita / soma esquerda). Acerto na 1ª tentativa, sem dicas. Um único laço for valor in valores: append do acumulado antes de somar o valor corrente; nova lista devolvida sem mutar a entrada. Casos extremos: vazia, um elemento, negativos/zero, palíndromo, todos iguais, todos zeros, valores grandes, duplicados, cem valores; entrada preservada e identidade da nova lista verificadas. Reforço de indice_vs_valor ok (acumulou valores, não índices). CCN 2/3 OK (ast); restrições AST ok; escala linear (~0.94)."
+        },
+        {
+          "data": "2026-12-27",
+          "modulo": "01_arrays_e_loops",
+          "exercicio": "Exercício 11 — Running Sum of 1d Array (LeetCode 1480)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Boss LeetCode 1480 vencido (competências exigidas já dominadas: acumulacao_linear, construcao_novo_array, soma_prefixo). Acerto na 1ª tentativa, sem dicas. Ajuste correto em relação ao Exercício 10: acumulado += num antes do append (prefixo inclusivo); anotações de tipo nas duas variáveis locais. Casos extremos: vazia, um elemento, exemplos 1–3 do LeetCode, negativos/zero, alternância de sinais, duplicados, palíndromo, todos zeros, valores grandes, cem valores; entrada preservada e identidade da nova lista verificadas. CCN 2/3 OK (ast); restrições AST ok; escala linear (~0.70, tempo absoluto pequeno)."
+        },
+        {
+          "data": "2026-12-27",
+          "modulo": "01_arrays_e_loops",
+          "exercicio": "Exercício 12 — Find Pivot Index (LeetCode 724)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Boss LeetCode 724 vencido (competências exigidas já dominadas: acumulacao_linear, soma_prefixo, busca_linear_indice). Solução em duas passadas: total da lista e, na segunda, soma_esquerda acumulada + identidade soma_direita = total - soma_esquerda - nums[i]; retorno antecipado no primeiro pivô (menor índice) e -1 ao final. Casos extremos: vazia, unitária (0 e 5), exemplos 1–3 do LeetCode, sem pivô, todos zeros, todos iguais, apenas negativos, pivô no início/fim, múltiplos pivôs (devolve o menor), valores grandes, cem valores. CCN 4/5 OK (ast); restrições AST ok; escala linear (~0.98). Sem dicas. Correção de gabarito: os casos 'pivo no fim' e 'pivo no inicio' tinham expectativa errada do criador ([1,2,3,6] e [6,1,2,3] não têm pivô) e foram corrigidos para [1,-1,5]->2 e [5,1,-1]->0; a solução do aluno estava correta desde o início."
+        }
+      ]
+    }
+  }
+}

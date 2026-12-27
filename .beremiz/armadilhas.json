@@ -1,0 +1,25 @@
+{
+  "versao_schema": 1,
+  "armadilhas": [
+    {
+      "id": "indice_vs_valor",
+      "modulo": "01_arrays_e_loops",
+      "linguagem": "python",
+      "competencia": "acumulacao_linear",
+      "descricao": "Em laço com range(len(valores)), acumulou o índice i em vez do valor valores[i]. Corrigido após dica nível 1 no Exercício 01.",
+      "status": "aberta",
+      "exercicio_origem": "trilhas/python/exercicios/01_arrays_e_loops/exercicio_01.py",
+      "data": "2026-12-27"
+    },
+    {
+      "id": "off_by_one",
+      "modulo": "01_arrays_e_loops",
+      "linguagem": "python",
+      "competencia": "comparacao_vizinhos",
+      "descricao": "Em comparação de vizinhos (valores[i] com valores[i+1]), usou range(len(valores)), estourando IndexError no último índice, e inverteu a condição de subida; tentou contornar comparando valores com o último elemento. Corrigido após dicas níveis 1, 2 e 3 no Exercício 07.",
+      "status": "aberta",
+      "exercicio_origem": "trilhas/python/exercicios/01_arrays_e_loops/exercicio_07.py",
+      "data": "2026-12-27"
+    }
+  ]
+}

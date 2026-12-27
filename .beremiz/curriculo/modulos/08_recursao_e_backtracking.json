@@ -1,0 +1,59 @@
+{
+  "id": "08_recursao_e_backtracking",
+  "numero": 8,
+  "slug": "recursao-e-backtracking",
+  "nome": "Recursão e backtracking",
+  "enigma_abertura": "O enigma dos espelhos que se diminuem: todo problema recursivo se sustenta em dois pilares — saber exatamente quando parar e garantir que cada passo encolhe o caminho.",
+  "pre_requisitos": ["01_arrays_e_loops", "02_strings", "06_pilha_e_fila"],
+  "restricoes_abstratas": [
+    "sem_geradores_prontos_combinatoria",
+    "sem_bibliotecas_externas"
+  ],
+  "competencias": [
+    { "id": "caso_base_e_reducao", "nome": "Definir caso-base claro e passo recursivo convergente compreendendo a pilha de chamadas" },
+    { "id": "divisao_e_conquista", "nome": "Dividir problema em subproblemas independentes (ex.: exponenciação rápida / merge sort)" },
+    { "id": "arvore_decisao_incluir_excluir", "nome": "Gerar subconjuntos com padrão escolher -> explorar -> desfazer (backtracking)" },
+    { "id": "copia_estado_folha", "nome": "Evitar bug clássico de guardar referência mutável na lista de resultados" },
+    { "id": "permutacoes_com_visitados", "nome": "Controlar elementos já usados em permutações mantendo limpeza na volta da recursão" },
+    { "id": "combinacoes_e_poda", "nome": "Controlar índice inicial para evitar duplicatas e aplicar poda quando ultrapassar alvo" }
+  ],
+  "casos_extremos_obrigatorios": [
+    "caso_base_zero_ou_vazio",
+    "unico_elemento",
+    "sem_combinacao_valida",
+    "elementos_duplicados_na_entrada",
+    "alvo_exato_em_um_elemento",
+    "profundidade_de_recursao"
+  ],
+  "bosses_leetcode": [
+    {
+      "numero": 509,
+      "titulo": "Fibonacci Number",
+      "dificuldade": "Easy",
+      "competencias_exigidas": ["caso_base_e_reducao"]
+    },
+    {
+      "numero": 78,
+      "titulo": "Subsets",
+      "dificuldade": "Medium",
+      "competencias_exigidas": ["arvore_decisao_incluir_excluir", "copia_estado_folha"]
+    },
+    {
+      "numero": 46,
+      "titulo": "Permutations",
+      "dificuldade": "Medium",
+      "competencias_exigidas": ["permutacoes_com_visitados", "copia_estado_folha"]
+    },
+    {
+      "numero": 39,
+      "titulo": "Combination Sum",
+      "dificuldade": "Medium",
+      "competencias_exigidas": ["combinacoes_e_poda", "copia_estado_folha"]
+    }
+  ],
+  "sugestoes_vida_real": [
+    "Percorrer estruturas JSON/árvores de diretórios arbitrariamente aninhadas usando ferramentas idiomáticas da linguagem",
+    "Gerar combinações de variantes de produto (cor x tamanho x voltagem) com utilitários de combinatória da stdlib",
+    "Resolver alocação simples de horários/tarefas respeitando restrições de conflito"
+  ]
+}

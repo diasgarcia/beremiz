@@ -1,0 +1,60 @@
+{
+  "id": "04_dois_ponteiros",
+  "numero": 4,
+  "slug": "dois-ponteiros",
+  "nome": "Dois ponteiros",
+  "enigma_abertura": "O enigma dos dois viajantes que se encontram no meio da estrada: quando há ordem ou simetria, dois índices coordenados dispensam loops aninhados e memória extra.",
+  "pre_requisitos": ["01_arrays_e_loops", "02_strings", "03_hashmap_e_hashset"],
+  "restricoes_abstratas": [
+    "sem_bibliotecas_externas"
+  ],
+  "competencias": [
+    { "id": "ponteiros_opostos_convergentes", "nome": "Mover ponteiros das extremidades (esq/dir) até se cruzarem com invariante clara" },
+    { "id": "busca_par_ordenado", "nome": "Aproveitar ordenação para descartar metade do espaço ajustando esq ou dir" },
+    { "id": "leitura_e_escrita_in_place", "nome": "Usar ponteiro lento (escrita) e rápido (leitura) para compactar/mover elementos in-place em O(1) de espaço" },
+    { "id": "mesclagem_duas_sequencias", "nome": "Combinar duas sequências ordenadas sem reordenar o resultado" },
+    { "id": "pular_duplicados_ordenado", "nome": "Avançar ponteiros pulando duplicados para gerar tuplas únicas sem HashSet extra" },
+    { "id": "escolha_gulosa_extremidades", "nome": "Provar qual ponteiro deve avançar em problemas de área/volume (ex.: menor altura)" },
+    { "id": "reducao_k_sum_para_2_sum", "nome": "Fixar um elemento e aplicar dois ponteiros no restante para resolver 3Sum em O(n²)" }
+  ],
+  "casos_extremos_obrigatorios": [
+    "array_vazio",
+    "um_ou_dois_elementos",
+    "todos_iguais",
+    "todos_negativos_ou_positivos",
+    "duplicados_consecutivos_no_inicio_e_fim",
+    "sem_solucao",
+    "alturas_com_zero"
+  ],
+  "bosses_leetcode": [
+    {
+      "numero": 283,
+      "titulo": "Move Zeroes",
+      "dificuldade": "Easy",
+      "competencias_exigidas": ["leitura_e_escrita_in_place"]
+    },
+    {
+      "numero": 167,
+      "titulo": "Two Sum II - Input Array Is Sorted",
+      "dificuldade": "Medium",
+      "competencias_exigidas": ["ponteiros_opostos_convergentes", "busca_par_ordenado"]
+    },
+    {
+      "numero": 11,
+      "titulo": "Container With Most Water",
+      "dificuldade": "Medium",
+      "competencias_exigidas": ["ponteiros_opostos_convergentes", "escolha_gulosa_extremidades"]
+    },
+    {
+      "numero": 15,
+      "titulo": "3Sum",
+      "dificuldade": "Medium",
+      "competencias_exigidas": ["busca_par_ordenado", "pular_duplicados_ordenado", "reducao_k_sum_para_2_sum"]
+    }
+  ],
+  "sugestoes_vida_real": [
+    "Fazer merge de dois feeds/logs ordenados por timestamp mantendo estabilidade",
+    "Deduplicar e compactar registros ordenados em fluxo de ETL com baixo consumo de memória",
+    "Emparelhar ofertas de compra e venda (order book simplificado) dentro de um orçamento alvo"
+  ]
+}

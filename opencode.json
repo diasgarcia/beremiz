@@ -1,0 +1,54 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "beremiz",
+  "agents": {
+    "beremiz": {
+      "description": "Mentor principal Beremiz: onboarding, teoria, revisão, prova de mesa e ritmo da trilha",
+      "mode": "primary",
+      "color": "#e8c15c",
+      "system": "{file:./.beremiz/agentes/beremiz.md}",
+      "permissions": [
+        { "action": "task", "resource": "*", "effect": "deny" },
+        { "action": "task", "resource": "verificador", "effect": "allow" },
+        { "action": "task", "resource": "revisor", "effect": "allow" },
+        { "action": "task", "resource": "criador-exercicio", "effect": "allow" },
+        { "action": "task", "resource": "guardiao-git", "effect": "allow" }
+      ]
+    },
+    "verificador": {
+      "description": "Validação técnica objetiva via beremiz-engine sem editar código",
+      "mode": "subagent",
+      "system": "{file:./.beremiz/agentes/verificador.md}",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "task", "resource": "*", "effect": "deny" }
+      ]
+    },
+    "revisor": {
+      "description": "Revisão semântica, idiomática, clean code e complexidade sem editar código",
+      "mode": "subagent",
+      "system": "{file:./.beremiz/agentes/revisor.md}",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "task", "resource": "*", "effect": "deny" }
+      ]
+    },
+    "criador-exercicio": {
+      "description": "Cria exatamente um próximo exercício permitido sem implementar a solução",
+      "mode": "subagent",
+      "system": "{file:./.beremiz/agentes/criador-exercicio.md}",
+      "permissions": [
+        { "action": "task", "resource": "*", "effect": "deny" }
+      ]
+    },
+    "guardiao-git": {
+      "description": "Valida branch e cria no máximo um commit explícito quando autorizado",
+      "mode": "subagent",
+      "system": "{file:./.beremiz/agentes/guardiao-git.md}",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "task", "resource": "*", "effect": "deny" }
+      ]
+    }
+  }
+}

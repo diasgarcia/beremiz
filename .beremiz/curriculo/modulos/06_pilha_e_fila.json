@@ -1,0 +1,60 @@
+{
+  "id": "06_pilha_e_fila",
+  "numero": 6,
+  "slug": "pilha-e-fila",
+  "nome": "Pilha e fila",
+  "enigma_abertura": "O enigma das caixas empilhadas e da fila da fonte: a ordem em que você guarda decisões pendentes (LIFO ou FIFO) define se o problema se resolve de forma natural.",
+  "pre_requisitos": ["01_arrays_e_loops", "02_strings", "03_hashmap_e_hashset"],
+  "restricoes_abstratas": [
+    "sem_bibliotecas_externas"
+  ],
+  "competencias": [
+    { "id": "pilha_lifo_basica", "nome": "Usar pilha (push/pop/peek) tratando pilha vazia antes de consultar o topo" },
+    { "id": "pilha_estruturas_aninhadas", "nome": "Validar pares aninhados (parênteses, colchetes, chaves, tags) verificando sobra no final" },
+    { "id": "pilha_avaliacao_expressoes", "nome": "Avaliar expressões pós-fixas (RPN) e simular operações de desfazer/navegação" },
+    { "id": "pilha_auxiliar_min_o1", "nome": "Manter estado auxiliar sincronizado na pilha para consultar mínimo em O(1)" },
+    { "id": "pilha_monotonica", "nome": "Usar pilha monotônica para encontrar próximo elemento maior/menor em O(n)" },
+    { "id": "fila_fifo_e_deque", "nome": "Usar fila real em O(1) (deque/fila circular) evitando remoção O(n) no início de array" },
+    { "id": "fila_com_pilhas", "nome": "Simular fila com duas pilhas compreendendo custo amortizado O(1)" }
+  ],
+  "casos_extremos_obrigatorios": [
+    "entrada_vazia",
+    "fechamento_sem_abertura",
+    "abertura_nao_fechada",
+    "ordem_cruzada_invalida",
+    "sequencia_estritamente_crescente_ou_decrescente",
+    "valores_duplicados_no_minimo",
+    "operacao_em_estrutura_vazia"
+  ],
+  "bosses_leetcode": [
+    {
+      "numero": 20,
+      "titulo": "Valid Parentheses",
+      "dificuldade": "Easy",
+      "competencias_exigidas": ["pilha_lifo_basica", "pilha_estruturas_aninhadas"]
+    },
+    {
+      "numero": 155,
+      "titulo": "Min Stack",
+      "dificuldade": "Medium",
+      "competencias_exigidas": ["pilha_lifo_basica", "pilha_auxiliar_min_o1"]
+    },
+    {
+      "numero": 150,
+      "titulo": "Evaluate Reverse Polish Notation",
+      "dificuldade": "Medium",
+      "competencias_exigidas": ["pilha_lifo_basica", "pilha_avaliacao_expressoes"]
+    },
+    {
+      "numero": 739,
+      "titulo": "Daily Temperatures",
+      "dificuldade": "Medium",
+      "competencias_exigidas": ["pilha_lifo_basica", "pilha_monotonica"]
+    }
+  ],
+  "sugestoes_vida_real": [
+    "Implementar histórico de undo/redo de um editor ou navegação de rotas com pilha",
+    "Validar tags HTML/XML aninhadas ou normalizar caminhos Unix (/a/./b/../c)",
+    "Simular fila de processamento de jobs com prioridade simples ou janela de requisições recentes"
+  ]
+}

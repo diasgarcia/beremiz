@@ -1,0 +1,59 @@
+{
+  "id": "10_arvores",
+  "numero": 10,
+  "slug": "arvores",
+  "nome": "Árvores",
+  "enigma_abertura": "O enigma das ramificações autossimilares: cada ramo de uma árvore é outra árvore inteira — resolver para um nó e seus dois filhos resolve para a floresta toda.",
+  "pre_requisitos": ["06_pilha_e_fila", "08_recursao_e_backtracking", "09_lista_encadeada"],
+  "restricoes_abstratas": [
+    "sem_bibliotecas_externas"
+  ],
+  "competencias": [
+    { "id": "dfs_ordens_percurso", "nome": "Percorrer árvore em pré-ordem, em-ordem e pós-ordem (recursivo e iterativo)" },
+    { "id": "altura_profundidade_e_folhas", "nome": "Calcular altura, profundidade e somas/caminhos até folhas tratando corretamente nó nulo vs folha" },
+    { "id": "transformacao_e_comparacao_estrutural", "nome": "Inverter árvore e comparar igualdade/simetria estrutural de subárvores" },
+    { "id": "bfs_por_niveis", "nome": "Percorrer árvore por níveis usando fila e controlando o tamanho exato de cada nível" },
+    { "id": "propriedades_bst_limites", "nome": "Validar e buscar em Árvore Binária de Busca propagando limites (min, max) em vez de checar apenas filhos diretos" },
+    { "id": "ancestral_comum_e_diametro", "nome": "Combinar retorno bottom-up de subárvores para calcular diâmetro e menor ancestral comum (LCA)" }
+  ],
+  "casos_extremos_obrigatorios": [
+    "arvore_vazia",
+    "apenas_raiz",
+    "arvore_totalmente_desbalanceada_lista",
+    "arvore_com_valores_negativos",
+    "violacao_bst_em_neto",
+    "valores_duplicados_em_bst",
+    "no_com_apenas_um_filho"
+  ],
+  "bosses_leetcode": [
+    {
+      "numero": 104,
+      "titulo": "Maximum Depth of Binary Tree",
+      "dificuldade": "Easy",
+      "competencias_exigidas": ["dfs_ordens_percurso", "altura_profundidade_e_folhas"]
+    },
+    {
+      "numero": 226,
+      "titulo": "Invert Binary Tree",
+      "dificuldade": "Easy",
+      "competencias_exigidas": ["dfs_ordens_percurso", "transformacao_e_comparacao_estrutural"]
+    },
+    {
+      "numero": 102,
+      "titulo": "Binary Tree Level Order Traversal",
+      "dificuldade": "Medium",
+      "competencias_exigidas": ["bfs_por_niveis"]
+    },
+    {
+      "numero": 98,
+      "titulo": "Validate Binary Search Tree",
+      "dificuldade": "Medium",
+      "competencias_exigidas": ["dfs_ordens_percurso", "propriedades_bst_limites"]
+    }
+  ],
+  "sugestoes_vida_real": [
+    "Construir menu hierárquico (categorias -> subcategorias) a partir de lista plana de registros de banco",
+    "Avaliar uma árvore de regras/filtros (AND/OR/NOT) como motor simples de busca ou feature flags",
+    "Calcular tamanho total de diretórios e encontrar arquivos maiores em uma estrutura hierárquica"
+  ]
+}

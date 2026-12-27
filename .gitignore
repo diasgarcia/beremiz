@@ -1,0 +1,33 @@
+# Binário local do motor Beremiz
+.beremiz/bin/
+
+# Build do motor Rust, docs mdBook e staging npm
+engine/target/
+docs/book/
+npm-dist/
+
+# Artefatos de compilação e dependências dentro das trilhas
+trilhas/**/node_modules/
+trilhas/**/dist/
+trilhas/**/coverage/
+trilhas/**/*.tsbuildinfo
+trilhas/**/target/
+trilhas/**/__pycache__/
+trilhas/**/*.pyc
+trilhas/**/.venv/
+trilhas/**/.mypy_cache/
+trilhas/**/.pytest_cache/
+trilhas/**/build/
+trilhas/**/*.o
+trilhas/**/*.obj
+trilhas/**/*.exe
+trilhas/**/*.out
+trilhas/**/*.class
+
+# Arquivos de ambiente, logs e sistema operacional
+.ai-memory.toml
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
