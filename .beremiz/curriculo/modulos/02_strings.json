@@ -1,0 +1,67 @@
+{
+  "id": "02_strings",
+  "numero": 2,
+  "slug": "strings",
+  "nome": "Strings",
+  "enigma_abertura": "O enigma dos manuscritos selados: uma palavra é um array imutável de símbolos — cada concatenação descuidada multiplica o trabalho invisivelmente.",
+  "pre_requisitos": ["01_arrays_e_loops"],
+  "restricoes_abstratas": [
+    "sem_metodos_prontos_colecao",
+    "sem_ordenacao_pronta",
+    "sem_hash_antes_modulo_3",
+    "sem_regex",
+    "sem_bibliotecas_externas"
+  ],
+  "competencias": [
+    { "id": "percurso_caracteres", "nome": "Percorrer caracteres, classificar vogais/dígitos/letras e lidar com maiúsculas/minúsculas" },
+    { "id": "construcao_eficiente_string", "nome": "Construir strings sem concatenação O(n²) em laço (buffer/StringBuilder/lista de partes)" },
+    { "id": "inversao_e_palindromo", "nome": "Inverter texto e verificar palíndromo comparando extremidades" },
+    { "id": "busca_e_substring_manual", "nome": "Localizar primeira ocorrência de caractere/subtexto e extrair fatia validando índices" },
+    { "id": "maquina_estados_palavras", "nome": "Contar palavras e remover espaços extras usando transição de estado (dentro/fora de palavra)" },
+    { "id": "duplicados_consecutivos_sentinela", "nome": "Compactar ou remover caracteres duplicados consecutivos com sentinela" },
+    { "id": "prefixo_comum", "nome": "Comparar múltiplas strings coluna a coluna até o limite da menor" },
+    { "id": "frequencia_ascii_array_fixo", "nome": "Contar frequência de letras usando array de tamanho fixo (26/128/256) sem HashMap" },
+    { "id": "trim_e_filtragem_manual", "nome": "Implementar trim manual e normalização ignorando caracteres não alfanuméricos" }
+  ],
+  "casos_extremos_obrigatorios": [
+    "string_vazia",
+    "um_caractere",
+    "apenas_espacos",
+    "espacos_multiplos_e_bordas",
+    "maiusculas_e_minusculas_misturadas",
+    "pontuacao_e_simbolos",
+    "todos_caracteres_iguais",
+    "sem_match"
+  ],
+  "bosses_leetcode": [
+    {
+      "numero": 344,
+      "titulo": "Reverse String",
+      "dificuldade": "Easy",
+      "competencias_exigidas": ["percurso_caracteres", "inversao_e_palindromo"]
+    },
+    {
+      "numero": 14,
+      "titulo": "Longest Common Prefix",
+      "dificuldade": "Easy",
+      "competencias_exigidas": ["percurso_caracteres", "prefixo_comum"]
+    },
+    {
+      "numero": 125,
+      "titulo": "Valid Palindrome",
+      "dificuldade": "Easy",
+      "competencias_exigidas": ["percurso_caracteres", "inversao_e_palindromo", "trim_e_filtragem_manual"]
+    },
+    {
+      "numero": 28,
+      "titulo": "Find the Index of the First Occurrence in a String",
+      "dificuldade": "Easy",
+      "competencias_exigidas": ["busca_e_substring_manual", "percurso_caracteres"]
+    }
+  ],
+  "sugestoes_vida_real": [
+    "Sanitizar e gerar slug de URL a partir de títulos de artigos usando métodos nativos de string/regex",
+    "Fazer parser simples de linhas CSV/logs extraindo timestamp, nível e mensagem",
+    "Mascarar dados sensíveis (e-mail, CPF/cartão) em logs de auditoria"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "03_hashmap_e_hashset",
+  "numero": 3,
+  "slug": "hashmap-e-hashset",
+  "nome": "HashMap e HashSet",
+  "enigma_abertura": "O enigma do catálogo instantâneo: trocar um pouco de memória por uma pergunta respondida em tempo constante transforma O(n²) em O(n).",
+  "pre_requisitos": ["01_arrays_e_loops", "02_strings"],
+  "restricoes_abstratas": [
+    "sem_ordenacao_como_atalho_de_hash",
+    "sem_bibliotecas_externas"
+  ],
+  "competencias": [
+    { "id": "set_pertinencia_o1", "nome": "Usar conjunto (HashSet) para consulta de pertinência em O(1)" },
+    { "id": "set_duplicados_e_intersecao", "nome": "Detectar duplicados e calcular interseção/diferença entre coleções" },
+    { "id": "map_frequencia_generica", "nome": "Contar frequências de valores arbitrários (números, palavras, caracteres Unicode)" },
+    { "id": "map_primeiro_unico", "nome": "Combinar duas passagens (contagem + ordem original) para encontrar primeiro elemento único" },
+    { "id": "map_complemento_uma_passagem", "nome": "Armazenar elementos vistos e buscar complemento (alvo - atual) em passagem única" },
+    { "id": "map_protecao_mesmo_indice", "nome": "Evitar que um elemento se combine consigo mesmo (ex.: [3, 3] alvo 6 vs [3, 2, 4] alvo 6)" },
+    { "id": "map_isomorfismo_bijeccao", "nome": "Validar mapeamento bijetor (1 para 1 em ambas as direções)" },
+    { "id": "map_agrupamento_chave_canonica", "nome": "Agrupar itens equivalentes usando chave canônica (ex.: assinatura de frequência)" },
+    { "id": "map_soma_prefixo_subarray", "nome": "Combinar soma de prefixo com HashMap para contar subarrays com soma alvo" }
+  ],
+  "casos_extremos_obrigatorios": [
+    "entrada_vazia",
+    "unico_elemento",
+    "todos_iguais",
+    "valores_negativos",
+    "zeros_multiplos",
+    "mesmo_elemento_metade_do_alvo",
+    "sem_solucao",
+    "colisao_de_chaves_ou_tamanhos_diferentes"
+  ],
+  "bosses_leetcode": [
+    {
+      "numero": 217,
+      "titulo": "Contains Duplicate",
+      "dificuldade": "Easy",
+      "competencias_exigidas": ["set_pertinencia_o1", "set_duplicados_e_intersecao"]
+    },
+    {
+      "numero": 242,
+      "titulo": "Valid Anagram",
+      "dificuldade": "Easy",
+      "competencias_exigidas": ["map_frequencia_generica"]
+    },
+    {
+      "numero": 1,
+      "titulo": "Two Sum",
+      "dificuldade": "Easy",
+      "competencias_exigidas": ["map_complemento_uma_passagem", "map_protecao_mesmo_indice"]
+    },
+    {
+      "numero": 49,
+      "titulo": "Group Anagrams",
+      "dificuldade": "Medium",
+      "competencias_exigidas": ["map_frequencia_generica", "map_agrupamento_chave_canonica"]
+    },
+    {
+      "numero": 560,
+      "titulo": "Subarray Sum Equals K",
+      "dificuldade": "Medium",
+      "competencias_exigidas": ["map_frequencia_generica", "map_soma_prefixo_subarray"]
+    }
+  ],
+  "sugestoes_vida_real": [
+    "Agrupar pedidos de e-commerce por categoria/status e somar faturamento usando estruturas e utilitários idiomáticos da linguagem",
+    "Detectar requisições duplicadas por idempotency-key e reconciliar duas listas de IDs (banco vs gateway de pagamento)",
+    "Construir índice invertido simples de busca por tags em um catálogo de documentos"
+  ]
+}
