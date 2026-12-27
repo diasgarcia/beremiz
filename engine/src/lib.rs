@@ -1,3 +1,4 @@
+pub mod agents;
 pub mod ccn;
 pub mod init;
 pub mod lint;

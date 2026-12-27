@@ -433,8 +433,15 @@ fn ponta_a_ponta_scaffold_new_cria_workspace_limpo_sem_engine() {
     let tmp = tempfile::tempdir().unwrap();
     let destino = tmp.path().join("meu-beremiz");
 
-    let res = beremiz_engine::scaffold::criar_workspace(&destino, false).unwrap();
+    let res = beremiz_engine::scaffold::criar_workspace(
+        &destino,
+        false,
+        beremiz_engine::agents::AgenteAlvo::Opencode,
+    )
+    .unwrap();
     assert!(res.arquivos_criados > 25);
+    assert_eq!(res.agente, "opencode");
+    assert!(destino.join("opencode.json").is_file());
 
     // Deve conter tudo que o aluno precisa, mas NÃO o código-fonte engine/ nem .ai-memory.toml
     assert!(destino.join("AGENTS.md").is_file());
@@ -449,7 +456,12 @@ fn ponta_a_ponta_scaffold_new_cria_workspace_limpo_sem_engine() {
     assert!(!destino.join(".ai-memory.toml").exists());
 
     // Recusa sobrescrever diretório não-vazio sem --force
-    assert!(beremiz_engine::scaffold::criar_workspace(&destino, false).is_err());
+    assert!(beremiz_engine::scaffold::criar_workspace(
+        &destino,
+        false,
+        beremiz_engine::agents::AgenteAlvo::Padrao
+    )
+    .is_err());
 
     // Estado inicial deve ser aguardando-configuracao (trilha_ativa == None)
     let st = state::carregar_estado(&destino).unwrap();

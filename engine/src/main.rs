@@ -3,6 +3,7 @@ use std::process::ExitCode;
 
 use clap::{Parser, Subcommand};
 
+use beremiz_engine::agents::{self, AgenteAlvo};
 use beremiz_engine::ccn;
 use beremiz_engine::init;
 use beremiz_engine::pack;
@@ -36,9 +37,17 @@ enum Comando {
         /// Diretório de destino (padrão: diretório atual)
         #[arg(default_value = ".")]
         destino: PathBuf,
+        /// Agente de código alvo (opencode, claude, cursor, copilot, padrao, todos)
+        #[arg(long)]
+        agent: Option<String>,
         /// Sobrescreve arquivos existentes no diretório de destino
         #[arg(long)]
         force: bool,
+    },
+    /// Configura o adaptador de um agente específico no workspace atual (ex: opencode, claude, cursor, copilot, padrao, todos)
+    SetupAgent {
+        /// Nome do agente (opencode, claude, cursor, copilot, padrao, todos)
+        agent: String,
     },
     /// Verifica se o runtime/compilador da linguagem está instalado
     Doctor {
@@ -106,24 +115,79 @@ fn main() -> ExitCode {
     let root = resolver_root(cli.root);
 
     match cli.comando {
-        Comando::New { destino, force } => match scaffold::criar_workspace(&destino, force) {
-            Ok(res) => {
-                if cli.json {
-                    println!("{}", serde_json::to_string_pretty(&res).unwrap());
-                } else {
-                    println!(
-                        "Workspace Beremiz criado em '{}' ({} arquivos).",
-                        res.destino, res.arquivos_criados
-                    );
-                    println!("Próximo passo: abra a pasta no seu editor + agente de código e diga \"oi\" (ou acione a skill continuar).");
+        Comando::New {
+            destino,
+            agent,
+            force,
+        } => {
+            let alvo = match agent {
+                Some(ref nome) => match AgenteAlvo::parsear(nome) {
+                    Ok(a) => a,
+                    Err(e) => {
+                        eprintln!("Erro: {}", e);
+                        return ExitCode::FAILURE;
+                    }
+                },
+                None if cli.json => AgenteAlvo::Padrao,
+                None => agents::perguntar_agente_interativo(),
+            };
+
+            match scaffold::criar_workspace(&destino, force, alvo) {
+                Ok(res) => {
+                    if cli.json {
+                        println!("{}", serde_json::to_string_pretty(&res).unwrap());
+                    } else {
+                        println!(
+                            "Workspace Beremiz criado em '{}' ({} arquivos, agente: {}).",
+                            res.destino, res.arquivos_criados, res.agente
+                        );
+                        if !res.arquivos_agente.is_empty() {
+                            println!("Adaptador criado: {}", res.arquivos_agente.join(", "));
+                        }
+                        println!("Próximo passo: abra a pasta no seu editor + agente de código e diga \"oi\" (ou acione a skill continuar).");
+                    }
+                    ExitCode::SUCCESS
                 }
-                ExitCode::SUCCESS
+                Err(e) => {
+                    eprintln!("Erro: {}", e);
+                    ExitCode::FAILURE
+                }
             }
-            Err(e) => {
-                eprintln!("Erro: {}", e);
-                ExitCode::FAILURE
+        }
+
+        Comando::SetupAgent { agent } => {
+            let alvo = match AgenteAlvo::parsear(&agent) {
+                Ok(a) => a,
+                Err(e) => {
+                    eprintln!("Erro: {}", e);
+                    return ExitCode::FAILURE;
+                }
+            };
+            match agents::configurar_agente(&root, alvo) {
+                Ok(res) => {
+                    if cli.json {
+                        println!("{}", serde_json::to_string_pretty(&res).unwrap());
+                    } else if res.arquivos_criados.is_empty() {
+                        println!(
+                            "Agente '{}' já usa nativamente AGENTS.md + .agents/skills/ (nenhum arquivo extra necessário).",
+                            res.agente
+                        );
+                    } else {
+                        println!(
+                            "Adaptador '{}' configurado em {}: {}",
+                            res.agente,
+                            root.display(),
+                            res.arquivos_criados.join(", ")
+                        );
+                    }
+                    ExitCode::SUCCESS
+                }
+                Err(e) => {
+                    eprintln!("Erro: {}", e);
+                    ExitCode::FAILURE
+                }
             }
-        },
+        }
 
         Comando::Doctor { lang } => match pack::carregar_pack(&root, &lang) {
             Ok(carregado) => {

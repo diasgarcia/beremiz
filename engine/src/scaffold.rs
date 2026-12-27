@@ -21,12 +21,18 @@ const ARMADILHAS_INICIAL: &str = r#"{
 pub struct ResultadoNew {
     pub destino: String,
     pub arquivos_criados: usize,
+    pub agente: String,
+    pub arquivos_agente: Vec<String>,
 }
 
 /// Materializa um workspace limpo de estudos do Beremiz (sem o código-fonte `engine/`),
 /// contendo AGENTS.md, .agents/skills/, .beremiz/ (agentes, regras, currículo, packs e estado limpo),
 /// scripts/ e PROGRESSO.md.
-pub fn criar_workspace(destino: &Path, sobrescrever: bool) -> Result<ResultadoNew, String> {
+pub fn criar_workspace(
+    destino: &Path,
+    sobrescrever: bool,
+    agente: crate::agents::AgenteAlvo,
+) -> Result<ResultadoNew, String> {
     if destino.exists() && !sobrescrever {
         let mut entries = std::fs::read_dir(destino)
             .map_err(|e| format!("erro ao inspecionar {}: {}", destino.display(), e))?;
@@ -71,8 +77,13 @@ pub fn criar_workspace(destino: &Path, sobrescrever: bool) -> Result<ResultadoNe
         .map_err(|e| format!("erro ao escrever armadilhas.json: {}", e))?;
     criados += 2;
 
+    let setup_ag = crate::agents::configurar_agente(destino, agente)?;
+    criados += setup_ag.arquivos_criados.len();
+
     Ok(ResultadoNew {
         destino: destino.to_string_lossy().into_owned(),
         arquivos_criados: criados,
+        agente: setup_ag.agente,
+        arquivos_agente: setup_ag.arquivos_criados,
     })
 }
