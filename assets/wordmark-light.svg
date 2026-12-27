@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 189 64" role="img" aria-label="beremiz">
+  <g fill="#18181b" fill-rule="evenodd">
+    <!-- b -->
+    <path d="M8 14 H13 V24 H24 L28 28 V42 L24 46 H8 Z M13 29 V41 H23 V29 Z" />
+    <!-- e -->
+    <path d="M39 24 H51 L55 28 V37 H40 V41 H54 V46 H39 L35 42 V28 Z M40 29 V33 H50 V29 Z" />
+    <!-- r -->
+    <path d="M62 24 H76 V29 H67 V46 H62 Z" />
+    <!-- e -->
+    <path d="M84 24 H96 L100 28 V37 H85 V41 H99 V46 H84 L80 42 V28 Z M85 29 V33 H95 V29 Z" />
+    <!-- m -->
+    <path d="M107 24 H134 L138 28 V46 H133 V29 H125 V46 H120 V29 H112 V46 H107 Z" />
+    <!-- i -->
+    <path d="M146 14 H151 V19 H146 Z M146 24 H151 V46 H146 Z" />
+    <!-- z -->
+    <path d="M159 24 H181 V29 L167 41 H181 V46 H159 V41 L173 29 H159 Z" />
+  </g>
+</svg>
