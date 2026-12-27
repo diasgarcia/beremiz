@@ -1,6 +1,6 @@
 {
   "name": "@diasgarcia/beremiz",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Plataforma agnóstica de linguagem para mentoria progressiva de algoritmos e estruturas de dados até problemas reais do LeetCode.",
   "license": "AGPL-3.0-only",
   "repository": {
@@ -32,9 +32,9 @@
     "node": ">=18"
   },
   "optionalDependencies": {
-    "@diasgarcia/beremiz-win32-x64": "0.1.0",
-    "@diasgarcia/beremiz-linux-x64": "0.1.0",
-    "@diasgarcia/beremiz-darwin-arm64": "0.1.0",
-    "@diasgarcia/beremiz-darwin-x64": "0.1.0"
+    "@diasgarcia/beremiz-win32-x64": "0.2.0",
+    "@diasgarcia/beremiz-linux-x64": "0.2.0",
+    "@diasgarcia/beremiz-darwin-arm64": "0.2.0",
+    "@diasgarcia/beremiz-darwin-x64": "0.2.0"
   }
 }
