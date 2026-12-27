@@ -1,6 +1,6 @@
 [package]
 name = "beremiz-engine"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 license = "AGPL-3.0-only"
 description = "Motor cross-platform de validação, CCN via tree-sitter, lint pedagógico e observação de complexidade do Beremiz."
