@@ -468,3 +468,37 @@ fn ponta_a_ponta_scaffold_new_cria_workspace_limpo_sem_engine() {
     assert!(st.trilha_ativa.is_none());
 }
 
+#[test]
+fn ponta_a_ponta_update_preserva_estado_e_trilhas() {
+    let tmp = tempfile::tempdir().unwrap();
+    let destino = tmp.path().join("meu-beremiz");
+
+    beremiz_engine::scaffold::criar_workspace(
+        &destino,
+        false,
+        beremiz_engine::agents::AgenteAlvo::Opencode,
+    )
+    .unwrap();
+
+    // Simula progresso e solução do aluno + alteração antiga em AGENTS.md
+    let estado_custom = "{\n  \"versao_schema\": 1,\n  \"trilha_ativa\": \"python\",\n  \"trilhas\": {}\n}\n";
+    std::fs::write(destino.join(".beremiz/estado.json"), estado_custom).unwrap();
+    let ex_aluno = destino.join("trilhas/python/exercicios/01_arrays_e_loops/exercicio_01.py");
+    std::fs::create_dir_all(ex_aluno.parent().unwrap()).unwrap();
+    std::fs::write(&ex_aluno, "# codigo do aluno").unwrap();
+    std::fs::write(destino.join("AGENTS.md"), "# versao antiga").unwrap();
+
+    // Dry-run detecta alteração mas não escreve
+    let dry = beremiz_engine::scaffold::atualizar_workspace(&destino, true).unwrap();
+    assert!(dry.atualizados.contains(&"AGENTS.md".to_string()));
+    assert_eq!(std::fs::read_to_string(destino.join("AGENTS.md")).unwrap(), "# versao antiga");
+
+    // Update real restaura AGENTS.md mas preserva estado.json, trilhas/ e opencode.json
+    let real = beremiz_engine::scaffold::atualizar_workspace(&destino, false).unwrap();
+    assert!(real.atualizados.contains(&"AGENTS.md".to_string()));
+    assert_ne!(std::fs::read_to_string(destino.join("AGENTS.md")).unwrap(), "# versao antiga");
+    assert_eq!(std::fs::read_to_string(destino.join(".beremiz/estado.json")).unwrap(), estado_custom);
+    assert_eq!(std::fs::read_to_string(&ex_aluno).unwrap(), "# codigo do aluno");
+    assert!(destino.join("opencode.json").is_file());
+}
+

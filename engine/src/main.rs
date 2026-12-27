@@ -59,8 +59,16 @@ enum Comando {
         #[arg(long)]
         lang: String,
     },
+    /// Atualiza arquivos da plataforma (AGENTS.md, skills, agentes, currículo, packs e scripts) sem alterar trilhas/ nem estado.json
+    Update {
+        /// Apenas exibe o que seria atualizado, sem modificar arquivos
+        #[arg(long)]
+        dry_run: bool,
+    },
     /// Executa validação, testes, CCN, lint pedagógico e observação de escala
     Run {
+        /// Caminho opcional do exercício (atalho posicional para --file)
+        arquivo: Option<PathBuf>,
         #[arg(long)]
         lang: Option<String>,
         #[arg(long)]
@@ -240,10 +248,45 @@ fn main() -> ExitCode {
             }
         },
 
-        Comando::Run { lang, file, modulo } => {
+        Comando::Update { dry_run } => match scaffold::atualizar_workspace(&root, dry_run) {
+            Ok(res) => {
+                if cli.json {
+                    println!("{}", serde_json::to_string_pretty(&res).unwrap());
+                } else {
+                    let prefixo = if res.dry_run { "[dry-run] " } else { "" };
+                    println!(
+                        "{}Workspace '{}' verificado: {} atualizado(s), {} criado(s), {} inalterado(s).",
+                        prefixo,
+                        res.destino,
+                        res.atualizados.len(),
+                        res.criados.len(),
+                        res.inalterados
+                    );
+                    for f in &res.atualizados {
+                        println!("  ~ {}", f);
+                    }
+                    for f in &res.criados {
+                        println!("  + {}", f);
+                    }
+                    println!("Preservados intactos: trilhas/, .beremiz/estado.json, .beremiz/armadilhas.json e linguagens-locais/.");
+                }
+                ExitCode::SUCCESS
+            }
+            Err(e) => {
+                eprintln!("Erro: {}", e);
+                ExitCode::FAILURE
+            }
+        },
+
+        Comando::Run {
+            arquivo,
+            lang,
+            file,
+            modulo,
+        } => {
             let opcoes = OpcoesRun {
                 lang_override: lang,
-                file_override: file,
+                file_override: file.or(arquivo),
                 modulo_override: modulo,
             };
             match runner::executar_exercicio(&root, &opcoes) {

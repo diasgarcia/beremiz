@@ -25,6 +25,86 @@ pub struct ResultadoNew {
     pub arquivos_agente: Vec<String>,
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ResultadoUpdate {
+    pub destino: String,
+    pub dry_run: bool,
+    pub criados: Vec<String>,
+    pub atualizados: Vec<String>,
+    pub inalterados: usize,
+}
+
+/// Atualiza os arquivos de plataforma de um workspace Beremiz existente (`AGENTS.md`,
+/// `.agents/skills/`, `.beremiz/{agentes,regras,curriculo,linguagens}/`, `scripts/` e `README.md`)
+/// preservando intactos `trilhas/`, `.beremiz/estado.json`, `.beremiz/armadilhas.json`,
+/// `.beremiz/linguagens-locais/`, `.gitignore` e arquivos de adaptadores de agente.
+pub fn atualizar_workspace(root: &Path, dry_run: bool) -> Result<ResultadoUpdate, String> {
+    if !root.join(".beremiz").is_dir() {
+        return Err(format!(
+            "diretório '{}' não parece ser um workspace Beremiz (.beremiz/ não encontrado)",
+            root.display()
+        ));
+    }
+
+    let mut criados = Vec::new();
+    let mut atualizados = Vec::new();
+    let mut inalterados = 0usize;
+
+    for (rel, bytes) in SCAFFOLD_FILES {
+        // Nunca sobrescreve arquivos que pertencem ao estado/personalização do aluno
+        if matches!(*rel, "PROGRESSO.md" | ".gitignore") {
+            continue;
+        }
+
+        let full = root.join(rel);
+        if full.is_file() {
+            let atual = std::fs::read(&full)
+                .map_err(|e| format!("erro ao ler {}: {}", full.display(), e))?;
+            if atual == *bytes {
+                inalterados += 1;
+                continue;
+            }
+            if !dry_run {
+                std::fs::write(&full, bytes)
+                    .map_err(|e| format!("erro ao atualizar {}: {}", full.display(), e))?;
+                #[cfg(unix)]
+                if rel.ends_with(".sh") {
+                    use std::os::unix::fs::PermissionsExt;
+                    let _ = std::fs::set_permissions(&full, std::fs::Permissions::from_mode(0o755));
+                }
+            }
+            atualizados.push((*rel).to_string());
+        } else {
+            if !dry_run {
+                if let Some(parent) = full.parent() {
+                    std::fs::create_dir_all(parent)
+                        .map_err(|e| format!("erro ao criar {}: {}", parent.display(), e))?;
+                }
+                std::fs::write(&full, bytes)
+                    .map_err(|e| format!("erro ao escrever {}: {}", full.display(), e))?;
+                #[cfg(unix)]
+                if rel.ends_with(".sh") {
+                    use std::os::unix::fs::PermissionsExt;
+                    let _ = std::fs::set_permissions(&full, std::fs::Permissions::from_mode(0o755));
+                }
+            }
+            criados.push((*rel).to_string());
+        }
+    }
+
+    if !dry_run {
+        let _ = crate::state::sincronizar_progresso(root);
+    }
+
+    Ok(ResultadoUpdate {
+        destino: root.to_string_lossy().into_owned(),
+        dry_run,
+        criados,
+        atualizados,
+        inalterados,
+    })
+}
+
 /// Materializa um workspace limpo de estudos do Beremiz (sem o código-fonte `engine/`),
 /// contendo AGENTS.md, .agents/skills/, .beremiz/ (agentes, regras, currículo, packs e estado limpo),
 /// scripts/ e PROGRESSO.md.
