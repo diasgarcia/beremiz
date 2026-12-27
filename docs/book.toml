@@ -1,0 +1,23 @@
+[book]
+title = "beremiz"
+description = "Mentoria progressiva de algoritmos e estruturas de dados guiada por agentes de IA — agnóstica de linguagem, do zero a problemas reais do LeetCode."
+authors = ["Rafael Dias Garcia"]
+language = "pt-BR"
+src = "src"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[output.html]
+default-theme = "ayu"
+preferred-dark-theme = "ayu"
+git-repository-url = "https://github.com/diasgarcia/beremiz"
+edit-url-template = "https://github.com/diasgarcia/beremiz/edit/main/docs/{path}"
+site-url = "/"
+no-section-label = true
+additional-css = ["theme/custom.css"]
+
+[output.html.fold]
+enable = true
+level = 0
