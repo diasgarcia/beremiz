@@ -1,0 +1,40 @@
+{
+  "name": "@diasgarcia/beremiz",
+  "version": "0.1.0",
+  "description": "Plataforma agnóstica de linguagem para mentoria progressiva de algoritmos e estruturas de dados até problemas reais do LeetCode.",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/diasgarcia/beremiz.git"
+  },
+  "homepage": "https://github.com/diasgarcia/beremiz#readme",
+  "bugs": {
+    "url": "https://github.com/diasgarcia/beremiz/issues"
+  },
+  "keywords": [
+    "algorithms",
+    "data-structures",
+    "leetcode",
+    "mentorship",
+    "ai-agents",
+    "tree-sitter",
+    "cyclomatic-complexity",
+    "beremiz"
+  ],
+  "bin": {
+    "beremiz": "bin/beremiz.js"
+  },
+  "files": [
+    "bin/",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "optionalDependencies": {
+    "@diasgarcia/beremiz-win32-x64": "0.1.0",
+    "@diasgarcia/beremiz-linux-x64": "0.1.0",
+    "@diasgarcia/beremiz-darwin-arm64": "0.1.0",
+    "@diasgarcia/beremiz-darwin-x64": "0.1.0"
+  }
+}
