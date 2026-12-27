@@ -44,9 +44,9 @@ Você precisa ter instalada **apenas a linguagem que quer estudar** (por exemplo
 ### Via npm / npx (recomendado — workspace limpo sem `engine/`)
 
 ```bash
-npx @diasgarcia/beremiz new meus-estudos
+npx @diasgarcia/beremiz@latest new meus-estudos
 # ou informe o agente diretamente (opencode, claude, cursor, copilot, padrao, todos):
-npx @diasgarcia/beremiz new meus-estudos --agent opencode
+npx @diasgarcia/beremiz@latest new meus-estudos --agent opencode
 cd meus-estudos
 ```
 

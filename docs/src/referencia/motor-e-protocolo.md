@@ -4,7 +4,7 @@ O núcleo determinístico do projeto é o binário **`beremiz-engine`** (escrito
 
 ## Comandos do motor
 
-Você pode chamar o motor via `beremiz` (quando instalado via npm), `npx @diasgarcia/beremiz` ou pelos launchers `.\scripts\beremiz.ps1` / `./scripts/beremiz.sh`:
+Você pode chamar o motor via `beremiz` (quando instalado via npm), `npx @diasgarcia/beremiz@latest` ou pelos launchers `.\scripts\beremiz.ps1` / `./scripts/beremiz.sh`:
 
 | Comando | Finalidade |
 | --- | --- |

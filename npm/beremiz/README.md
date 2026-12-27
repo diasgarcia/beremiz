@@ -7,7 +7,9 @@ Motor cross-platform e gerador de workspace do **Beremiz** — plataforma agnós
 Crie um workspace de estudos limpo (sem precisar clonar o código-fonte do motor Rust):
 
 ```bash
-npx @diasgarcia/beremiz new meus-estudos
+npx @diasgarcia/beremiz@latest new meus-estudos
+# ou escolhendo o agente diretamente:
+npx @diasgarcia/beremiz@latest new meus-estudos --agent opencode
 cd meus-estudos
 ```
 
@@ -15,7 +17,8 @@ Depois, abra a pasta no seu editor (VS Code, Cursor, Neovim...) junto com seu ag
 
 ## Comandos principais
 
-- `beremiz new [pasta]` — cria um workspace limpo de estudos do Beremiz.
+- `beremiz new [pasta] [--agent <id>]` — cria um workspace limpo de estudos do Beremiz e configura o adaptador do agente.
+- `beremiz setup-agent <id>` — adiciona ou troca o adaptador de agente (`opencode`, `claude`, `cursor`, `copilot`, `padrao`, `todos`) no workspace atual.
 - `beremiz doctor --lang <id>` — verifica o runtime/compilador da linguagem escolhida.
 - `beremiz init --lang <id>` — materializa `trilhas/<id>/` e inicializa `.beremiz/estado.json`.
 - `beremiz run [--file <arquivo>] [--json]` — valida compilação/tipos, executa testes, calcula CCN (`tree-sitter` ou heurístico), aplica lint pedagógico e observa escala Big-O (não bloqueante).

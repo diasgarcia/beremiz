@@ -22,9 +22,9 @@ Você precisa ter instalada **apenas a linguagem que deseja estudar** (por exemp
 Cria uma pasta limpa de estudos **sem** baixar o código-fonte Rust do motor (`engine/`) nem o histórico Git do repositório principal:
 
 ```bash
-npx @diasgarcia/beremiz new meus-estudos
+npx @diasgarcia/beremiz@latest new meus-estudos
 # ou informe o agente diretamente (opencode, claude, cursor, copilot, padrao, todos):
-npx @diasgarcia/beremiz new meus-estudos --agent opencode
+npx @diasgarcia/beremiz@latest new meus-estudos --agent opencode
 cd meus-estudos
 ```
 
