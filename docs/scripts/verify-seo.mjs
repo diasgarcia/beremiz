@@ -58,7 +58,14 @@ async function main() {
       continue;
     }
 
-    const expectedUrl = rel === 'index.html' ? `${SITE_URL}/` : `${SITE_URL}/${rel}`;
+    const expectedUrl =
+      rel === 'index.html'
+        ? `${SITE_URL}/`
+        : rel.endsWith('/index.html')
+          ? `${SITE_URL}/${rel.slice(0, -'index.html'.length)}`
+          : rel.endsWith('.html')
+            ? `${SITE_URL}/${rel.slice(0, -'.html'.length)}`
+            : `${SITE_URL}/${rel}`;
     for (const needle of [
       `<link rel="canonical" href="${expectedUrl}">`,
       `<meta property="og:url" content="${expectedUrl}">`,
@@ -92,6 +99,9 @@ async function main() {
   }
   if (sitemap.includes('404.html') || sitemap.includes('print.html') || sitemap.includes('toc.html')) {
     errors.push('sitemap.xml: contém páginas noindex');
+  }
+  if (sitemap.includes('.html</loc>')) {
+    errors.push('sitemap.xml: contém URL com sufixo .html (evitar 308 Pretty URLs no Cloudflare Pages)');
   }
 
   const robots = await readFile(path.join(bookDir, 'robots.txt'), 'utf8');

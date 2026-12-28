@@ -34,6 +34,12 @@ function pageUrlFromRel(relPath) {
   if (relPath === 'index.html') {
     return `${SITE_URL}/`;
   }
+  if (relPath.endsWith('/index.html')) {
+    return `${SITE_URL}/${relPath.slice(0, -'index.html'.length)}`;
+  }
+  if (relPath.endsWith('.html')) {
+    return `${SITE_URL}/${relPath.slice(0, -'.html'.length)}`;
+  }
   return `${SITE_URL}/${relPath}`;
 }
 
