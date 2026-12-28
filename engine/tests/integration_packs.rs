@@ -489,26 +489,46 @@ fn ponta_a_ponta_update_preserva_estado_e_trilhas() {
     let sdk_antigo = destino.join("trilhas/python/beremiz_sdk.py");
     std::fs::write(&sdk_antigo, "# sdk antigo sem carregar_solucao").unwrap();
     std::fs::write(destino.join("AGENTS.md"), "# versao antiga").unwrap();
+    std::fs::write(destino.join("README.md"), "# meu readme personalizado").unwrap();
 
-    // Dry-run detecta alteração mas não escreve
+    // Converte um arquivo de skill para CRLF: update não deve marcá-lo como alterado
+    let skill_path = destino.join(".agents/skills/continuar/SKILL.md");
+    let skill_lf = std::fs::read_to_string(&skill_path)
+        .unwrap()
+        .replace("\r\n", "\n");
+    std::fs::write(&skill_path, skill_lf.replace('\n', "\r\n")).unwrap();
+
+    // Dry-run detecta alteração real mas ignora CRLF e README personalizado
     let dry = beremiz_engine::scaffold::atualizar_workspace(&destino, true).unwrap();
     assert!(dry.atualizados.contains(&"AGENTS.md".to_string()));
     assert!(dry
         .atualizados
         .contains(&"trilhas/python/beremiz_sdk.py".to_string()));
+    assert!(!dry
+        .atualizados
+        .contains(&".agents/skills/continuar/SKILL.md".to_string()));
+    assert!(!dry.atualizados.contains(&"README.md".to_string()));
     assert_eq!(std::fs::read_to_string(destino.join("AGENTS.md")).unwrap(), "# versao antiga");
     assert_eq!(
         std::fs::read_to_string(&sdk_antigo).unwrap(),
         "# sdk antigo sem carregar_solucao"
     );
 
-    // Update real restaura AGENTS.md e SDK da trilha, mas preserva estado.json, exercícios e opencode.json
+    // Update real restaura AGENTS.md e SDK da trilha, mas preserva estado.json, README, exercícios e opencode.json
     let real = beremiz_engine::scaffold::atualizar_workspace(&destino, false).unwrap();
     assert!(real.atualizados.contains(&"AGENTS.md".to_string()));
     assert!(real
         .atualizados
         .contains(&"trilhas/python/beremiz_sdk.py".to_string()));
+    assert!(!real
+        .atualizados
+        .contains(&".agents/skills/continuar/SKILL.md".to_string()));
+    assert!(!real.atualizados.contains(&"README.md".to_string()));
     assert_ne!(std::fs::read_to_string(destino.join("AGENTS.md")).unwrap(), "# versao antiga");
+    assert_eq!(
+        std::fs::read_to_string(destino.join("README.md")).unwrap(),
+        "# meu readme personalizado"
+    );
     assert!(std::fs::read_to_string(&sdk_antigo)
         .unwrap()
         .contains("def carregar_solucao"));
