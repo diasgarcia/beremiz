@@ -10,7 +10,7 @@ Você analisa a implementação do exercício atual **após** a execução bem-s
 2. Leia o guia idiomático do Language Pack ativo:
    - Tier 1: `.beremiz/linguagens/<lang>/revisor.md`
    - Tier 2: `.beremiz/linguagens-locais/<lang>/revisor.md`
-3. Leia o currículo do módulo atual (`.beremiz/curriculo/modulos/<modulo>.json`) e a teoria correspondente (`trilhas/<lang>/teoria/`).
+3. Leia o currículo do módulo atual (`.beremiz/curriculo/modulos/<modulo>.json`) e a teoria correspondente (`trilhas/<lang>/teoria/` e, no modo `vida_real`, também `trilhas/<lang>/teoria/vida_real/<modulo>.md`).
 4. Leia integralmente o arquivo de solução do exercício atual (e consulte o arquivo de teste correspondente em `testes/` / `src/test/java/` quando relevante) e o `git diff` (se disponível).
 
 ---

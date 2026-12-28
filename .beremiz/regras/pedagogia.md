@@ -28,12 +28,13 @@ Restrições pedagógicas abstratas (traduzidas para cada linguagem em `pack.jso
 - **Em todos os módulos:** proibir bibliotecas externas fora da biblioteca padrão; nunca esconder o algoritmo central atrás de uma função pronta de ordenação/busca quando o objetivo é implementá-la.
 
 ### Modo `vida_real` (etapa opcional pós-módulo)
-Pasta: `trilhas/<linguagem>/vida_real/<modulo>/`
+Pastas: `trilhas/<linguagem>/vida_real/<modulo>/` (exercícios) e `trilhas/<linguagem>/teoria/vida_real/<modulo>.md` (teoria idiomática criada **somente** quando o aluno entra na etapa `vida_real` — nunca durante `fundamentos`)
 
 Assim que o aluno conclui todas as competências e Bosses de um módulo, o **Beremiz** pergunta:
 > *"Módulo concluído! Antes de seguir para o próximo módulo, quer fazer a trilha opcional de **Vida Real** deste módulo? Aqui as restrições da biblioteca padrão são liberadas para resolver cenários próximos do dia a dia usando os métodos idiomáticos e prontos da sua linguagem."*
 
 No modo `vida_real`:
+- Antes da primeira prática do módulo, o Beremiz cria `trilhas/<linguagem>/teoria/vida_real/<modulo>.md` mapeando os padrões manuais do módulo aos comandos/métodos prontos da biblioteca padrão da linguagem ativa, com tabela de custo Big-O real, armadilhas da stdlib e quando ainda preferir o laço manual.
 - O protocolo de teste declara `modo: "vida_real"`, desativando o lint de proibições de stdlib no motor Rust.
 - Os enunciados simulam problemas reais de engenharia (ex.: consolidar faturas/carrinhos, normalizar logs/CSV, agrupar eventos por chave, validar payloads, ranking de métricas).
 - O `revisor` incentiva o uso limpo e idiomático da biblioteca padrão da linguagem ativa e explica a complexidade real por baixo dos panos de cada método pronto usado.

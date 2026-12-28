@@ -14,9 +14,15 @@ Esta etapa é **100% opcional** e complementa a base algorítmica construída no
 
 ## Procedimento
 
-1. Leia `.beremiz/estado.json`, `.beremiz/curriculo/modulos/<modulo>.json` e o `revisor.md` do Language Pack ativo.
+1. Leia `.beremiz/estado.json`, `.beremiz/curriculo/modulos/<modulo>.json`, `pack.json` e o `revisor.md` do Language Pack ativo.
 2. Se o aluno não especificou qual módulo, use o módulo concluído mais recente.
-3. Antes do primeiro exercício de `vida_real` daquele módulo, apresente um guia breve (10–15 linhas) mostrando **quais ferramentas prontas da biblioteca padrão da linguagem ativa** resolvem os padrões daquele módulo e qual a complexidade real (`Big-O`) de cada uma (ex.: `map`/`filter`/`reduce` em TS/JS, `Stream`/Collections em Java, `sum`/`Counter`/comprehensions em Python, `<algorithm>`/`ranges` em C++).
-4. Acione `.beremiz/agentes/criador-exercicio.md` em `modo: "vida_real"`, criando **exatamente 1** exercício realista em `trilhas/<lang>/vida_real/<modulo>/Pratica01.<ext>` (ou numeração seguinte) com `modo: "vida_real"` configurado no SDK de testes (desligando o lint de proibições de stdlib no `beremiz-engine`).
-5. Atualize `.beremiz/estado.json` e execute `beremiz-engine sync-progresso`.
+3. **Teoria de Vida Real sob demanda (`trilhas/<lang>/teoria/vida_real/<modulo>.md`):**
+   - **Nunca** crie `teoria/vida_real/` durante o modo `fundamentos`; gere o arquivo apenas agora, ao entrar na etapa `vida_real` de um módulo concluído.
+   - Se `trilhas/<lang>/teoria/vida_real/<modulo>.md` ainda não existir, crie-o antes da `Pratica01` (adaptado 100% à linguagem ativa), contendo:
+     1. **Mapa Fundamentos → Biblioteca Padrão:** conectando cada competência manual dominada no módulo aos métodos/recursos prontos equivalentes da linguagem (ex.: `sum`/`min`/`max`/`any`/`all`/`enumerate`/`zip`/comprehensions/`itertools.accumulate` em Python; `map`/`filter`/`reduce`/`some`/`every`/`toReversed` em TS/JS; `Stream`/`Collectors`/`Arrays` em Java; `<algorithm>`/`<numeric>`/`ranges` em C++20).
+     2. **Exemplos curtos e idiomáticos** de uso dos comandos/métodos (sem antecipar nem entregar a solução dos exercícios de `vida_real`).
+     3. **Tabela de complexidade real (`Big-O`) por baixo dos panos** (tempo e espaço extra de cada método pronto).
+     4. **Armadilhas clássicas da biblioteca padrão e quando manter o laço manual** (ex.: `min([])` sem `default`, cópias `O(n)` ocultas, múltiplas métricas em passagem única).
+4. Acione `.beremiz/agentes/criador-exercicio.md` em `modo: "vida_real"`, criando **exatamente 1** exercício realista em `trilhas/<lang>/vida_real/<modulo>/Pratica01.<ext>` (ou `pratica_01.<ext>` conforme convenção do pack, com os testes na pasta paralela `testes/vida_real/<modulo>/` ou `src/test/java/` e `modo: "vida_real"` configurado no SDK de testes, desligando o lint de proibições de stdlib no `beremiz-engine`).
+5. Atualize `.beremiz/estado.json`, execute `beremiz-engine sync-progresso` e informe ao aluno tanto o arquivo de teoria em `trilhas/<lang>/teoria/vida_real/<modulo>.md` quanto o arquivo da prática criada.
 6. A qualquer momento, se o aluno disser que já praticou o suficiente em `vida_real` e quer ir para o próximo módulo, encerre a etapa `vida_real` sem bloqueios e libere o módulo seguinte.

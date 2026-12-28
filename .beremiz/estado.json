@@ -6,25 +6,25 @@
       "linguagem": "python",
       "tier": "oficial",
       "modulo_atual": "01_arrays_e_loops",
-      "modo_atual": "fundamentos",
+      "modo_atual": "vida_real",
       "exercicio_atual": {
-        "titulo": "Exercício 12 — Find Pivot Index (LeetCode 724)",
-        "arquivo": "trilhas/python/exercicios/01_arrays_e_loops/exercicio_12.py",
-        "arquivo_teste": "trilhas/python/testes/01_arrays_e_loops/test_exercicio_12.py",
-        "funcao": "pivot_index",
-        "modo": "fundamentos",
+        "titulo": "Prática 02 — Métricas de SLA de um Lote de Requisições",
+        "arquivo": "trilhas/python/vida_real/01_arrays_e_loops/pratica_02.py",
+        "arquivo_teste": "trilhas/python/testes/vida_real/01_arrays_e_loops/test_pratica_02.py",
+        "funcao": "metricas_sla",
+        "modo": "vida_real",
         "status": "aprovado",
-        "competencias_alvo": ["acumulacao_linear", "soma_prefixo", "busca_linear_indice"],
-        "boss_leetcode": 724
+        "competencias_alvo": ["acumulacao_linear", "contagem_condicional", "extremos_max_min"],
+        "boss_leetcode": null
       },
-      "modulos_concluidos": [],
+      "modulos_concluidos": ["01_arrays_e_loops"],
       "competencias_dominadas": {
-        "01_arrays_e_loops": ["acumulacao_linear", "contagem_condicional", "extremos_max_min", "busca_linear_existencia", "busca_linear_indice", "construcao_novo_array", "comparacao_vizinhos", "sequencia_consecutiva", "soma_prefixo"]
+        "01_arrays_e_loops": ["acumulacao_linear", "contagem_condicional", "extremos_max_min", "busca_linear_existencia", "busca_linear_indice", "construcao_novo_array", "comparacao_vizinhos", "sequencia_consecutiva", "soma_prefixo", "pares_forca_bruta", "matriz_2d_basica"]
       },
       "bosses_vencidos": {
-        "01_arrays_e_loops": [485, 1480, 724]
+        "01_arrays_e_loops": [485, 1480, 724, 1672]
       },
-      "vida_real_concluidos": {},
+      "vida_real_concluidos": {"01_arrays_e_loops": ["pratica_01", "pratica_02"]},
       "historico": [
         {
           "data": "2026-12-27",
@@ -121,6 +121,46 @@
           "modo": "fundamentos",
           "status": "concluido",
           "observacoes": "Boss LeetCode 724 vencido (competências exigidas já dominadas: acumulacao_linear, soma_prefixo, busca_linear_indice). Solução em duas passadas: total da lista e, na segunda, soma_esquerda acumulada + identidade soma_direita = total - soma_esquerda - nums[i]; retorno antecipado no primeiro pivô (menor índice) e -1 ao final. Casos extremos: vazia, unitária (0 e 5), exemplos 1–3 do LeetCode, sem pivô, todos zeros, todos iguais, apenas negativos, pivô no início/fim, múltiplos pivôs (devolve o menor), valores grandes, cem valores. CCN 4/5 OK (ast); restrições AST ok; escala linear (~0.98). Sem dicas. Correção de gabarito: os casos 'pivo no fim' e 'pivo no inicio' tinham expectativa errada do criador ([1,2,3,6] e [6,1,2,3] não têm pivô) e foram corrigidos para [1,-1,5]->2 e [5,1,-1]->0; a solução do aluno estava correta desde o início."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "01_arrays_e_loops",
+          "exercicio": "Exercício 13 — Os Pares Equilibrados da Caravana",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Competência pares_forca_bruta dominada. Acerto na 1ª tentativa, sem dicas. Laços aninhados for i in range(n) e for j in range(i + 1, n) com n = len(valores) cacheado; condição valores[i] + valores[j] == alvo e contagem por incremento; sem pares duplicados nem autocomparação. Casos extremos: vazia, um elemento, dois elementos (com/sem alvo), duplicados por índice ([1,1,1]→3, [5,5,5,5]→6), todos zeros, negativos, apenas negativos, alvo ausente, dois pares, valores grandes, cem valores. CCN 4/5 OK (ast); restrições AST ok; escala quadrática (~2.17), como esperado para O(n²) declarado (não bloqueante)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "01_arrays_e_loops",
+          "exercicio": "Exercício 14 — O Mapa da Caravana",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Competência matriz_2d_basica dominada. Acerto na 1ª tentativa, sem dicas. Guarda para matriz vazia (early return [], []) antes de ler len(matriz[0]); num_linhas e num_colunas cacheados; laços por índice nas duas orientações (linhas: i × j; colunas: j × i); listas novas sem mutar a matriz. Casos extremos: vazia, 1x1, uma linha, uma coluna, 2x2, exemplos do LeetCode 1672, negativos, todos zeros, todos iguais, valores grandes, retangular 3x4, dez por dez; matriz preservada e retorno em tupla verificados. CCN 6/7 OK (ast); restrições AST ok; escala linear (~1.02)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "01_arrays_e_loops",
+          "exercicio": "Exercício 15 — Richest Customer Wealth (LeetCode 1672)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Boss LeetCode 1672 vencido (competências exigidas já dominadas: acumulacao_linear, extremos_max_min, matriz_2d_basica). Módulo 01 concluído: 11/11 competências e 4/4 Bosses. Acerto na 1ª tentativa, sem dicas. Solução por linhas: for cliente in accounts com acumulador riqueza_atual somando for saldo in cliente e comparação if riqueza_atual > maior_riqueza; matriz vazia retorna 0 pelo inicializador. Casos extremos: vazia, 1x1, um cliente vários bancos, vários clientes um banco, exemplos 1–3 do LeetCode, todos zeros, todos iguais, máximo no início/meio/fim, empate no topo, valores grandes, cliente rico entre outros, dez por dez; matriz preservada. CCN 4/6 OK (ast); restrições AST ok; escala linear (~1.08)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "01_arrays_e_loops",
+          "exercicio": "Prática 01 — Fechamento Financeiro do Mês",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real — prática opcional do módulo 01. Acerto na 1ª tentativa, sem dicas. Solução idiomática com generator expressions lazy: sum(valor for valor in lancamentos if valor > 0) e sum(abs(valor) for valor in lancamentos if valor < 0); saldo = receitas - despesas; max(lancamentos, default=0) cobre a lista vazia; len(lancamentos) em O(1). Três passadas lineares (duas somas + máximo) = O(n) tempo, O(1) memória extra. Casos extremos: vazia, unitário positivo/negativo/zero, exemplo misto, entrada preservada, apenas receitas, apenas despesas, todos zeros, zeros entre lançamentos, duplicados que zeram o saldo, máximo no início/meio/fim, valores grandes, cem valores. CCN 5/8 OK (ast); restrições AST ok (modo vida_real); escala linear (~1.01)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "01_arrays_e_loops",
+          "exercicio": "Prática 02 — Métricas de SLA de um Lote de Requisições",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real — prática opcional do módulo 01. Acerto na 1ª tentativa, sem dicas. Solução idiomática: len(latencias) em O(1); sum(1 for latencia in latencias if latencia > limite_ms) com generator lazy e comparação estrita; sum(latencias) e max(latencias, default=0) em passadas lineares; conditional expressions (if total else 0.0) evitam divisão por zero no lote vazio. Três passadas lineares = O(n) tempo, O(1) memória extra. Casos extremos: lote vazio, unitários abaixo/igual/acima do limite, exemplo misto, entrada preservada, cinco requisições, todos zeros, todos iguais ao limite, todos acima, fronteira 99/100/101, limite zero, valores grandes, dez logs, cem requisições. CCN 5/7 OK (ast); restrições AST ok (modo vida_real); escala linear (~0.87). Polimento sugerido: remover o from __future__ import annotations duplicado (linhas 44 e 47)."
         }
       ]
     }
