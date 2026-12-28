@@ -36,7 +36,8 @@ Durante o módulo (`modo: "fundamentos"`), o Beremiz proíbe métodos prontos qu
 
 Assim que você conclui 100% das competências e Bosses de um módulo, o Beremiz pergunta se você quer fazer a **etapa opcional de Vida Real**:
 
-- Os exercícios ficam isolados em `trilhas/<linguagem>/vida_real/<modulo>/`.
+- Antes da primeira prática do módulo, o Beremiz gera um guia idiomático em `trilhas/<linguagem>/teoria/vida_real/<modulo>.md` (criado apenas ao entrar nessa etapa, nunca durante os fundamentos), mapeando os padrões manuais às funções/métodos prontos da biblioteca padrão da linguagem, com tabela de custo Big-O real e armadilhas clássicas.
+- Os exercícios ficam isolados em `trilhas/<linguagem>/vida_real/<modulo>/` (com testes paralelos em `testes/vida_real/<modulo>/` ou `src/test/java/`).
 - O SDK passa `modo: "vida_real"` no evento inicial, **desligando o lint de proibições da biblioteca padrão** no motor Rust.
 - Os problemas simulam cenários reais de engenharia (carrinhos de compra, logs/CSV, rate limiter, reconciliação de pagamentos, dependências de pacotes).
 - O `revisor` incentiva o uso idiomático da stdlib da sua linguagem e explica a complexidade real de cada método pronto utilizado.
