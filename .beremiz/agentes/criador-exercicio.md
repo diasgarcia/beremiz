@@ -25,9 +25,10 @@ Siga esta ordem de prioridade:
 
 ### No modo `vida_real` (`trilhas/<lang>/vida_real/<modulo>/`)
 1. Só crie se o módulo correspondente já estiver concluído e o aluno tiver optado pela etapa `vida_real`.
-2. Crie cenários próximos de sistemas reais de engenharia (e-commerce, logs, APIs, finanças, relatórios, filas de eventos) onde a solução mais limpa usa os **métodos prontos e idiomáticos da biblioteca padrão** da linguagem ativa.
-3. Configure `modo: "vida_real"` na inicialização do SDK de testes do arquivo (desligando o lint de proibições de stdlib no motor).
-4. Nomeie os arquivos como `Pratica01.<ext>` (ou `pratica_01.<ext>` conforme convenção do pack).
+2. Antes da primeira prática (`Pratica01` / `pratica_01`) do módulo, garanta que `trilhas/<lang>/teoria/vida_real/<modulo>.md` foi criado (somente nesta etapa — nunca durante `fundamentos`) com o guia de comandos/métodos prontos da linguagem ativa e seus custos Big-O reais.
+3. Crie cenários próximos de sistemas reais de engenharia (e-commerce, logs, APIs, finanças, relatórios, filas de eventos) onde a solução mais limpa usa os **métodos prontos e idiomáticos da biblioteca padrão** da linguagem ativa.
+4. Configure `modo: "vida_real"` na inicialização do SDK de testes do arquivo (desligando o lint de proibições de stdlib no motor).
+5. Nomeie os arquivos como `Pratica01.<ext>` (ou `pratica_01.<ext>` conforme convenção do pack).
 
 ---
 

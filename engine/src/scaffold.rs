@@ -35,9 +35,10 @@ pub struct ResultadoUpdate {
 }
 
 /// Atualiza os arquivos de plataforma de um workspace Beremiz existente (`AGENTS.md`,
-/// `.agents/skills/`, `.beremiz/{agentes,regras,curriculo,linguagens}/`, `scripts/` e `README.md`)
-/// preservando intactos `trilhas/`, `.beremiz/estado.json`, `.beremiz/armadilhas.json`,
-/// `.beremiz/linguagens-locais/`, `.gitignore` e arquivos de adaptadores de agente.
+/// `.agents/skills/`, `.beremiz/{agentes,regras,curriculo,linguagens}/` e `scripts/`)
+/// preservando intactos `trilhas/` (exceto SDKs oficiais), `.beremiz/estado.json`,
+/// `.beremiz/armadilhas.json`, `.beremiz/linguagens-locais/`, `PROGRESSO.md`,
+/// `README.md`, `.gitignore` e arquivos de adaptadores de agente.
 pub fn atualizar_workspace(root: &Path, dry_run: bool) -> Result<ResultadoUpdate, String> {
     if !root.join(".beremiz").is_dir() {
         return Err(format!(
@@ -52,7 +53,7 @@ pub fn atualizar_workspace(root: &Path, dry_run: bool) -> Result<ResultadoUpdate
 
     for (rel, bytes) in SCAFFOLD_FILES {
         // Nunca sobrescreve arquivos que pertencem ao estado/personalização do aluno
-        if matches!(*rel, "PROGRESSO.md" | ".gitignore") {
+        if matches!(*rel, "PROGRESSO.md" | ".gitignore" | "README.md") {
             continue;
         }
 
@@ -60,7 +61,7 @@ pub fn atualizar_workspace(root: &Path, dry_run: bool) -> Result<ResultadoUpdate
         if full.is_file() {
             let atual = std::fs::read(&full)
                 .map_err(|e| format!("erro ao ler {}: {}", full.display(), e))?;
-            if atual == *bytes {
+            if conteudo_equivalente(&atual, bytes) {
                 inalterados += 1;
                 continue;
             }
@@ -115,7 +116,7 @@ pub fn atualizar_workspace(root: &Path, dry_run: bool) -> Result<ResultadoUpdate
                     if dst.is_file() {
                         let atual = std::fs::read(&dst)
                             .map_err(|e| format!("erro ao ler {}: {}", dst.display(), e))?;
-                        if atual == *bytes {
+                        if conteudo_equivalente(&atual, bytes) {
                             inalterados += 1;
                             continue;
                         }
@@ -151,6 +152,18 @@ pub fn atualizar_workspace(root: &Path, dry_run: bool) -> Result<ResultadoUpdate
         atualizados,
         inalterados,
     })
+}
+
+/// Compara dois arquivos ignorando diferenças exclusivas de fim de linha (`CRLF` vs `LF`),
+/// evitando reescritas e diffs falsos no Windows com `core.autocrlf=true`.
+fn conteudo_equivalente(atual: &[u8], esperado: &[u8]) -> bool {
+    if atual == esperado {
+        return true;
+    }
+    match (std::str::from_utf8(atual), std::str::from_utf8(esperado)) {
+        (Ok(a), Ok(b)) => a.replace("\r\n", "\n") == b.replace("\r\n", "\n"),
+        _ => false,
+    }
 }
 
 /// Materializa um workspace limpo de estudos do Beremiz (sem o código-fonte `engine/`),
