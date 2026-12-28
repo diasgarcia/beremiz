@@ -41,12 +41,20 @@ Em terminal interativo, `beremiz new` pergunta qual agente de código você vai 
 
 Para configurar ou trocar o adaptador depois (inclusive em um Fork/Clone do GitHub), execute `beremiz setup-agent <agente>` dentro do workspace.
 
-Se preferir instalar globalmente para usar o comando `beremiz` em qualquer diretório:
+Se preferir instalar globalmente para usar o comando `beremiz` direto no terminal (em vez de chamar `.\scripts\beremiz.ps1` ou `./scripts/beremiz.sh` toda vez):
 
 ```bash
 npm install -g @diasgarcia/beremiz
+
 beremiz new meus-estudos
+cd meus-estudos
+beremiz run                  # roda o exercício atual
+beremiz run <arquivo>        # roda qualquer exercício anterior
+beremiz status               # checa consistência do workspace e da branch
+beremiz update               # atualiza regras, packs e SDKs preservando seu progresso
 ```
+
+> Já criou o workspace pelo `npx` antes? Instalar globalmente depois não mexe em nenhum arquivo seu — basta entrar na pasta existente e passar a usar `beremiz run`, `beremiz status` e `beremiz update` normalmente. Se quiser que o launcher local também use a versão global mais recente, apague a pasta `.beremiz/bin/` se ela existir.
 
 > O pacote `@diasgarcia/beremiz` usa `optionalDependencies` por plataforma (`win32-x64`, `linux-x64`, `darwin-arm64`, `darwin-x64`) e baixa apenas o binário nativo do seu sistema operacional (~2,2 MB comprimido), sem scripts `postinstall`.
 

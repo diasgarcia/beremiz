@@ -51,6 +51,13 @@ npx @diasgarcia/beremiz@latest new meus-estudos --agent opencode
 cd meus-estudos
 ```
 
+Se quiser usar `beremiz run`, `beremiz status` e `beremiz update` direto no terminal (em vez de `.\scripts\beremiz.ps1` / `./scripts/beremiz.sh`), instale globalmente uma vez:
+
+```bash
+npm install -g @diasgarcia/beremiz
+beremiz run
+```
+
 > Em terminal interativo, `beremiz new` pergunta qual agente você vai usar e cria apenas o adaptador fino correspondente (ex.: `opencode.json` apontando para `.beremiz/agentes/`). Para adicionar/trocar depois em qualquer workspace (inclusive em Fork/Clone), rode `beremiz setup-agent <agente>`.
 
 ### Via Fork / Clone no GitHub (também funciona sem Node.js)
