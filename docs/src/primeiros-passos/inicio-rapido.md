@@ -30,13 +30,28 @@ Assim que você escolhe a linguagem, o Beremiz:
 ```text
 1. Leia a teoria do módulo em trilhas/<lang>/teoria/
 2. Implemente a função pendente no arquivo indicado
-3. Teste sozinho no terminal: .\scripts\beremiz.ps1 run (ou ./scripts/beremiz.sh run)
-   (para rodar um exercício anterior: .\scripts\beremiz.ps1 run <caminho-do-arquivo>)
+3. Teste sozinho no terminal:
+   - Com instalação global: beremiz run (ou beremiz run <caminho-do-arquivo>)
+   - Sem instalação global: .\scripts\beremiz.ps1 run (Windows) ou ./scripts/beremiz.sh run (Linux/macOS)
 4. Se travar, peça "dica" (níveis 1 a 5) ou "simular" (prova de mesa)
 5. Quando os testes passarem, acione "revisar"
 6. Aprovado -> Beremiz mostra acertos e sugestões de melhoria e pergunta se você quer refinar ou avançar
 7. Quando estiver pronto, peça "proximo" -> Beremiz cria exatamente 1 próximo exercício
 ```
+
+### Atalhos úteis da CLI no dia a dia
+
+Se você instalou globalmente (`npm install -g @diasgarcia/beremiz`), pode rodar direto dentro do workspace:
+
+```bash
+beremiz run                                                          # valida o exercício atual
+beremiz run trilhas/python/exercicios/01_arrays_e_loops/exercicio_01.py  # revalida um exercício anterior
+beremiz status                                                       # checa estado.json, arquivos e branch
+beremiz update --dry-run                                             # pré-visualiza atualizações da plataforma
+beremiz update                                                       # aplica atualizações preservando trilhas/ e estado
+```
+
+*(Sem instalação global, substitua `beremiz` por `.\scripts\beremiz.ps1` no Windows ou `./scripts/beremiz.sh` no Linux/macOS — veja todos os 10 subcomandos em [Motor Rust e Protocolo NDJSON](../referencia/motor-e-protocolo.md).)*
 
 ## 4. Saída unificada de validação
 
