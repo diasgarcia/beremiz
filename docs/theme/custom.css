@@ -1,16 +1,16 @@
-/* ===== Tipografia e ritmo visual ===== */
+/* ===== Tipografia e ritmo visual (mdBook usa html { font-size: 62.5% }, 1rem = 10px, body = 1.6rem) ===== */
 .content main {
     line-height: 1.68;
 }
 
 .content main h2 {
-    margin-top: 2.2rem;
-    padding-bottom: 0.35rem;
+    margin-top: 3.4rem;
+    padding-bottom: 0.55rem;
     border-bottom: 1px solid var(--table-border-color);
 }
 
 .content main h3 {
-    margin-top: 1.5rem;
+    margin-top: 2.2rem;
 }
 
 .content main img {
@@ -22,8 +22,8 @@
 .content main blockquote {
     border-left: 3px solid #f5a623;
     border-radius: 0 8px 8px 0;
-    padding: 0.7rem 1rem;
-    margin: 1.25rem 0;
+    padding: 1.1rem 1.6rem;
+    margin: 2rem 0;
     background: var(--quote-bg);
 }
 
@@ -31,23 +31,23 @@
 .beremiz-hero {
     display: flex;
     align-items: center;
-    gap: 1.15rem;
-    padding: 1.25rem 1.35rem;
-    margin: 0.5rem 0 1.4rem;
+    gap: 1.8rem;
+    padding: 2rem 2.2rem;
+    margin: 0.8rem 0 2.2rem;
     border: 1px solid var(--table-border-color);
     border-radius: 12px;
     background: var(--sidebar-bg);
 }
 
 .beremiz-hero img {
-    width: 64px;
-    height: 64px;
+    width: 68px;
+    height: 68px;
     border-radius: 12px;
     flex-shrink: 0;
 }
 
 .beremiz-hero-text h1 {
-    margin: 0 0 0.3rem;
+    margin: 0 0 0.5rem;
     line-height: 1.15;
     border: none;
     padding: 0;
@@ -55,23 +55,23 @@
 
 .beremiz-hero-text p {
     margin: 0;
-    opacity: 0.88;
-    font-size: 0.98rem;
+    opacity: 0.9;
+    font-size: 1.55rem;
 }
 
 .beremiz-badges {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem;
-    margin-top: 0.65rem;
+    gap: 0.7rem;
+    margin-top: 1.1rem;
 }
 
 /* ===== Pílulas de status e tags ===== */
 .beremiz-pill {
     display: inline-block;
-    padding: 0.16rem 0.58rem;
+    padding: 0.28rem 0.9rem;
     border-radius: 999px;
-    font-size: 0.78rem;
+    font-size: 1.25rem;
     font-weight: 600;
     letter-spacing: 0.01em;
     border: 1px solid var(--table-border-color);
@@ -101,15 +101,15 @@
 /* ===== Grades de cards ===== */
 .beremiz-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 0.95rem;
-    margin: 1.25rem 0 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0 2.4rem;
 }
 
 .beremiz-card {
     border: 1px solid var(--table-border-color);
     border-radius: 10px;
-    padding: 1rem 1.1rem;
+    padding: 1.6rem 1.8rem;
     background: var(--sidebar-bg);
     transition: border-color 0.16s ease, transform 0.16s ease;
 }
@@ -120,13 +120,14 @@
 
 .beremiz-card h3 {
     margin-top: 0;
-    margin-bottom: 0.45rem;
-    font-size: 1.02rem;
+    margin-bottom: 0.7rem;
+    font-size: 1.75rem;
 }
 
 .beremiz-card p {
     margin: 0;
-    font-size: 0.93rem;
+    font-size: 1.48rem;
+    line-height: 1.55;
     opacity: 0.9;
 }
 
@@ -142,8 +143,8 @@
 
 .beremiz-card-link .beremiz-card-cta {
     display: inline-block;
-    margin-top: 0.65rem;
-    font-size: 0.85rem;
+    margin-top: 1rem;
+    font-size: 1.4rem;
     font-weight: 600;
     color: var(--links);
 }
@@ -151,31 +152,31 @@
 /* ===== Métricas em destaque ===== */
 .beremiz-stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-    gap: 0.75rem;
-    margin: 1.25rem 0 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1.2rem;
+    margin: 2rem 0 2.4rem;
 }
 
 .beremiz-stat {
     border: 1px solid var(--table-border-color);
     border-radius: 10px;
-    padding: 0.85rem 0.95rem;
+    padding: 1.3rem 1.4rem;
     background: var(--sidebar-bg);
     text-align: center;
 }
 
 .beremiz-stat strong {
     display: block;
-    font-size: 1.35rem;
+    font-size: 2.3rem;
     line-height: 1.2;
     color: #f5a623;
 }
 
 .beremiz-stat span {
     display: block;
-    margin-top: 0.2rem;
-    font-size: 0.8rem;
-    opacity: 0.82;
+    margin-top: 0.35rem;
+    font-size: 1.3rem;
+    opacity: 0.85;
 }
 
 /* ===== Callouts ===== */
@@ -183,14 +184,19 @@
     border: 1px solid var(--table-border-color);
     border-left: 4px solid #f5a623;
     border-radius: 8px;
-    padding: 0.9rem 1.05rem;
-    margin: 1.25rem 0;
+    padding: 1.4rem 1.7rem;
+    margin: 2rem 0;
     background: var(--sidebar-bg);
 }
 
 .beremiz-callout strong:first-child {
     display: block;
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.45rem;
+    font-size: 1.55rem;
+}
+
+.beremiz-callout p {
+    font-size: 1.5rem;
 }
 
 .beremiz-callout p:last-child {
@@ -209,20 +215,20 @@
 .content main table {
     width: 100%;
     border-collapse: collapse;
-    margin: 1.15rem 0 1.45rem;
-    font-size: 0.93rem;
+    margin: 1.8rem 0 2.2rem;
+    font-size: 1.5rem;
 }
 
 .content main table th {
     text-align: left;
     font-weight: 600;
-    padding: 0.6rem 0.75rem;
+    padding: 0.95rem 1.2rem;
     background: var(--sidebar-bg);
     border-bottom: 2px solid var(--table-border-color);
 }
 
 .content main table td {
-    padding: 0.55rem 0.75rem;
+    padding: 0.85rem 1.2rem;
     border-bottom: 1px solid var(--table-border-color);
     vertical-align: top;
 }
