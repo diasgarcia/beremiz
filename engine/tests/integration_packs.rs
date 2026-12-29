@@ -499,7 +499,7 @@ fn ponta_a_ponta_update_preserva_estado_e_trilhas() {
     std::fs::write(&skill_path, skill_lf.replace('\n', "\r\n")).unwrap();
 
     // Dry-run detecta alteração real mas ignora CRLF e README personalizado
-    let dry = beremiz_engine::scaffold::atualizar_workspace(&destino, true).unwrap();
+    let dry = beremiz_engine::scaffold::atualizar_workspace(&destino, true, false).unwrap();
     assert!(dry.atualizados.contains(&"AGENTS.md".to_string()));
     assert!(dry
         .atualizados
@@ -514,8 +514,8 @@ fn ponta_a_ponta_update_preserva_estado_e_trilhas() {
         "# sdk antigo sem carregar_solucao"
     );
 
-    // Update real restaura AGENTS.md e SDK da trilha, mas preserva estado.json, README, exercícios e opencode.json
-    let real = beremiz_engine::scaffold::atualizar_workspace(&destino, false).unwrap();
+    // Update real restaura AGENTS.md e SDK da trilha, mas preserva progresso, README, exercícios e opencode.json
+    let real = beremiz_engine::scaffold::atualizar_workspace(&destino, false, false).unwrap();
     assert!(real.atualizados.contains(&"AGENTS.md".to_string()));
     assert!(real
         .atualizados
@@ -533,9 +533,35 @@ fn ponta_a_ponta_update_preserva_estado_e_trilhas() {
         .unwrap()
         .contains("def carregar_solucao"));
     assert!(destino.join("trilhas/python/testes").is_dir());
-    assert_eq!(std::fs::read_to_string(destino.join(".beremiz/estado.json")).unwrap(), estado_custom);
+    let st_apos = state::carregar_estado(&destino).unwrap();
+    assert_eq!(st_apos.trilha_ativa.as_deref(), Some("python"));
+    assert_eq!(
+        st_apos.versao_plataforma.as_deref(),
+        Some(beremiz_engine::scaffold::VERSAO_MOTOR)
+    );
     assert_eq!(std::fs::read_to_string(&ex_aluno).unwrap(), "# codigo do aluno");
     assert!(destino.join("opencode.json").is_file());
+
+    // Simula workspace criado em versão mais nova (9.9.9): downgrade deve ser bloqueado sem --force
+    let mut st_futuro = st_apos;
+    st_futuro.versao_plataforma = Some("9.9.9".to_string());
+    state::salvar_estado(&destino, &st_futuro).unwrap();
+
+    let err_downgrade =
+        beremiz_engine::scaffold::atualizar_workspace(&destino, false, false).unwrap_err();
+    assert!(err_downgrade.contains("downgrade bloqueado"));
+    assert!(err_downgrade.contains("9.9.9"));
+
+    // Com --force, permite sobrescrever explicitamente
+    let forcado = beremiz_engine::scaffold::atualizar_workspace(&destino, false, true).unwrap();
+    assert_eq!(forcado.versao_anterior.as_deref(), Some("9.9.9"));
+    assert_eq!(
+        state::carregar_estado(&destino)
+            .unwrap()
+            .versao_plataforma
+            .as_deref(),
+        Some(beremiz_engine::scaffold::VERSAO_MOTOR)
+    );
 }
 
 #[test]

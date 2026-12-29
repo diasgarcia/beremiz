@@ -9,6 +9,8 @@ use crate::protocol::ModoExercicio;
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct EstadoGlobal {
     pub versao_schema: u32,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub versao_plataforma: Option<String>,
     pub trilha_ativa: Option<String>,
     #[serde(default)]
     pub trilhas: BTreeMap<String, EstadoTrilha>,
@@ -18,6 +20,7 @@ impl Default for EstadoGlobal {
     fn default() -> Self {
         Self {
             versao_schema: 1,
+            versao_plataforma: None,
             trilha_ativa: None,
             trilhas: BTreeMap::new(),
         }

@@ -1,15 +1,11 @@
+use std::cmp::Ordering;
 use std::path::Path;
 
 use serde::{Deserialize, Serialize};
 
 include!(concat!(env!("OUT_DIR"), "/scaffold_assets.rs"));
 
-const ESTADO_INICIAL: &str = r#"{
-  "versao_schema": 1,
-  "trilha_ativa": null,
-  "trilhas": {}
-}
-"#;
+pub const VERSAO_MOTOR: &str = env!("CARGO_PKG_VERSION");
 
 const ARMADILHAS_INICIAL: &str = r#"{
   "versao_schema": 1,
@@ -29,6 +25,8 @@ pub struct ResultadoNew {
 pub struct ResultadoUpdate {
     pub destino: String,
     pub dry_run: bool,
+    pub versao_anterior: Option<String>,
+    pub versao_atual: String,
     pub criados: Vec<String>,
     pub atualizados: Vec<String>,
     pub inalterados: usize,
@@ -39,12 +37,35 @@ pub struct ResultadoUpdate {
 /// preservando intactos `trilhas/` (exceto SDKs oficiais), `.beremiz/estado.json`,
 /// `.beremiz/armadilhas.json`, `.beremiz/linguagens-locais/`, `PROGRESSO.md`,
 /// `README.md`, `.gitignore` e arquivos de adaptadores de agente.
-pub fn atualizar_workspace(root: &Path, dry_run: bool) -> Result<ResultadoUpdate, String> {
+///
+/// Bloqueia downgrade silencioso caso o CLI seja mais antigo que `versao_plataforma`
+/// registrada em `.beremiz/estado.json` (salvo quando `force == true`).
+pub fn atualizar_workspace(
+    root: &Path,
+    dry_run: bool,
+    force: bool,
+) -> Result<ResultadoUpdate, String> {
     if !root.join(".beremiz").is_dir() {
         return Err(format!(
             "diretório '{}' não parece ser um workspace Beremiz (.beremiz/ não encontrado)",
             root.display()
         ));
+    }
+
+    let mut estado_opt = crate::state::carregar_estado(root).ok();
+    let versao_anterior = estado_opt
+        .as_ref()
+        .and_then(|e| e.versao_plataforma.clone());
+
+    if !force {
+        if let Some(ref ws_ver) = versao_anterior {
+            if comparar_semver(VERSAO_MOTOR, ws_ver) == Some(Ordering::Less) {
+                return Err(format!(
+                    "downgrade bloqueado: seu beremiz CLI está na versão {} mas este workspace já está na {}.\nAtualize o CLI primeiro com: npm install -g @diasgarcia/beremiz@latest (ou passe --force para sobrescrever mesmo assim).",
+                    VERSAO_MOTOR, ws_ver
+                ));
+            }
+        }
     }
 
     let mut criados = Vec::new();
@@ -142,16 +163,37 @@ pub fn atualizar_workspace(root: &Path, dry_run: bool) -> Result<ResultadoUpdate
     }
 
     if !dry_run {
+        if let Some(ref mut est) = estado_opt {
+            if est.versao_plataforma.as_deref() != Some(VERSAO_MOTOR) {
+                est.versao_plataforma = Some(VERSAO_MOTOR.to_string());
+                let _ = crate::state::salvar_estado(root, est);
+            }
+        }
         let _ = crate::state::sincronizar_progresso(root);
     }
 
     Ok(ResultadoUpdate {
         destino: root.to_string_lossy().into_owned(),
         dry_run,
+        versao_anterior,
+        versao_atual: VERSAO_MOTOR.to_string(),
         criados,
         atualizados,
         inalterados,
     })
+}
+
+/// Compara versões SemVer simples (`major.minor.patch`, ignorando prefixo `v` e sufixo `-pre`).
+pub fn comparar_semver(a: &str, b: &str) -> Option<Ordering> {
+    let parse = |s: &str| -> Option<(u64, u64, u64)> {
+        let limpa = s.trim().trim_start_matches('v').split('-').next()?;
+        let mut partes = limpa.split('.');
+        let major = partes.next()?.parse().ok()?;
+        let minor = partes.next()?.parse().ok()?;
+        let patch = partes.next().unwrap_or("0").parse().ok()?;
+        Some((major, minor, patch))
+    };
+    Some(parse(a)?.cmp(&parse(b)?))
 }
 
 /// Compara dois arquivos ignorando diferenças exclusivas de fim de linha (`CRLF` vs `LF`),
@@ -208,11 +250,15 @@ pub fn criar_workspace(
         criados += 1;
     }
 
-    // Sempre gera estado.json e armadilhas.json zerados para um novo aluno
+    // Sempre gera estado.json (com versao_plataforma) e armadilhas.json zerados para um novo aluno
     let beremiz_dir = destino.join(".beremiz");
     std::fs::create_dir_all(&beremiz_dir)
         .map_err(|e| format!("erro ao criar .beremiz/: {}", e))?;
-    std::fs::write(beremiz_dir.join("estado.json"), ESTADO_INICIAL)
+    let estado_inicial = format!(
+        "{{\n  \"versao_schema\": 1,\n  \"versao_plataforma\": \"{}\",\n  \"trilha_ativa\": null,\n  \"trilhas\": {{}}\n}}\n",
+        VERSAO_MOTOR
+    );
+    std::fs::write(beremiz_dir.join("estado.json"), estado_inicial)
         .map_err(|e| format!("erro ao escrever estado.json: {}", e))?;
     std::fs::write(beremiz_dir.join("armadilhas.json"), ARMADILHAS_INICIAL)
         .map_err(|e| format!("erro ao escrever armadilhas.json: {}", e))?;
@@ -227,4 +273,18 @@ pub fn criar_workspace(
         agente: setup_ag.agente,
         arquivos_agente: setup_ag.arquivos_criados,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn compara_versoes_semver_corretamente() {
+        assert_eq!(comparar_semver("0.4.0", "0.4.1"), Some(Ordering::Less));
+        assert_eq!(comparar_semver("0.4.2", "0.4.2"), Some(Ordering::Equal));
+        assert_eq!(comparar_semver("0.5.0", "0.4.9"), Some(Ordering::Greater));
+        assert_eq!(comparar_semver("v1.0.0", "0.9.9"), Some(Ordering::Greater));
+        assert_eq!(comparar_semver("invalida", "0.4.1"), None);
+    }
 }
