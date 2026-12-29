@@ -5,26 +5,261 @@
     "python": {
       "linguagem": "python",
       "tier": "oficial",
-      "modulo_atual": "02_strings",
-      "modo_atual": "fundamentos",
+      "modulo_atual": "11_grafos",
+      "modo_atual": "vida_real",
       "exercicio_atual": {
-        "titulo": "Exercício 01 — O Censo do Escriba",
-        "arquivo": "trilhas/python/exercicios/02_strings/exercicio_01.py",
-        "arquivo_teste": "trilhas/python/testes/02_strings/test_exercicio_01.py",
-        "funcao": "classificar_texto",
-        "modo": "fundamentos",
-        "status": "aguardando_implementacao",
-        "competencias_alvo": ["percurso_caracteres"],
+        "titulo": "Prática 03 — Análise de Impacto em Cascata (Blast Radius)",
+        "arquivo": "trilhas/python/vida_real/11_grafos/pratica_03.py",
+        "arquivo_teste": "trilhas/python/testes/vida_real/11_grafos/test_pratica_03.py",
+        "funcao": "analisar_impacto_cascata",
+        "modo": "vida_real",
+        "status": "aprovado",
+        "competencias_alvo": [],
         "boss_leetcode": null
       },
-      "modulos_concluidos": ["01_arrays_e_loops"],
+      "modulos_concluidos": [
+        "01_arrays_e_loops",
+        "02_strings",
+        "03_hashmap_e_hashset",
+        "04_dois_ponteiros",
+        "05_janela_deslizante",
+        "06_pilha_e_fila",
+        "07_busca_binaria",
+        "08_recursao_e_backtracking",
+        "09_lista_encadeada",
+        "10_arvores",
+        "11_grafos"
+      ],
       "competencias_dominadas": {
-        "01_arrays_e_loops": ["acumulacao_linear", "contagem_condicional", "extremos_max_min", "busca_linear_existencia", "busca_linear_indice", "construcao_novo_array", "comparacao_vizinhos", "sequencia_consecutiva", "soma_prefixo", "pares_forca_bruta", "matriz_2d_basica"]
+        "01_arrays_e_loops": [
+          "acumulacao_linear",
+          "contagem_condicional",
+          "extremos_max_min",
+          "busca_linear_existencia",
+          "busca_linear_indice",
+          "construcao_novo_array",
+          "comparacao_vizinhos",
+          "sequencia_consecutiva",
+          "soma_prefixo",
+          "pares_forca_bruta",
+          "matriz_2d_basica"
+        ],
+        "02_strings": [
+          "percurso_caracteres",
+          "construcao_eficiente_string",
+          "inversao_e_palindromo",
+          "busca_e_substring_manual",
+          "maquina_estados_palavras",
+          "duplicados_consecutivos_sentinela",
+          "prefixo_comum",
+          "frequencia_ascii_array_fixo",
+          "trim_e_filtragem_manual"
+        ],
+        "03_hashmap_e_hashset": [
+          "set_pertinencia_o1",
+          "set_duplicados_e_intersecao",
+          "map_frequencia_generica",
+          "map_primeiro_unico",
+          "map_complemento_uma_passagem",
+          "map_protecao_mesmo_indice",
+          "map_isomorfismo_bijeccao",
+          "map_agrupamento_chave_canonica",
+          "map_soma_prefixo_subarray"
+        ],
+        "04_dois_ponteiros": [
+          "ponteiros_opostos_convergentes",
+          "busca_par_ordenado",
+          "leitura_e_escrita_in_place",
+          "mesclagem_duas_sequencias",
+          "pular_duplicados_ordenado",
+          "escolha_gulosa_extremidades",
+          "reducao_k_sum_para_2_sum"
+        ],
+        "05_janela_deslizante": [
+          "janela_tamanho_fixo",
+          "janela_variavel_encolhimento",
+          "janela_sem_duplicados",
+          "janela_menor_comprimento_alvo",
+          "janela_frequencia_e_substituicoes",
+          "janela_anagrama_ou_cobertura"
+        ],
+        "06_pilha_e_fila": [
+          "pilha_lifo_basica",
+          "pilha_estruturas_aninhadas",
+          "pilha_avaliacao_expressoes",
+          "pilha_auxiliar_min_o1",
+          "pilha_monotonica",
+          "fila_fifo_e_deque",
+          "fila_com_pilhas"
+        ],
+        "07_busca_binaria": [
+          "busca_exata_intervalo_fechado",
+          "limite_esquerdo_lower_bound",
+          "limite_direito_upper_bound",
+          "busca_em_matriz_ordenada",
+          "busca_em_array_rotacionado",
+          "busca_no_espaco_de_respostas"
+        ],
+        "08_recursao_e_backtracking": [
+          "caso_base_e_reducao",
+          "divisao_e_conquista",
+          "arvore_decisao_incluir_excluir",
+          "copia_estado_folha",
+          "permutacoes_com_visitados",
+          "combinacoes_e_poda"
+        ],
+        "09_lista_encadeada": [
+          "percurso_nos_e_nulo",
+          "no_sentinela_dummy",
+          "inversao_ponteiros_in_place",
+          "mesclagem_listas_ordenadas",
+          "ponteiro_lento_e_rapido",
+          "janela_entre_dois_ponteiros_lista"
+        ],
+        "10_arvores": [
+          "dfs_ordens_percurso",
+          "altura_profundidade_e_folhas",
+          "transformacao_e_comparacao_estrutural",
+          "bfs_por_niveis",
+          "propriedades_bst_limites",
+          "ancestral_comum_e_diametro"
+        ],
+        "11_grafos": [
+          "representacao_lista_adjacencia",
+          "dfs_bfs_com_visitados",
+          "componentes_conexos_e_grids",
+          "menor_caminho_nao_ponderado_bfs",
+          "clonagem_grafo_mapa_nos",
+          "deteccao_ciclo_e_ordenacao_topologica"
+        ]
       },
       "bosses_vencidos": {
-        "01_arrays_e_loops": [485, 1480, 724, 1672]
+        "01_arrays_e_loops": [
+          1480,
+          1672,
+          485,
+          724
+        ],
+        "02_strings": [
+          344,
+          14,
+          125,
+          28
+        ],
+        "03_hashmap_e_hashset": [
+          217,
+          242,
+          1,
+          49,
+          560
+        ],
+        "04_dois_ponteiros": [
+          283,
+          167,
+          11,
+          15
+        ],
+        "05_janela_deslizante": [
+          121,
+          209,
+          3,
+          424
+        ],
+        "06_pilha_e_fila": [
+          20,
+          155,
+          150,
+          739
+        ],
+        "07_busca_binaria": [
+          704,
+          35,
+          34,
+          33,
+          875
+        ],
+        "08_recursao_e_backtracking": [
+          509,
+          78,
+          46,
+          39
+        ],
+        "09_lista_encadeada": [
+          206,
+          21,
+          141,
+          19
+        ],
+        "10_arvores": [
+          104,
+          226,
+          102,
+          98
+        ],
+        "11_grafos": [
+          200,
+          133,
+          994,
+          207
+        ]
       },
-      "vida_real_concluidos": {"01_arrays_e_loops": ["pratica_01", "pratica_02", "pratica_03"]},
+      "vida_real_concluidos": {
+        "01_arrays_e_loops": [
+          "pratica_01",
+          "pratica_02",
+          "pratica_03"
+        ],
+        "02_strings": [
+          "pratica_01",
+          "pratica_02",
+          "pratica_03"
+        ],
+        "03_hashmap_e_hashset": [
+          "pratica_01",
+          "pratica_02",
+          "pratica_03"
+        ],
+        "04_dois_ponteiros": [
+          "pratica_01",
+          "pratica_02",
+          "pratica_03"
+        ],
+        "05_janela_deslizante": [
+          "pratica_01",
+          "pratica_02",
+          "pratica_03"
+        ],
+        "06_pilha_e_fila": [
+          "pratica_01",
+          "pratica_02",
+          "pratica_03"
+        ],
+        "07_busca_binaria": [
+          "pratica_01",
+          "pratica_02",
+          "pratica_03"
+        ],
+        "08_recursao_e_backtracking": [
+          "pratica_01",
+          "pratica_02",
+          "pratica_03"
+        ],
+        "09_lista_encadeada": [
+          "pratica_01",
+          "pratica_02",
+          "pratica_03"
+        ],
+        "10_arvores": [
+          "pratica_01",
+          "pratica_02",
+          "pratica_03"
+        ],
+        "11_grafos": [
+          "pratica_01",
+          "pratica_02",
+          "pratica_03"
+        ]
+      },
       "historico": [
         {
           "data": "2026-12-27",
@@ -169,8 +404,1049 @@
           "modo": "vida_real",
           "status": "concluido",
           "observacoes": "Etapa vida_real — prática opcional do módulo 01. Acerto na 1ª tentativa, sem dicas. Solução idiomática: subtotal via sum(quantidade * preco for _, quantidade, preco in itens) com generator lazy; desconto por conditional expression (subtotal // 10 if subtotal >= 100_000 else 0); quantidade_total via sum(quantidade for _, quantidade, _ in itens); max(itens, key=lambda item: item[2], default=(\"\", 0, 0)) cobre o carrinho vazio e o desempate (max devolve o primeiro máximo); len(itens) em O(1). Três passadas lineares = O(n) tempo, O(1) memória extra. Casos extremos: carrinho vazio, uma linha abaixo/no limite/um centavo abaixo, exemplos mistos acima e abaixo do limite, muitas unidades de produto barato, divisão inteira truncada, empate no preço (primeiro vence), mais caro no início/fim, produto grátis com pago, todos os preços zero, nomes repetidos, valores grandes, cem linhas no limite; entrada preservada. CCN 4/6 OK (ast); restrições AST ok; escala linear (~0.91)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "02_strings",
+          "exercicio": "Exercício 01 — O Censo do Escriba",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Competência percurso_caracteres dominada. Acerto na 1ª tentativa, sem dicas. Laço for caractere in texto com quatro contadores anotados como int; c = caractere.lower() normaliza a caixa e a classificação usa 'a' <= c <= 'z', c in \"aeiou\" e '0' <= c <= '9' (y corretamente tratado como consoante); demais caracteres em outros. Polimentos pós-revisão: renomeado digito → digitos, anotações de tipo nas variáveis locais, faixa única com .lower() (CCN 6 → 5), variável local c = caractere.lower() reutilizada nas comparações e literal de vogais só em minúsculas (caixa normalizada em um ponto só). Casos extremos: texto vazio, vogal minúscula, consoante maiúscula, dígito, símbolo, apenas espaços, Caravana, todas as vogais, apenas dígitos, letras misturadas, y consoante, pontuação e espaços, exemplo misto, todos iguais, cem consoantes, misto grande. CCN 5/7 OK (ast, alta); restrições AST ok; escala linear (~1.00)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "02_strings",
+          "exercicio": "Exercício 02 — O Pergaminho Sem Vogais",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Competência construcao_eficiente_string dominada. Acerto na 1ª tentativa, sem dicas. Buffer com partes: list[str] = [] e append por caractere; fechamento com um único \"\".join(partes) — sem concatenação em laço (evita O(n²)); filtro if caractere.lower() not in \"aeiou\" decide a vogal pela cópia normalizada e preserva a caixa original ao dar append em caractere (consoantes, y, dígitos, espaços e pontuação mantidos); texto vazio devolve \"\" pelo join de lista vazia. Polimento pós-revisão: caixa normalizada em um ponto só no teste (caractere.lower() not in \"aeiou\"), entendendo a diferença entre normalizar para decidir e preservar o original para guardar. Casos extremos: texto vazio, vogal minúscula, vogal maiúscula, uma consoante, todas as vogais, Caravana, Ola mundo, BANANA, y não vogal, apenas dígitos, Rhythm, todos iguais vogais, todos iguais consoantes, pontuação e espaços preservados, Escriba 2026, caixa misturada, vogais no início. CCN 3/5 OK (ast); restrições AST ok; escala linear (~0.96)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "02_strings",
+          "exercicio": "Exercício 03 — O Espelho do Manuscrito",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Competência inversao_e_palindromo dominada. Acerto na 1ª tentativa, sem dicas. Inversão manual com for i in range(len(texto) - 1, -1, -1), buffer partes: list[str] = [] com append e um único \"\".join(partes); palíndromo com dois ponteiros (esquerda = 0, direita = len(texto) - 1) em while esquerda < direita, comparação sensível a caixa e a espaços, retorno antecipado (invertido, False) na primeira divergência e (invertido, True) ao fim; texto vazio e unitário tratados naturalmente (o while não executa). Polimento pós-revisão: anotações de tipo nas locais (invertido: str, esquerda: int, direita: int), renomeado esq/dir → esquerda/direita (sem sombrear o builtin dir); laço testado como for i in range(len(texto) // 2) e mantido como while esquerda < direita por clareza (o aluno achou bem mais claro); typo esquerdauerda detectado pelo UnboundLocalError e corrigido para esquerda. Casos extremos: texto vazio, um caractere, dois caracteres diferentes, dois iguais, arara, Arara com maiúscula, Caravana, abcba, abcdba, abccba, abcdef, 12321, 12345, espaços palíndromo, espaços não palíndromo, todos iguais, banana. CCN 4/6 OK (ast); restrições AST ok; escala linear (~0.98)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "02_strings",
+          "exercicio": "Exercício 04 — Reverse String (LeetCode 344)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Boss LeetCode 344 vencido (competências exigidas já dominadas: percurso_caracteres, inversao_e_palindromo). Acerto na 1ª tentativa, sem dicas. Inversão in-place com dois ponteiros (esquerda: int = 0, direita: int = len(s) - 1) em while esquerda < direita, troca por atribuição dupla s[esquerda], s[direita] = s[direita], s[esquerda] e avanço/recuo dos ponteiros; retorno None implícito; lista vazia e unitária tratadas naturalmente pelo while que não executa. Polimento pós-revisão: anotações de tipo nas variáveis locais e removido o return None redundante. Casos extremos: lista vazia, um caractere, dois caracteres, três caracteres, exemplos 1 e 2 do LeetCode, palíndromo, todos iguais, quantidade par, quantidade ímpar, caixa mista, símbolos, espaço no meio, cem caracteres, retorno None. CCN 2/4 OK (ast); restrições AST ok; escala linear (~1.01)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "02_strings",
+          "exercicio": "Exercício 05 — O Trecho Procurado",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Competência busca_e_substring_manual dominada. Acerto na 1ª tentativa, sem dicas. Laços aninhados: for i in range(n - m + 1) e laço interno for j in range(m) comparando texto[i + j] != alvo[j] com break na primeira divergência e retorno (i, texto[i : i + m]) no else do for interno; fallback final (-1, \"\"). Polimento pós-revisão: removida a guarda redundante if m > n (range(n - m + 1) vazio já cai no fallback) e substituída a flag encontrou + break pelo idioma for...else do Python (CCN 6 → 4). Casos extremos: ocorrência no meio/início/fim, sem ocorrência, abracadabra cad, repetidos aaa em aaaaa, alvo maior que texto, um caractere no fim/ausente, caixa sensível com e sem match, sobreposição aba em abababa, primeiro de vários na em banana, texto vazio, alvo igual ao texto, todos iguais zzz em zzzz, espaços e símbolos, cem caracteres, ocorrência no fim de texto longo, primeiro c em abcabc. CCN 4/7 OK (ast); restrições AST ok; escala linear (~0.99)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "02_strings",
+          "exercicio": "Exercício 06 — Find the Index of the First Occurrence in a String (LeetCode 28)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Boss LeetCode 28 vencido (competências exigidas já dominadas: busca_e_substring_manual, percurso_caracteres). Acerto na 1ª tentativa, sem dicas. Busca manual com laços aninhados: for i in range(n - m + 1) e for j in range(m) comparando haystack[i + j] != needle[j] com break e retorno i no else do for interno; fallback -1. Casos extremos: exemplos 1 e 2 do LeetCode, sadbutsad but, hello ll, hello lo, mississippi issip/issi, sem ocorrência aaaaa bba, agulha maior que palheiro, um caractere no início/fim/ausente, iguais, sobreposição aba em abababa, banana na, todos iguais zzz em zzzzzzzzzz, sufixo gh em abcdefgh, cem caracteres, ocorrência no fim de texto longo, aab no fim. CCN 4/5 OK (ast, alta); restrições AST ok; escala linear (~1.03)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "02_strings",
+          "exercicio": "Exercício 07 — As Palavras do Manuscrito",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Competência maquina_estados_palavras dominada. Acerto na 1ª tentativa, sem dicas. Máquina de estados com em_palavra: bool: no espaço, em_palavra = False e continue; ao encontrar caractere não-espaço fora de palavra, insere o separador ' ' se partes (já há palavra no buffer), incrementa total_palavras e liga em_palavra; todo caractere não-espaço vai para o buffer partes: list[str] = []; fechamento com um único \"\".join(partes). Polimento pós-revisão: condição do separador trocada de total_palavras > 0 para if partes: (menos acoplada ao contador). Casos extremos: texto vazio, apenas espaços, um caractere, um espaço só, espaços nas bordas, O Homem que Calculava, múltiplos espaços entre duas, Ola mundo, pontuação e símbolos, caixa mista, x x x, sem espaços, espaço no início/fim, um espaço entre letras, muitos espaços entre palavras, dígitos, todos iguais, vinte e cinco palavras. CCN 5/7 OK (ast, alta); restrições AST ok; escala linear (~0.92)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "02_strings",
+          "exercicio": "Exercício 08 — O Pergaminho Compactado",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Competência duplicados_consecutivos_sentinela dominada. Acerto na 1ª tentativa, sem dicas. RLE com sentinela atual: str = \"\" e contagem: int = 0: no laço for caractere in texto, caractere == atual incrementa contagem e dá continue; ao trocar, fecha a corrida anterior com append de f\"{atual}{contagem}\" quando atual não é vazio, assume atual = caractere e contagem = 1; flush final da última corrida após o laço; fechamento com \"\".join(partes). Polimento pós-revisão: par de appends (atual + str(contagem)) agrupado em um único append com f-string. Casos extremos: texto vazio, um caractere, dois iguais, três iguais, aaabbc, abc, aabbaa, caixa sensível Aa, aaaAAA, b dez vezes (b10), dez a, onze a, abcd, zzzz, aabbccdd, ab, a espaço espaço b, x3 y2 x4, cem a (a100), ab repetido cinquenta. CCN 5/7 OK (ast, alta); restrições AST ok; escala linear (~0.96)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "02_strings",
+          "exercicio": "Exercício 09 — O Selo Comum dos Manuscritos",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (comprimento_prefixo_comum); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "02_strings",
+          "exercicio": "Exercício 10 — Longest Common Prefix (LeetCode 14)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (longest_common_prefix); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "02_strings",
+          "exercicio": "Exercício 11 — A Balança das Letras",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (letra_mais_frequente); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "02_strings",
+          "exercicio": "Exercício 12 — O Manuscrito Restaurado",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (limpar_e_filtrar); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "02_strings",
+          "exercicio": "Exercício 13 — Valid Palindrome (LeetCode 125)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (is_palindrome); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "02_strings",
+          "exercicio": "Prática 01 — Gerador de Slug de URL",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real concluída (gerar_slug); solução idiomática com biblioteca padrão, testes aprovados e CCN OK (ast)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "02_strings",
+          "exercicio": "Prática 02 — Parser de Linhas de Log CSV",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real concluída (analisar_logs_csv); solução idiomática com biblioteca padrão, testes aprovados e CCN OK (ast)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "02_strings",
+          "exercicio": "Prática 03 — Mascaramento de Dados Sensíveis em Logs",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real concluída (mascarar_dados_sensiveis); solução idiomática com biblioteca padrão, testes aprovados e CCN OK (ast)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "03_hashmap_e_hashset",
+          "exercicio": "Exercício 01 — O Catálogo de Selos",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (contar_autorizados); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "03_hashmap_e_hashset",
+          "exercicio": "Exercício 02 — As Mercadorias em Comum",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (intersecao_e_exclusivos); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "03_hashmap_e_hashset",
+          "exercicio": "Exercício 03 — Contains Duplicate (LeetCode 217)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (contains_duplicate); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "03_hashmap_e_hashset",
+          "exercicio": "Exercício 04 — O Inventário de Símbolos",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (contar_frequencias); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "03_hashmap_e_hashset",
+          "exercicio": "Exercício 05 — Valid Anagram (LeetCode 242)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (is_anagram); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "03_hashmap_e_hashset",
+          "exercicio": "Exercício 06 — O Primeiro Mensageiro Único",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (primeiro_unico); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "03_hashmap_e_hashset",
+          "exercicio": "Exercício 07 — O Par de Pesos Exatos",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (existe_par_com_soma); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "03_hashmap_e_hashset",
+          "exercicio": "Exercício 08 — Two Sum (LeetCode 1)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (two_sum); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "03_hashmap_e_hashset",
+          "exercicio": "Exercício 09 — A Cifra dos Dois Escribas",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (sao_isomorficas); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "03_hashmap_e_hashset",
+          "exercicio": "Exercício 10 — Group Anagrams (LeetCode 49)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (group_anagrams); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "03_hashmap_e_hashset",
+          "exercicio": "Exercício 11 — Trechos de Saldo Zero",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (existe_subarray_soma_zero); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "03_hashmap_e_hashset",
+          "exercicio": "Exercício 12 — Subarray Sum Equals K (LeetCode 560)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (subarray_sum); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "03_hashmap_e_hashset",
+          "exercicio": "Prática 01 — Faturamento por Categoria e Status",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real concluída (agrupar_faturamento); solução idiomática com biblioteca padrão, testes aprovados e CCN OK (ast)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "03_hashmap_e_hashset",
+          "exercicio": "Prática 02 — Reconciliação de Pagamentos e Idempotência",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real concluída (reconciliar_pagamentos); solução idiomática com biblioteca padrão, testes aprovados e CCN OK (ast)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "03_hashmap_e_hashset",
+          "exercicio": "Prática 03 — Índice Invertido de Catálogo por Tags",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real concluída (construir_indice_tags); solução idiomática com biblioteca padrão, testes aprovados e CCN OK (ast)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "04_dois_ponteiros",
+          "exercicio": "Exercício 01 — O Espelho da Estrada",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (eh_lista_espelhada); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "04_dois_ponteiros",
+          "exercicio": "Exercício 02 — A Caravana Compactada",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (remover_ocorrencias_in_place); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "04_dois_ponteiros",
+          "exercicio": "Exercício 03 — Move Zeroes (LeetCode 283)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (move_zeroes); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "04_dois_ponteiros",
+          "exercicio": "Exercício 04 — A Balança Ordenada",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (existe_par_com_soma); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "04_dois_ponteiros",
+          "exercicio": "Exercício 05 — Two Sum II - Input Array Is Sorted (LeetCode 167)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (two_sum); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "04_dois_ponteiros",
+          "exercicio": "Exercício 06 — O Encontro de Duas Caravanas",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (mesclar_ordenadas); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "04_dois_ponteiros",
+          "exercicio": "Exercício 07 — Pares Únicos na Estrada Ordenada",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (pares_unicos_soma); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "04_dois_ponteiros",
+          "exercicio": "Exercício 08 — Barcos de Resgate nas Extremidades",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (minimo_barcos_resgate); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "04_dois_ponteiros",
+          "exercicio": "Exercício 09 — Container With Most Water (LeetCode 11)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (max_area); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "04_dois_ponteiros",
+          "exercicio": "Exercício 10 — 3Sum (LeetCode 15)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (three_sum); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "04_dois_ponteiros",
+          "exercicio": "Prática 01 — Merge Estável de Logs por Timestamp",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real concluída (mesclar_logs_por_timestamp); solução idiomática com biblioteca padrão, testes aprovados e CCN OK (ast)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "04_dois_ponteiros",
+          "exercicio": "Prática 02 — Compactação e Deduplicação de ETL Ordenado",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real concluída (compactar_registros_etl); solução idiomática com biblioteca padrão, testes aprovados e CCN OK (ast)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "04_dois_ponteiros",
+          "exercicio": "Prática 03 — Emparelhamento de Ofertas no Order Book",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real concluída (emparelhar_ofertas_orcamento); solução idiomática com biblioteca padrão, testes aprovados e CCN OK (ast)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "05_janela_deslizante",
+          "exercicio": "Exercício 01 — A Moldura de Soma Máxima",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (maior_soma_janela_fixa); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "05_janela_deslizante",
+          "exercicio": "Exercício 02 — A Caravana Dentro do Orçamento",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (maior_subarray_ate_orcamento); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "05_janela_deslizante",
+          "exercicio": "Exercício 03 — Best Time to Buy and Sell Stock (LeetCode 121)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (max_profit); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "05_janela_deslizante",
+          "exercicio": "Exercício 04 — Minimum Size Subarray Sum (LeetCode 209)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (min_subarray_len); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "05_janela_deslizante",
+          "exercicio": "Exercício 05 — O Mercado de Frutas Únicas",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (maior_subarray_elementos_distintos); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "05_janela_deslizante",
+          "exercicio": "Exercício 06 — Longest Substring Without Repeating Characters (LeetCode 3)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (length_of_longest_substring); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "05_janela_deslizante",
+          "exercicio": "Exercício 07 — A Estrada com Reparos Limitados",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (maior_sequencia_uns_com_reparos); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "05_janela_deslizante",
+          "exercicio": "Exercício 08 — Longest Repeating Character Replacement (LeetCode 424)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (character_replacement); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "05_janela_deslizante",
+          "exercicio": "Exercício 09 — Caçador de Anagramas na Janela",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (encontrar_indices_anagramas); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "05_janela_deslizante",
+          "exercicio": "Prática 01 — Média Móvel de Séries Temporais",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real concluída (media_movel); solução idiomática com biblioteca padrão, testes aprovados e CCN OK (ast)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "05_janela_deslizante",
+          "exercicio": "Prática 02 — Rate Limiter de Janela Deslizante por Usuário",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real concluída (avaliar_requisicoes_rate_limit); solução idiomática com biblioteca padrão, testes aprovados e CCN OK (ast)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "05_janela_deslizante",
+          "exercicio": "Prática 03 — Detecção de Pico de Erros em Stream de Eventos",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real concluída (maior_pico_erros_janela); solução idiomática com biblioteca padrão, testes aprovados e CCN OK (ast)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "06_pilha_e_fila",
+          "exercicio": "Exercício 01 — O Escriba e a Pilha de Pergaminhos",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (simular_pilha); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "06_pilha_e_fila",
+          "exercicio": "Exercício 02 — O Histórico de Desfazer",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (aplicar_teclas); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "06_pilha_e_fila",
+          "exercicio": "Exercício 03 — Valid Parentheses (LeetCode 20)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (is_valid); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "06_pilha_e_fila",
+          "exercicio": "Exercício 04 — O Balanceador de Portas",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (minimo_para_balancear); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "06_pilha_e_fila",
+          "exercicio": "Exercício 05 — Evaluate Reverse Polish Notation (LeetCode 150)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (eval_rpn); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "06_pilha_e_fila",
+          "exercicio": "Exercício 06 — Min Stack (LeetCode 155)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (MinStack); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "06_pilha_e_fila",
+          "exercicio": "Exercício 07 — O Próximo Monte Mais Alto",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (proximo_maior); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "06_pilha_e_fila",
+          "exercicio": "Exercício 08 — Daily Temperatures (LeetCode 739)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (daily_temperatures); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "06_pilha_e_fila",
+          "exercicio": "Exercício 09 — A Janela da Fonte",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (contar_requisicoes_recentes); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "06_pilha_e_fila",
+          "exercicio": "Exercício 10 — A Fila das Duas Pilhas",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (FilaComPilhas); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "06_pilha_e_fila",
+          "exercicio": "Prática 01 — Histórico de Undo e Redo de Editor",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real concluída (EditorHistorico); solução idiomática com biblioteca padrão, testes aprovados e CCN OK (ast)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "06_pilha_e_fila",
+          "exercicio": "Prática 02 — Normalizador de Caminhos Unix",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real concluída (normalizar_caminho_unix); solução idiomática com biblioteca padrão, testes aprovados e CCN OK (ast)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "06_pilha_e_fila",
+          "exercicio": "Prática 03 — Despachante de Jobs por Prioridade",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real concluída (processar_jobs_prioridade); solução idiomática com biblioteca padrão, testes aprovados e CCN OK (ast)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "07_busca_binaria",
+          "exercicio": "Exercício 01 — Binary Search (LeetCode 704)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (search); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "07_busca_binaria",
+          "exercicio": "Exercício 02 — Raiz Inteira pelo Meio do Caminho",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (raiz_inteira); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "07_busca_binaria",
+          "exercicio": "Exercício 03 — Search Insert Position (LeetCode 35)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (search_insert); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "07_busca_binaria",
+          "exercicio": "Exercício 04 — A Fronteira dos Iguais",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (contar_ocorrencias); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "07_busca_binaria",
+          "exercicio": "Exercício 05 — Find First and Last Position of Element in Sorted Array (LeetCode 34)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (search_range); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "07_busca_binaria",
+          "exercicio": "Exercício 06 — Busca na Tabela do Califa",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (buscar_matriz_ordenada); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "07_busca_binaria",
+          "exercicio": "Exercício 07 — O Menor Elo da Roda Girada",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (encontrar_minimo_rotacionado); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "07_busca_binaria",
+          "exercicio": "Exercício 08 — Search in Rotated Sorted Array (LeetCode 33)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (search_rotated); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "07_busca_binaria",
+          "exercicio": "Exercício 09 — A Capacidade Mínima da Caravana",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (capacidade_minima_envio); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "07_busca_binaria",
+          "exercicio": "Exercício 10 — Koko Eating Bananas (LeetCode 875)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (min_eating_speed); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "07_busca_binaria",
+          "exercicio": "Prática 01 — Consulta em Tabela de Faixas de Imposto",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real concluída (consultar_aliquota_faixa); solução idiomática com biblioteca padrão, testes aprovados e CCN OK (ast)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "07_busca_binaria",
+          "exercicio": "Prática 02 — Git Bisect Simplificado",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real concluída (encontrar_primeiro_commit_quebrado); solução idiomática com biblioteca padrão, testes aprovados e CCN OK (ast)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "07_busca_binaria",
+          "exercicio": "Prática 03 — Janela de Logs por Timestamp",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real concluída (buscar_eventos_no_intervalo); solução idiomática com biblioteca padrão, testes aprovados e CCN OK (ast)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "08_recursao_e_backtracking",
+          "exercicio": "Exercício 01 — Soma Recursiva de Dígitos",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (soma_digitos_recursiva); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "08_recursao_e_backtracking",
+          "exercicio": "Exercício 02 — Fibonacci Number (LeetCode 509)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (fibonacci); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "08_recursao_e_backtracking",
+          "exercicio": "Exercício 03 — Exponenciação Rápida por Divisão e Conquista",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (potencia_rapida); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "08_recursao_e_backtracking",
+          "exercicio": "Exercício 04 — Ordenação por Intercalação (Merge Sort)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (ordenar_por_intercalacao); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "08_recursao_e_backtracking",
+          "exercicio": "Exercício 05 — Subsets (LeetCode 78)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (gerar_subconjuntos); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "08_recursao_e_backtracking",
+          "exercicio": "Exercício 06 — Permutations (LeetCode 46)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (gerar_permutacoes); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "08_recursao_e_backtracking",
+          "exercicio": "Exercício 07 — Combinações de Tamanho k com Poda",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (combinacoes_de_tamanho_k); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "08_recursao_e_backtracking",
+          "exercicio": "Exercício 08 — Combination Sum (LeetCode 39)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (combinacoes_com_soma); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "08_recursao_e_backtracking",
+          "exercicio": "Exercício 09 — Subconjuntos Únicos com Elementos Duplicados",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (subconjuntos_unicos); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "08_recursao_e_backtracking",
+          "exercicio": "Prática 01 — Achatamento de Payload JSON Aninhado",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real concluída (achatar_json_aninhado); solução idiomática com biblioteca padrão, testes aprovados e CCN OK (ast)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "08_recursao_e_backtracking",
+          "exercicio": "Prática 02 — Catálogo de SKUs de Variantes de Produto",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real concluída (gerar_skus_variantes); solução idiomática com biblioteca padrão, testes aprovados e CCN OK (ast)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "08_recursao_e_backtracking",
+          "exercicio": "Prática 03 — Alocação de Horários sem Conflitos",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real concluída (alocar_horarios_sem_conflito); solução idiomática com biblioteca padrão, testes aprovados e CCN OK (ast)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "09_lista_encadeada",
+          "exercicio": "Exercício 01 — Percurso Seguro: Contar e Somar Nós",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (contar_e_somar_nos); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "09_lista_encadeada",
+          "exercicio": "Exercício 02 — Remover Todos os Nós com Valor Alvo (Sentinela)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (remover_todos_com_valor); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "09_lista_encadeada",
+          "exercicio": "Exercício 03 — Inserir Nó em Lista Encadeada Ordenada",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (inserir_em_lista_ordenada); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "09_lista_encadeada",
+          "exercicio": "Exercício 04 — Reverse Linked List (LeetCode 206)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (inverter_lista); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "09_lista_encadeada",
+          "exercicio": "Exercício 05 — Merge Two Sorted Lists (LeetCode 21)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (mesclar_listas_ordenadas); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "09_lista_encadeada",
+          "exercicio": "Exercício 06 — Encontrar o Nó do Meio (Lento e Rápido)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (encontrar_no_do_meio); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "09_lista_encadeada",
+          "exercicio": "Exercício 07 — Linked List Cycle (LeetCode 141)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (possui_ciclo); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "09_lista_encadeada",
+          "exercicio": "Exercício 08 — Remove Nth Node From End of List (LeetCode 19)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (remover_nesimo_do_fim); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "09_lista_encadeada",
+          "exercicio": "Exercício 09 — Palíndromo em Lista Encadeada em Espaço O(1)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (eh_palindromo_lista); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "09_lista_encadeada",
+          "exercicio": "Prática 01 — Cache LRU com OrderedDict",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real concluída (executar_cache_lru); solução idiomática com biblioteca padrão, testes aprovados e CCN OK (ast)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "09_lista_encadeada",
+          "exercicio": "Prática 02 — Playlist Circular com deque",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real concluída (controlar_playlist_circular); solução idiomática com biblioteca padrão, testes aprovados e CCN OK (ast)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "09_lista_encadeada",
+          "exercicio": "Prática 03 — Buffer de Alta Frequência nas Pontas com deque",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real concluída (aplicar_edicoes_inicio_e_fim); solução idiomática com biblioteca padrão, testes aprovados e CCN OK (ast)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "10_arvores",
+          "exercicio": "Exercício 01 — Três Ordens do Percurso DFS",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (percursos_dfs); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "10_arvores",
+          "exercicio": "Exercício 02 — Soma de Caminho da Raiz até uma Folha",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (tem_soma_caminho); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "10_arvores",
+          "exercicio": "Exercício 03 — Boss LeetCode #104: Profundidade Máxima de Árvore Binária",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (profundidade_maxima); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "10_arvores",
+          "exercicio": "Exercício 04 — Boss LeetCode #226: Inverter Árvore Binária",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (inverter_arvore); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "10_arvores",
+          "exercicio": "Exercício 05 — Simetria Estrutural de Árvore Binária",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (arvore_simetrica); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "10_arvores",
+          "exercicio": "Exercício 06 — Boss LeetCode #102: Percurso por Níveis (BFS)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (percurso_por_niveis); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "10_arvores",
+          "exercicio": "Exercício 07 — Boss LeetCode #98: Validar Árvore Binária de Busca (BST)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (validar_bst); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "10_arvores",
+          "exercicio": "Exercício 08 — Diâmetro da Árvore Binária (Bottom-Up)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (diametro_arvore); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "10_arvores",
+          "exercicio": "Exercício 09 — Menor Ancestral Comum (LCA)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (menor_ancestral_comum); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "10_arvores",
+          "exercicio": "Prática 01 — Menu Hierárquico a partir de Registros Planos",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real concluída (construir_arvore_categorias); solução idiomática com biblioteca padrão, testes aprovados e CCN OK (ast)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "10_arvores",
+          "exercicio": "Prática 02 — Motor de Regras e Feature Flags (AST Booleana)",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real concluída (avaliar_regra); solução idiomática com biblioteca padrão, testes aprovados e CCN OK (ast)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "10_arvores",
+          "exercicio": "Prática 03 — Analisador de Espaço em Disco Hierárquico",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real concluída (analisar_diretorio); solução idiomática com biblioteca padrão, testes aprovados e CCN OK (ast)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "11_grafos",
+          "exercicio": "Exercício 01 — Construção de Lista de Adjacência",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (construir_adjacencia); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "11_grafos",
+          "exercicio": "Exercício 02 — Existência de Caminho com DFS e Visitados",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (existe_caminho); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "11_grafos",
+          "exercicio": "Exercício 03 — Contagem de Componentes Conexos",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (contar_componentes); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "11_grafos",
+          "exercicio": "Exercício 04 — Menor Caminho em Grafo Não Ponderado (BFS)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (menor_distancia); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "11_grafos",
+          "exercicio": "Exercício 05 — Boss LeetCode #200: Número de Ilhas",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (contar_ilhas); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "11_grafos",
+          "exercicio": "Exercício 06 — Boss LeetCode #133: Clonar Grafo com Ciclos",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (clonar_grafo); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "11_grafos",
+          "exercicio": "Exercício 07 — Boss LeetCode #994: Laranjas Podres (BFS Multi-Origem)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (tempo_apodrecimento); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "11_grafos",
+          "exercicio": "Exercício 08 — Boss LeetCode #207: Cronograma de Cursos (Detecção de Ciclo)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (pode_concluir_cursos); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "11_grafos",
+          "exercicio": "Exercício 09 — Ordenação Topológica Completa (Algoritmo de Kahn)",
+          "modo": "fundamentos",
+          "status": "concluido",
+          "observacoes": "Exercício validado em modo fundamentos (ordem_topologica); testes aprovados, CCN OK (ast) e 0 violações AST."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "11_grafos",
+          "exercicio": "Prática 01 — Orquestrador de Build e Dependências de Pacotes",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real concluída (planejar_build); solução idiomática com biblioteca padrão, testes aprovados e CCN OK (ast)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "11_grafos",
+          "exercicio": "Prática 02 — Menor Rota entre Microserviços (BFS com Reconstrução)",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real concluída (menor_rota_servicos); solução idiomática com biblioteca padrão, testes aprovados e CCN OK (ast)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "11_grafos",
+          "exercicio": "Prática 03 — Análise de Impacto em Cascata (Blast Radius)",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real concluída (analisar_impacto_cascata); solução idiomática com biblioteca padrão, testes aprovados e CCN OK (ast)."
         }
       ]
     }
-  }
+  },
+  "versao_plataforma": "0.4.2"
 }
