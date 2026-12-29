@@ -64,6 +64,9 @@ enum Comando {
         /// Apenas exibe o que seria atualizado, sem modificar arquivos
         #[arg(long)]
         dry_run: bool,
+        /// Permite sobrescrever mesmo se o CLI for mais antigo que o workspace (downgrade)
+        #[arg(long)]
+        force: bool,
     },
     /// Executa validação, testes, CCN, lint pedagógico e observação de escala
     Run {
@@ -248,35 +251,38 @@ fn main() -> ExitCode {
             }
         },
 
-        Comando::Update { dry_run } => match scaffold::atualizar_workspace(&root, dry_run) {
-            Ok(res) => {
-                if cli.json {
-                    println!("{}", serde_json::to_string_pretty(&res).unwrap());
-                } else {
-                    let prefixo = if res.dry_run { "[dry-run] " } else { "" };
-                    println!(
-                        "{}Workspace '{}' verificado: {} atualizado(s), {} criado(s), {} inalterado(s).",
-                        prefixo,
-                        res.destino,
-                        res.atualizados.len(),
-                        res.criados.len(),
-                        res.inalterados
-                    );
-                    for f in &res.atualizados {
-                        println!("  ~ {}", f);
+        Comando::Update { dry_run, force } => {
+            match scaffold::atualizar_workspace(&root, dry_run, force) {
+                Ok(res) => {
+                    if cli.json {
+                        println!("{}", serde_json::to_string_pretty(&res).unwrap());
+                    } else {
+                        let prefixo = if res.dry_run { "[dry-run] " } else { "" };
+                        println!(
+                            "{}Workspace '{}' (v{}): {} atualizado(s), {} criado(s), {} inalterado(s).",
+                            prefixo,
+                            res.destino,
+                            res.versao_atual,
+                            res.atualizados.len(),
+                            res.criados.len(),
+                            res.inalterados
+                        );
+                        for f in &res.atualizados {
+                            println!("  ~ {}", f);
+                        }
+                        for f in &res.criados {
+                            println!("  + {}", f);
+                        }
+                        println!("Preservados intactos: trilhas/ (exceto SDKs), README.md, .beremiz/estado.json, .beremiz/armadilhas.json e linguagens-locais/.");
                     }
-                    for f in &res.criados {
-                        println!("  + {}", f);
-                    }
-                    println!("Preservados intactos: trilhas/, .beremiz/estado.json, .beremiz/armadilhas.json e linguagens-locais/.");
+                    ExitCode::SUCCESS
                 }
-                ExitCode::SUCCESS
+                Err(e) => {
+                    eprintln!("Erro: {}", e);
+                    ExitCode::FAILURE
+                }
             }
-            Err(e) => {
-                eprintln!("Erro: {}", e);
-                ExitCode::FAILURE
-            }
-        },
+        }
 
         Comando::Run {
             arquivo,

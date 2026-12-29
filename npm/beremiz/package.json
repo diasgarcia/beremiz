@@ -1,6 +1,6 @@
 {
   "name": "@diasgarcia/beremiz",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Plataforma agnóstica de linguagem para mentoria progressiva de algoritmos e estruturas de dados até problemas reais do LeetCode.",
   "license": "AGPL-3.0-only",
   "repository": {
