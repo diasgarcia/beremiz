@@ -5,39 +5,37 @@
 ## Estado atual
 
 - Trilha ativa: `python` (oficial)
-- Módulo atual: 01 — Arrays e loops
-- Modo atual: vida_real
-- Branch esperada: `trilha/python/modulo-01-arrays-e-loops`
-- Exercício atual: Prática 02 — Métricas de SLA de um Lote de Requisições
-- Arquivo atual: `trilhas/python/vida_real/01_arrays_e_loops/pratica_02.py`
-- Arquivo de teste: `trilhas/python/testes/vida_real/01_arrays_e_loops/test_pratica_02.py`
-- Função atual: `metricas_sla`
-- Status: aprovado
+- Módulo atual: 02 — Strings
+- Modo atual: fundamentos
+- Branch esperada: `trilha/python/modulo-02-strings`
+- Exercício atual: Exercício 01 — O Censo do Escriba
+- Arquivo atual: `trilhas/python/exercicios/02_strings/exercicio_01.py`
+- Arquivo de teste: `trilhas/python/testes/02_strings/test_exercicio_01.py`
+- Função atual: `classificar_texto`
+- Status: aguardando_implementacao
 
-## Competências do módulo (11/11)
+## Competências do módulo (0/9)
 
-- [x] `acumulacao_linear` — Acumular valores (soma/produto) em um único laço com elemento neutro correto
-- [x] `contagem_condicional` — Contar elementos que atendem a uma condição
-- [x] `extremos_max_min` — Encontrar maior e menor valor sem assumir zero como inicial (suportando negativos)
-- [x] `busca_linear_existencia` — Verificar existência de um alvo com retorno antecipado (early return)
-- [x] `busca_linear_indice` — Encontrar primeira e última posição de um alvo retornando sentinela quando ausente
-- [x] `construcao_novo_array` — Construir novo array transformado ou invertido sem mutar a entrada
-- [x] `comparacao_vizinhos` — Comparar elementos adjacentes controlando limites (evitando off-by-one)
-- [x] `sequencia_consecutiva` — Rastrear maior sequência consecutiva resetando contador quando a condição quebra
-- [x] `soma_prefixo` — Construir soma acumulada (prefix sum) e usar soma esquerda vs direita
-- [x] `pares_forca_bruta` — Percorrer pares (i < j) com loops aninhados e compreender o custo O(n²)
-- [x] `matriz_2d_basica` — Percorrer matrizes 2D acumulando linhas e colunas
+- [ ] `percurso_caracteres` — Percorrer caracteres, classificar vogais/dígitos/letras e lidar com maiúsculas/minúsculas
+- [ ] `construcao_eficiente_string` — Construir strings sem concatenação O(n²) em laço (buffer/StringBuilder/lista de partes)
+- [ ] `inversao_e_palindromo` — Inverter texto e verificar palíndromo comparando extremidades
+- [ ] `busca_e_substring_manual` — Localizar primeira ocorrência de caractere/subtexto e extrair fatia validando índices
+- [ ] `maquina_estados_palavras` — Contar palavras e remover espaços extras usando transição de estado (dentro/fora de palavra)
+- [ ] `duplicados_consecutivos_sentinela` — Compactar ou remover caracteres duplicados consecutivos com sentinela
+- [ ] `prefixo_comum` — Comparar múltiplas strings coluna a coluna até o limite da menor
+- [ ] `frequencia_ascii_array_fixo` — Contar frequência de letras usando array de tamanho fixo (26/128/256) sem HashMap
+- [ ] `trim_e_filtragem_manual` — Implementar trim manual e normalização ignorando caracteres não alfanuméricos
 
-## Bosses LeetCode do módulo (4/4)
+## Bosses LeetCode do módulo (0/4)
 
-- [x] #1480 — Running Sum of 1d Array (Easy)
-- [x] #1672 — Richest Customer Wealth (Easy)
-- [x] #485 — Max Consecutive Ones (Easy)
-- [x] #724 — Find Pivot Index (Easy)
+- [ ] #344 — Reverse String (Easy)
+- [ ] #14 — Longest Common Prefix (Easy)
+- [ ] #125 — Valid Palindrome (Easy)
+- [ ] #28 — Find the Index of the First Occurrence in a String (Easy)
 
 ## Módulos
 
-- [x] 01 — Arrays e loops *(Vida Real: 2 concluída(s))*
+- [x] 01 — Arrays e loops *(Vida Real: 3 concluída(s))*
 - [ ] 02 — Strings
 - [ ] 03 — HashMap e HashSet
 - [ ] 04 — Dois ponteiros
@@ -70,3 +68,4 @@
 | 2026-12-28 | 01_arrays_e_loops | Exercício 15 — Richest Customer Wealth (LeetCode 1672) | fundamentos | concluido | Boss LeetCode 1672 vencido (competências exigidas já dominadas: acumulacao_linear, extremos_max_min, matriz_2d_basica). Módulo 01 concluído: 11/11 competências e 4/4 Bosses. Acerto na 1ª tentativa, sem dicas. Solução por linhas: for cliente in accounts com acumulador riqueza_atual somando for saldo in cliente e comparação if riqueza_atual > maior_riqueza; matriz vazia retorna 0 pelo inicializador. Casos extremos: vazia, 1x1, um cliente vários bancos, vários clientes um banco, exemplos 1–3 do LeetCode, todos zeros, todos iguais, máximo no início/meio/fim, empate no topo, valores grandes, cliente rico entre outros, dez por dez; matriz preservada. CCN 4/6 OK (ast); restrições AST ok; escala linear (~1.08). |
 | 2026-12-28 | 01_arrays_e_loops | Prática 01 — Fechamento Financeiro do Mês | vida_real | concluido | Etapa vida_real — prática opcional do módulo 01. Acerto na 1ª tentativa, sem dicas. Solução idiomática com generator expressions lazy: sum(valor for valor in lancamentos if valor > 0) e sum(abs(valor) for valor in lancamentos if valor < 0); saldo = receitas - despesas; max(lancamentos, default=0) cobre a lista vazia; len(lancamentos) em O(1). Três passadas lineares (duas somas + máximo) = O(n) tempo, O(1) memória extra. Casos extremos: vazia, unitário positivo/negativo/zero, exemplo misto, entrada preservada, apenas receitas, apenas despesas, todos zeros, zeros entre lançamentos, duplicados que zeram o saldo, máximo no início/meio/fim, valores grandes, cem valores. CCN 5/8 OK (ast); restrições AST ok (modo vida_real); escala linear (~1.01). |
 | 2026-12-28 | 01_arrays_e_loops | Prática 02 — Métricas de SLA de um Lote de Requisições | vida_real | concluido | Etapa vida_real — prática opcional do módulo 01. Acerto na 1ª tentativa, sem dicas. Solução idiomática: len(latencias) em O(1); sum(1 for latencia in latencias if latencia > limite_ms) com generator lazy e comparação estrita; sum(latencias) e max(latencias, default=0) em passadas lineares; conditional expressions (if total else 0.0) evitam divisão por zero no lote vazio. Três passadas lineares = O(n) tempo, O(1) memória extra. Casos extremos: lote vazio, unitários abaixo/igual/acima do limite, exemplo misto, entrada preservada, cinco requisições, todos zeros, todos iguais ao limite, todos acima, fronteira 99/100/101, limite zero, valores grandes, dez logs, cem requisições. CCN 5/7 OK (ast); restrições AST ok (modo vida_real); escala linear (~0.87). Polimento sugerido: remover o from __future__ import annotations duplicado (linhas 44 e 47). |
+| 2026-12-28 | 01_arrays_e_loops | Prática 03 — Fechamento do Carrinho de Compras | vida_real | concluido | Etapa vida_real — prática opcional do módulo 01. Acerto na 1ª tentativa, sem dicas. Solução idiomática: subtotal via sum(quantidade * preco for _, quantidade, preco in itens) com generator lazy; desconto por conditional expression (subtotal // 10 if subtotal >= 100_000 else 0); quantidade_total via sum(quantidade for _, quantidade, _ in itens); max(itens, key=lambda item: item[2], default=("", 0, 0)) cobre o carrinho vazio e o desempate (max devolve o primeiro máximo); len(itens) em O(1). Três passadas lineares = O(n) tempo, O(1) memória extra. Casos extremos: carrinho vazio, uma linha abaixo/no limite/um centavo abaixo, exemplos mistos acima e abaixo do limite, muitas unidades de produto barato, divisão inteira truncada, empate no preço (primeiro vence), mais caro no início/fim, produto grátis com pago, todos os preços zero, nomes repetidos, valores grandes, cem linhas no limite; entrada preservada. CCN 4/6 OK (ast); restrições AST ok; escala linear (~0.91). |

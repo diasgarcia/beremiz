@@ -5,16 +5,16 @@
     "python": {
       "linguagem": "python",
       "tier": "oficial",
-      "modulo_atual": "01_arrays_e_loops",
-      "modo_atual": "vida_real",
+      "modulo_atual": "02_strings",
+      "modo_atual": "fundamentos",
       "exercicio_atual": {
-        "titulo": "Prática 02 — Métricas de SLA de um Lote de Requisições",
-        "arquivo": "trilhas/python/vida_real/01_arrays_e_loops/pratica_02.py",
-        "arquivo_teste": "trilhas/python/testes/vida_real/01_arrays_e_loops/test_pratica_02.py",
-        "funcao": "metricas_sla",
-        "modo": "vida_real",
-        "status": "aprovado",
-        "competencias_alvo": ["acumulacao_linear", "contagem_condicional", "extremos_max_min"],
+        "titulo": "Exercício 01 — O Censo do Escriba",
+        "arquivo": "trilhas/python/exercicios/02_strings/exercicio_01.py",
+        "arquivo_teste": "trilhas/python/testes/02_strings/test_exercicio_01.py",
+        "funcao": "classificar_texto",
+        "modo": "fundamentos",
+        "status": "aguardando_implementacao",
+        "competencias_alvo": ["percurso_caracteres"],
         "boss_leetcode": null
       },
       "modulos_concluidos": ["01_arrays_e_loops"],
@@ -24,7 +24,7 @@
       "bosses_vencidos": {
         "01_arrays_e_loops": [485, 1480, 724, 1672]
       },
-      "vida_real_concluidos": {"01_arrays_e_loops": ["pratica_01", "pratica_02"]},
+      "vida_real_concluidos": {"01_arrays_e_loops": ["pratica_01", "pratica_02", "pratica_03"]},
       "historico": [
         {
           "data": "2026-12-27",
@@ -161,6 +161,14 @@
           "modo": "vida_real",
           "status": "concluido",
           "observacoes": "Etapa vida_real — prática opcional do módulo 01. Acerto na 1ª tentativa, sem dicas. Solução idiomática: len(latencias) em O(1); sum(1 for latencia in latencias if latencia > limite_ms) com generator lazy e comparação estrita; sum(latencias) e max(latencias, default=0) em passadas lineares; conditional expressions (if total else 0.0) evitam divisão por zero no lote vazio. Três passadas lineares = O(n) tempo, O(1) memória extra. Casos extremos: lote vazio, unitários abaixo/igual/acima do limite, exemplo misto, entrada preservada, cinco requisições, todos zeros, todos iguais ao limite, todos acima, fronteira 99/100/101, limite zero, valores grandes, dez logs, cem requisições. CCN 5/7 OK (ast); restrições AST ok (modo vida_real); escala linear (~0.87). Polimento sugerido: remover o from __future__ import annotations duplicado (linhas 44 e 47)."
+        },
+        {
+          "data": "2026-12-28",
+          "modulo": "01_arrays_e_loops",
+          "exercicio": "Prática 03 — Fechamento do Carrinho de Compras",
+          "modo": "vida_real",
+          "status": "concluido",
+          "observacoes": "Etapa vida_real — prática opcional do módulo 01. Acerto na 1ª tentativa, sem dicas. Solução idiomática: subtotal via sum(quantidade * preco for _, quantidade, preco in itens) com generator lazy; desconto por conditional expression (subtotal // 10 if subtotal >= 100_000 else 0); quantidade_total via sum(quantidade for _, quantidade, _ in itens); max(itens, key=lambda item: item[2], default=(\"\", 0, 0)) cobre o carrinho vazio e o desempate (max devolve o primeiro máximo); len(itens) em O(1). Três passadas lineares = O(n) tempo, O(1) memória extra. Casos extremos: carrinho vazio, uma linha abaixo/no limite/um centavo abaixo, exemplos mistos acima e abaixo do limite, muitas unidades de produto barato, divisão inteira truncada, empate no preço (primeiro vence), mais caro no início/fim, produto grátis com pago, todos os preços zero, nomes repetidos, valores grandes, cem linhas no limite; entrada preservada. CCN 4/6 OK (ast); restrições AST ok; escala linear (~0.91)."
         }
       ]
     }
