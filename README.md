@@ -1,38 +1,150 @@
-# Beremiz — Exemplo Real de Workspace (`python`)
+<div align="center">
+  <p>
+    <img src="https://raw.githubusercontent.com/diasgarcia/beremiz/main/assets/beremiz.png" alt="beremiz" height="54" align="absmiddle" />
+    &nbsp;
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/diasgarcia/beremiz/main/assets/wordmark-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/diasgarcia/beremiz/main/assets/wordmark-light.svg" />
+      <img src="https://raw.githubusercontent.com/diasgarcia/beremiz/main/assets/wordmark-dark.svg" alt="beremiz" height="54" align="absmiddle" />
+    </picture>
+  </p>
 
-Esta branch (`exemplo-py`) mostra um **workspace real de estudos criado com o [Beremiz](https://github.com/diasgarcia/beremiz)** usando `npx @diasgarcia/beremiz@latest new leetcode-py --agent opencode` e concluído com o agente **OpenCode** na trilha de **Python**.
+  <p>
+    <a href="#currículo-concluído"><img src="https://img.shields.io/badge/trilha-Python%203.11%2B-3776ab?style=flat-square&labelColor=242428" alt="trilha Python 3.11+" /></a>
+    <a href="PROGRESSO.md"><img src="https://img.shields.io/badge/m%C3%B3dulos-11%2F11-2ea44f?style=flat-square&labelColor=242428" alt="módulos 11 de 11" /></a>
+    <a href="#como-executar-localmente"><img src="https://img.shields.io/badge/exerc%C3%ADcios-148%20(1.874%20testes)-0078d4?style=flat-square&labelColor=242428" alt="148 exercícios e 1.874 testes" /></a>
+    <a href="#currículo-concluído"><img src="https://img.shields.io/badge/bosses-46%20LeetCode-f5a623?style=flat-square&labelColor=242428" alt="46 bosses LeetCode" /></a>
+    <a href="https://beremiz.diasgarcia.com/"><img src="https://img.shields.io/badge/docs-mdBook-8957e5?style=flat-square&labelColor=242428" alt="documentação mdBook" /></a>
+  </p>
 
-> Documentação completa: **[beremiz.diasgarcia.com](https://beremiz.diasgarcia.com/)** · Código principal da plataforma: **[branch `main`](https://github.com/diasgarcia/beremiz/tree/main)**
+  <p>
+    Exemplo completo de um workspace <b>Python</b> gerado com o <b>beremiz</b>.<br />
+    Todos os <b>11 módulos</b> do currículo resolvidos, validados e com guias de <b>Fundamentos</b> e <b>Vida Real</b>.
+  </p>
 
-## O que você encontra aqui
+  <p>
+    <a href="https://beremiz.diasgarcia.com/">Documentação</a> ·
+    <a href="https://github.com/diasgarcia/beremiz/tree/main">Branch main</a> ·
+    <a href="PROGRESSO.md">Progresso</a> ·
+    <a href="#estrutura-do-workspace">Estrutura</a> ·
+    <a href="#currículo-concluído">Currículo</a> ·
+    <a href="#como-executar-localmente">Como executar</a>
+  </p>
+</div>
 
-- **[PROGRESSO.md](PROGRESSO.md):** visão humana sincronizada automaticamente a partir de [`.beremiz/estado.json`](.beremiz/estado.json) (`9/11` competências e `3/4` Bosses LeetCode concluídos no Módulo 1).
-- **[`.beremiz/armadilhas.json`](.beremiz/armadilhas.json):** registro adaptativo de armadilhas encontradas durante a trilha (`indice_vs_valor`, `off_by_one`).
-- **[`trilhas/python/teoria/01_arrays_e_loops.md`](trilhas/python/teoria/01_arrays_e_loops.md):** teoria gerada no onboarding com o enigma de abertura do Módulo 1.
-- **[`trilhas/python/exercicios/01_arrays_e_loops/`](trilhas/python/exercicios/01_arrays_e_loops/):** 12 arquivos limpos de solução (somente enunciado + função implementada), incluindo 3 Bosses reais do LeetCode:
-  - Exercício 09 — **Max Consecutive Ones (LeetCode #485)**
-  - Exercício 11 — **Running Sum of 1d Array (LeetCode #1480)**
-  - Exercício 12 — **Find Pivot Index (LeetCode #724)**
-- **[`trilhas/python/testes/01_arrays_e_loops/`](trilhas/python/testes/01_arrays_e_loops/):** 12 suítes paralelas de testes e medições de escala (`BEREMIZ_EVENT`) pareadas automaticamente pelo `beremiz-engine`.
-- **[`opencode.json`](opencode.json):** adaptador fino conectando o agente principal `beremiz` e seus subagentes (`verificador`, `revisor`, `criador-exercicio`, `guardiao-git`).
+<br />
+
+> *"O problema parece um labirinto apenas até encontrarmos o fio lógico que o desfaz em peças simples."*
+
+Esta branch (`exemplo-py`) serve como vitrine navegável de uma trilha completa do **[Beremiz](https://github.com/diasgarcia/beremiz)** — desde o primeiro laço em arrays até algoritmos de grafos — com arquivos de solução limpos, suítes de testes separadas, análise determinística de CCN e lint pedagógico via `tree-sitter`.
+
+## Resumo da trilha
+
+| Indicador | Resultado |
+| --- | --- |
+| **Módulos concluídos** | `11 / 11` (currículo completo) |
+| **Competências dominadas** | `79 / 79` |
+| **Exercícios de fundamentos** | `115` soluções em `modo: "fundamentos"` (restrições pedagógicas AST) |
+| **Práticas de Vida Real** | `33` cenários práticos em `modo: "vida_real"` (stdlib idiomática liberada) |
+| **Bosses do LeetCode** | `46 / 46` resolvidos dentro da progressão dos módulos |
+| **Guias de teoria** | `22` documentos (`11` de fundamentos + `11` de Vida Real) |
+| **Validação (`beremiz run`)** | `1.874 / 1.874` testes passando · `100%` CCN OK `[ast]` · `0` violações AST |
+| **Versão da plataforma** | `v0.4.2` |
+
+## Estrutura do workspace
+
+```text
+.
+├── .agents/skills/              # 14 skills padrão aberto (continuar, revisar, dica, proximo...)
+├── .beremiz/
+│   ├── agentes/                 # Papéis canônicos (beremiz, verificador, revisor, criador, guardiao-git)
+│   ├── curriculo/               # Matriz de módulos, competências e Bosses
+│   ├── linguagens/              # Language Packs oficiais (Tier 1)
+│   ├── regras/                  # Pedagogia, dicas 1-5, CCN e disciplina Git
+│   ├── estado.json              # Fonte da verdade estruturada da trilha
+│   └── armadilhas.json          # Registro adaptativo de erros recorrentes
+├── trilhas/python/
+│   ├── teoria/                  # 11 guias de fundamentos (abertos com o enigma de cada módulo)
+│   │   └── vida_real/           # 11 guias de stdlib idiomática e custos Big-O reais
+│   ├── exercicios/              # 115 arquivos limpos de solução (enunciado + implementação)
+│   ├── vida_real/               # 33 práticas de engenharia com biblioteca padrão
+│   ├── testes/                  # 148 suítes paralelas pareadas pelo beremiz-engine
+│   └── beremiz_sdk.py           # SDK de eventos NDJSON (BEREMIZ_EVENT) + escala mediana
+├── scripts/                     # Launchers multiplataforma (beremiz.ps1 / beremiz.sh)
+├── AGENTS.md                    # Manual universal lido pelo agente de código
+├── PROGRESSO.md                 # Visão humana sincronizada a partir de estado.json
+└── opencode.json                # Adaptador fino conectando o agente principal e subagentes
+```
+
+- **[PROGRESSO.md](PROGRESSO.md):** resumo sincronizado automaticamente via `beremiz sync-progresso`.
+- **[`.beremiz/estado.json`](.beremiz/estado.json):** histórico completo com competências, Bosses vencidos e versão da plataforma.
+- **[`.beremiz/armadilhas.json`](.beremiz/armadilhas.json):** padrões de erro capturados durante a prática para reforço adaptativo.
+
+## Currículo concluído
+
+| # | Módulo | Teoria | Vida Real | Fundamentos | Práticas | Bosses LeetCode |
+| :-: | --- | --- | --- | :-: | :-: | --- |
+| 01 | **Arrays e loops** | [Guia](trilhas/python/teoria/01_arrays_e_loops.md) | [Stdlib](trilhas/python/teoria/vida_real/01_arrays_e_loops.md) | [15](trilhas/python/exercicios/01_arrays_e_loops/) | [3](trilhas/python/vida_real/01_arrays_e_loops/) | `#485`, `#724`, `#1480`, `#1672` |
+| 02 | **Strings** | [Guia](trilhas/python/teoria/02_strings.md) | [Stdlib](trilhas/python/teoria/vida_real/02_strings.md) | [13](trilhas/python/exercicios/02_strings/) | [3](trilhas/python/vida_real/02_strings/) | `#14`, `#28`, `#125`, `#344` |
+| 03 | **HashMap e HashSet** | [Guia](trilhas/python/teoria/03_hashmap_e_hashset.md) | [Stdlib](trilhas/python/teoria/vida_real/03_hashmap_e_hashset.md) | [12](trilhas/python/exercicios/03_hashmap_e_hashset/) | [3](trilhas/python/vida_real/03_hashmap_e_hashset/) | `#1`, `#49`, `#217`, `#242`, `#560` |
+| 04 | **Dois ponteiros** | [Guia](trilhas/python/teoria/04_dois_ponteiros.md) | [Stdlib](trilhas/python/teoria/vida_real/04_dois_ponteiros.md) | [10](trilhas/python/exercicios/04_dois_ponteiros/) | [3](trilhas/python/vida_real/04_dois_ponteiros/) | `#11`, `#15`, `#167`, `#283` |
+| 05 | **Janela deslizante** | [Guia](trilhas/python/teoria/05_janela_deslizante.md) | [Stdlib](trilhas/python/teoria/vida_real/05_janela_deslizante.md) | [9](trilhas/python/exercicios/05_janela_deslizante/) | [3](trilhas/python/vida_real/05_janela_deslizante/) | `#3`, `#121`, `#209`, `#424` |
+| 06 | **Pilha e fila** | [Guia](trilhas/python/teoria/06_pilha_e_fila.md) | [Stdlib](trilhas/python/teoria/vida_real/06_pilha_e_fila.md) | [10](trilhas/python/exercicios/06_pilha_e_fila/) | [3](trilhas/python/vida_real/06_pilha_e_fila/) | `#20`, `#150`, `#155`, `#739` |
+| 07 | **Busca binária** | [Guia](trilhas/python/teoria/07_busca_binaria.md) | [Stdlib](trilhas/python/teoria/vida_real/07_busca_binaria.md) | [10](trilhas/python/exercicios/07_busca_binaria/) | [3](trilhas/python/vida_real/07_busca_binaria/) | `#33`, `#34`, `#35`, `#704`, `#875` |
+| 08 | **Recursão e backtracking** | [Guia](trilhas/python/teoria/08_recursao_e_backtracking.md) | [Stdlib](trilhas/python/teoria/vida_real/08_recursao_e_backtracking.md) | [9](trilhas/python/exercicios/08_recursao_e_backtracking/) | [3](trilhas/python/vida_real/08_recursao_e_backtracking/) | `#39`, `#46`, `#78`, `#509` |
+| 09 | **Lista encadeada** | [Guia](trilhas/python/teoria/09_lista_encadeada.md) | [Stdlib](trilhas/python/teoria/vida_real/09_lista_encadeada.md) | [9](trilhas/python/exercicios/09_lista_encadeada/) | [3](trilhas/python/vida_real/09_lista_encadeada/) | `#19`, `#21`, `#141`, `#206` |
+| 10 | **Árvores** | [Guia](trilhas/python/teoria/10_arvores.md) | [Stdlib](trilhas/python/teoria/vida_real/10_arvores.md) | [9](trilhas/python/exercicios/10_arvores/) | [3](trilhas/python/vida_real/10_arvores/) | `#98`, `#102`, `#104`, `#226` |
+| 11 | **Grafos** | [Guia](trilhas/python/teoria/11_grafos.md) | [Stdlib](trilhas/python/teoria/vida_real/11_grafos.md) | [9](trilhas/python/exercicios/11_grafos/) | [3](trilhas/python/vida_real/11_grafos/) | `#133`, `#200`, `#207`, `#994` |
 
 ## Como executar localmente
+
+Você precisa apenas de **Python 3.11+** instalado.
 
 ```bash
 git clone --branch exemplo-py --single-branch https://github.com/diasgarcia/beremiz.git exemplo-py
 cd exemplo-py
-
-# Windows (PowerShell)
-.\scripts\beremiz.ps1 run
-.\scripts\beremiz.ps1 run trilhas/python/exercicios/01_arrays_e_loops/exercicio_09.py
-
-# Linux / macOS
-./scripts/beremiz.sh run
-./scripts/beremiz.sh run trilhas/python/exercicios/01_arrays_e_loops/exercicio_09.py
 ```
 
-Para começar a **sua própria trilha do zero** em Python, C++, Java, TypeScript, JavaScript ou qualquer outra linguagem:
+### Com a CLI global (recomendado)
+
+```bash
+npm install -g @diasgarcia/beremiz
+
+# Valida o exercício ativo no estado.json
+beremiz run
+
+# Valida qualquer exercício de fundamentos ou prática de Vida Real
+beremiz run trilhas/python/exercicios/03_hashmap_e_hashset/exercicio_08.py
+beremiz run trilhas/python/vida_real/11_grafos/pratica_01.py
+
+# Verifica a consistência entre estado.json e disco
+beremiz status
+```
+
+### Sem Node.js (via launchers locais)
+
+```powershell
+# Windows (PowerShell)
+.\scripts\beremiz.ps1 run
+.\scripts\beremiz.ps1 run trilhas/python/exercicios/07_busca_binaria/exercicio_10.py
+```
+
+```bash
+# Linux / macOS
+./scripts/beremiz.sh run
+./scripts/beremiz.sh run trilhas/python/exercicios/07_busca_binaria/exercicio_10.py
+```
+
+## Comece sua própria trilha
+
+Para criar um workspace limpo do zero na sua linguagem preferida (`python`, `cpp`, `java`, `typescript`, `javascript` ou qualquer outra instalada no PC):
 
 ```bash
 npx @diasgarcia/beremiz@latest new meus-estudos
+cd meus-estudos
 ```
+
+Abra a pasta no seu editor, inicie seu agente de código (OpenCode, Antigravity, Claude Code, Codex ou Cursor) e diga **"oi"** ou acione a skill **`continuar`**.
+
+- Documentação completa: **[beremiz.diasgarcia.com](https://beremiz.diasgarcia.com/)**
+- Código da plataforma e motor Rust: **[branch `main`](https://github.com/diasgarcia/beremiz/tree/main)**
