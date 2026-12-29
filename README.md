@@ -85,7 +85,7 @@ cd beremiz
 - **Etapa opcional Vida Real:** ao concluir um módulo, o Beremiz oferece uma prática opcional em `trilhas/<lang>/vida_real/` liberando métodos prontos e idiomáticos da biblioteca padrão (`modo: "vida_real"`).
 - **Motor determinístico em Rust (`beremiz-engine`):** executa testes via protocolo universal `BEREMIZ_EVENT`, calcula CCN (`tree-sitter` em 10 gramáticas + fallback léxico universal), aplica lint pedagógico via AST e observa velocidade/escala Big-O com *warm-up* + mediana de 3 de forma **não bloqueante**.
 
-> Quer ver como fica um workspace real em andamento? Confira a branch **[`exemplo-py`](https://github.com/diasgarcia/beremiz/tree/exemplo-py)** (Módulo 1 em Python com 12 exercícios, testes separados, `PROGRESSO.md`, armadilhas registradas e 3 Bosses LeetCode resolvidos: `#485`, `#1480` e `#724`).
+> Quer ver como fica um workspace completo? Confira a branch **[`exemplo-py`](https://github.com/diasgarcia/beremiz/tree/exemplo-py)** — trilha Python completa com todos os **11 módulos**, **115 exercícios de fundamentos**, **33 práticas de Vida Real**, **46 Bosses LeetCode**, **22 guias de teoria** (`teoria/` e `teoria/vida_real/`), testes separados e `PROGRESSO.md` sincronizado.
 
 ## Linguagens suportadas
 
@@ -144,12 +144,13 @@ Todos os fluxos seguem o padrão aberto `.agents/skills/` (sem duplicação prop
 
 A documentação completa está publicada em **[beremiz.diasgarcia.com](https://beremiz.diasgarcia.com/)**:
 
-- [Introdução](https://beremiz.diasgarcia.com/) — visão geral, filosofia pedagógica e ciclo de estudo.
-- [Instalação e Início Rápido](https://beremiz.diasgarcia.com/primeiros-passos/instalacao.html) — `npx @diasgarcia/beremiz`, Fork/Clone e onboarding.
-- [Currículo, Bosses e Vida Real](https://beremiz.diasgarcia.com/guias/curriculo-e-vida-real.html) — competências, reforço adaptativo e prática idiomática.
-- [Language Packs (Tier 1 e Tier 2)](https://beremiz.diasgarcia.com/guias/language-packs.html) — Top 5 oficiais e criação de packs universais.
-- [Skills e Fluxo de Agentes](https://beremiz.diasgarcia.com/guias/skills-e-agentes.html) — padrão `.agents/skills/`, dicas 1–5 e disciplina Git.
-- [Motor Rust e Protocolo NDJSON](https://beremiz.diasgarcia.com/referencia/motor-e-protocolo.html) — `beremiz-engine`, CCN (`tree-sitter`/heurístico), lint AST e escala Big-O.
+- [Introdução](https://beremiz.diasgarcia.com/) — visão geral, filosofia pedagógica e regra de ouro.
+- [Instalação](https://beremiz.diasgarcia.com/primeiros-passos/instalacao) e [Início rápido](https://beremiz.diasgarcia.com/primeiros-passos/inicio-rapido) — `npx @diasgarcia/beremiz@latest`, CLI global, Fork/Clone e onboarding.
+- [Exemplo real (`exemplo-py`)](https://beremiz.diasgarcia.com/primeiros-passos/exemplo-real) — vitrine completa dos 11 módulos em Python.
+- [Ciclo de estudo](https://beremiz.diasgarcia.com/guias/ciclo-de-estudo) e [Skills e dicas](https://beremiz.diasgarcia.com/guias/skills-e-dicas) — fluxo `validar` → `revisar` → `proximo`, 14 skills e dicas 1–5.
+- [Currículo e Bosses](https://beremiz.diasgarcia.com/guias/curriculo-e-bosses) e [Vida Real e poliglota](https://beremiz.diasgarcia.com/guias/vida-real-e-poliglota) — competências, reforço adaptativo e prática idiomática.
+- [Agentes e adaptadores](https://beremiz.diasgarcia.com/configuracao/agentes-e-adaptadores), [Language Packs](https://beremiz.diasgarcia.com/configuracao/language-packs) e [Workspace e Git](https://beremiz.diasgarcia.com/configuracao/workspace-e-git).
+- [Comandos da CLI](https://beremiz.diasgarcia.com/referencia/cli) e [Motor Rust e protocolo NDJSON](https://beremiz.diasgarcia.com/referencia/motor-e-protocolo) — referência completa dos 10 subcomandos, CCN, lint AST e escala Big-O.
 
 ## Licença
 

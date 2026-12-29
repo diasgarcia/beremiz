@@ -144,17 +144,28 @@ async function main() {
     '',
   ].join('\n');
 
+  const redirects = [
+    '/guias/curriculo-e-vida-real /guias/curriculo-e-bosses 301',
+    '/guias/curriculo-e-vida-real.html /guias/curriculo-e-bosses 301',
+    '/guias/language-packs /configuracao/language-packs 301',
+    '/guias/language-packs.html /configuracao/language-packs 301',
+    '/guias/skills-e-agentes /guias/skills-e-dicas 301',
+    '/guias/skills-e-agentes.html /guias/skills-e-dicas 301',
+    '',
+  ].join('\n');
+
   await Promise.all([
     writeFile(path.join(bookDir, 'sitemap.xml'), sitemapXml, 'utf8'),
     writeFile(path.join(bookDir, 'robots.txt'), robotsTxt, 'utf8'),
     writeFile(path.join(bookDir, 'manifest.webmanifest'), `${JSON.stringify(manifest, null, 2)}\n`, 'utf8'),
     writeFile(path.join(bookDir, 'llms.txt'), llmsTxt, 'utf8'),
     writeFile(path.join(bookDir, '_headers'), headers, 'utf8'),
+    writeFile(path.join(bookDir, '_redirects'), redirects, 'utf8'),
     ...EXTRA_ICONS.map((icon) => copyFile(path.join(themeDir, icon), path.join(bookDir, icon))),
   ]);
 
   console.log(
-    `beremiz SEO gerado: ${indexable.length} páginas, sitemap.xml, robots.txt, llms.txt, manifest.webmanifest e _headers.`
+    `beremiz SEO gerado: ${indexable.length} páginas, sitemap.xml, robots.txt, llms.txt, manifest.webmanifest, _headers e _redirects.`
   );
 }
 

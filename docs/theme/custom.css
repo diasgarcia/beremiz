@@ -1,40 +1,241 @@
+/* ===== Tipografia e ritmo visual ===== */
+.content main {
+    line-height: 1.68;
+}
+
+.content main h2 {
+    margin-top: 2.2rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--table-border-color);
+}
+
+.content main h3 {
+    margin-top: 1.5rem;
+}
+
 .content main img {
     border-radius: 8px;
     max-width: 100%;
     height: auto;
 }
 
+.content main blockquote {
+    border-left: 3px solid #f5a623;
+    border-radius: 0 8px 8px 0;
+    padding: 0.7rem 1rem;
+    margin: 1.25rem 0;
+    background: var(--quote-bg);
+}
+
+/* ===== Hero da página inicial ===== */
 .beremiz-hero {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    margin-bottom: 1.25rem;
+    gap: 1.15rem;
+    padding: 1.25rem 1.35rem;
+    margin: 0.5rem 0 1.4rem;
+    border: 1px solid var(--table-border-color);
+    border-radius: 12px;
+    background: var(--sidebar-bg);
 }
 
 .beremiz-hero img {
-    width: 56px;
-    height: 56px;
-    border-radius: 10px;
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    flex-shrink: 0;
 }
 
-.beremiz-hero h1 {
+.beremiz-hero-text h1 {
+    margin: 0 0 0.3rem;
+    line-height: 1.15;
+    border: none;
+    padding: 0;
+}
+
+.beremiz-hero-text p {
     margin: 0;
+    opacity: 0.88;
+    font-size: 0.98rem;
 }
 
+.beremiz-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.65rem;
+}
+
+/* ===== Pílulas de status e tags ===== */
+.beremiz-pill {
+    display: inline-block;
+    padding: 0.16rem 0.58rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    border: 1px solid var(--table-border-color);
+    background: var(--bg);
+    color: var(--fg);
+    text-decoration: none;
+}
+
+.beremiz-pill-accent {
+    border-color: rgba(245, 166, 35, 0.45);
+    background: rgba(245, 166, 35, 0.12);
+    color: #f5a623;
+}
+
+.beremiz-pill-ok {
+    border-color: rgba(46, 164, 79, 0.45);
+    background: rgba(46, 164, 79, 0.12);
+    color: #3fb950;
+}
+
+.beremiz-pill-info {
+    border-color: rgba(56, 139, 253, 0.45);
+    background: rgba(56, 139, 253, 0.12);
+    color: #58a6ff;
+}
+
+/* ===== Grades de cards ===== */
 .beremiz-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1rem;
-    margin: 1.25rem 0;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 0.95rem;
+    margin: 1.25rem 0 1.5rem;
 }
 
 .beremiz-card {
     border: 1px solid var(--table-border-color);
-    border-radius: 8px;
-    padding: 0.9rem 1rem;
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+    background: var(--sidebar-bg);
+    transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.beremiz-card:hover {
+    border-color: rgba(245, 166, 35, 0.55);
 }
 
 .beremiz-card h3 {
     margin-top: 0;
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.45rem;
+    font-size: 1.02rem;
+}
+
+.beremiz-card p {
+    margin: 0;
+    font-size: 0.93rem;
+    opacity: 0.9;
+}
+
+.beremiz-card-link {
+    display: block;
+    color: inherit !important;
+    text-decoration: none !important;
+}
+
+.beremiz-card-link:hover {
+    transform: translateY(-2px);
+}
+
+.beremiz-card-link .beremiz-card-cta {
+    display: inline-block;
+    margin-top: 0.65rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--links);
+}
+
+/* ===== Métricas em destaque ===== */
+.beremiz-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 0.75rem;
+    margin: 1.25rem 0 1.5rem;
+}
+
+.beremiz-stat {
+    border: 1px solid var(--table-border-color);
+    border-radius: 10px;
+    padding: 0.85rem 0.95rem;
+    background: var(--sidebar-bg);
+    text-align: center;
+}
+
+.beremiz-stat strong {
+    display: block;
+    font-size: 1.35rem;
+    line-height: 1.2;
+    color: #f5a623;
+}
+
+.beremiz-stat span {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.8rem;
+    opacity: 0.82;
+}
+
+/* ===== Callouts ===== */
+.beremiz-callout {
+    border: 1px solid var(--table-border-color);
+    border-left: 4px solid #f5a623;
+    border-radius: 8px;
+    padding: 0.9rem 1.05rem;
+    margin: 1.25rem 0;
+    background: var(--sidebar-bg);
+}
+
+.beremiz-callout strong:first-child {
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.beremiz-callout p:last-child {
+    margin-bottom: 0;
+}
+
+.beremiz-callout-info {
+    border-left-color: #58a6ff;
+}
+
+.beremiz-callout-ok {
+    border-left-color: #3fb950;
+}
+
+/* ===== Tabelas ===== */
+.content main table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.15rem 0 1.45rem;
+    font-size: 0.93rem;
+}
+
+.content main table th {
+    text-align: left;
+    font-weight: 600;
+    padding: 0.6rem 0.75rem;
+    background: var(--sidebar-bg);
+    border-bottom: 2px solid var(--table-border-color);
+}
+
+.content main table td {
+    padding: 0.55rem 0.75rem;
+    border-bottom: 1px solid var(--table-border-color);
+    vertical-align: top;
+}
+
+/* ===== Blocos de código ===== */
+.content main pre {
+    border-radius: 8px;
+    border: 1px solid var(--table-border-color);
+}
+
+@media (max-width: 600px) {
+    .beremiz-hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }
