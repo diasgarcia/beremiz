@@ -11,6 +11,7 @@ const REQUIRED_FILES = [
   'llms.txt',
   'manifest.webmanifest',
   '_headers',
+  '_redirects',
   'favicon.ico',
   'favicon-48x48.png',
   'favicon-96x96.png',
@@ -115,7 +116,7 @@ async function main() {
     process.exit(1);
   }
 
-  console.log(`verify-seo OK: ${htmlFiles.length} HTMLs, ${REQUIRED_FILES.length} artefatos obrigatórios e _headers validados.`);
+  console.log(`verify-seo OK: ${htmlFiles.length} HTMLs, ${REQUIRED_FILES.length} artefatos obrigatórios, _headers e _redirects validados.`);
 }
 
 main().catch((err) => {
