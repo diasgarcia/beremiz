@@ -42,5 +42,19 @@ from __future__ import annotations
 def classificar_texto(texto: str) -> tuple[int, int, int, int]:
     """Classifica os caracteres de texto em vogais, consoantes, dígitos e outros."""
 
-    # TODO: percorra o texto caractere a caractere e conte cada categoria.
-    return 0, 0, 0, 0
+    vogais: int = 0
+    consoantes: int = 0
+    digitos: int = 0
+    outros: int = 0
+    for caractere in texto:
+        c = caractere.lower()
+        if ("a" <= c <= "z"):
+            if c in "aeiou":
+                vogais += 1
+            else:
+                consoantes += 1
+        elif "0" <= c <= "9":
+            digitos += 1
+        else:
+            outros += 1
+    return vogais, consoantes, digitos, outros
