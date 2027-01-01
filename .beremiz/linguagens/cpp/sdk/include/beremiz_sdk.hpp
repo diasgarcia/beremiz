@@ -99,10 +99,32 @@ inline void resultado_com_tolerancia(
               << std::flush;
 }
 
+template <typename T>
+inline void nao_otimizar(const T& valor) {
+#if defined(__GNUC__) || defined(__clang__)
+    const T* ptr = &valor;
+    asm volatile("" : "+r"(ptr) : : "memory");
+    (void)ptr;
+#else
+    volatile const T* ptr = &valor;
+    (void)ptr;
+#endif
+}
+
+template <typename Fn>
+inline void executar_sem_dce(Fn&& fn) {
+    if constexpr (std::is_void_v<std::invoke_result_t<Fn&>>) {
+        fn();
+    } else {
+        auto resultado_valor = fn();
+        nao_otimizar(resultado_valor);
+    }
+}
+
 template <typename Fn>
 inline void escala(const std::string& caso, long long n, Fn&& fn) {
     auto t0 = std::chrono::steady_clock::now();
-    fn();
+    executar_sem_dce(fn);
     auto warmup = std::chrono::duration_cast<std::chrono::nanoseconds>(
         std::chrono::steady_clock::now() - t0
     ).count();
@@ -112,7 +134,7 @@ inline void escala(const std::string& caso, long long n, Fn&& fn) {
         std::array<long long, 3> amostras{};
         for (int i = 0; i < 3; ++i) {
             auto ini = std::chrono::steady_clock::now();
-            fn();
+            executar_sem_dce(fn);
             auto d = std::chrono::duration_cast<std::chrono::nanoseconds>(
                 std::chrono::steady_clock::now() - ini
             ).count();

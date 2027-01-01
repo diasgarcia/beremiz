@@ -12,8 +12,14 @@ public final class Testar {
     private static final String PREFIXO = "BEREMIZ_EVENT ";
     private static boolean ativa = false;
     private static boolean finalizada = false;
+    private static volatile Object blackhole = null;
 
     private Testar() {}
+
+    /** Consome o retorno de uma chamada em benchmarks de escala para evitar Dead Code Elimination do JIT. */
+    public static void consumir(Object valor) {
+        blackhole = valor;
+    }
 
     public static void iniciar(String arquivoFonte, int limiteCcn, String... metodos) {
         iniciarComModo(arquivoFonte, limiteCcn, "fundamentos", metodos);

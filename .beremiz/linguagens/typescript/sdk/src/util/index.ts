@@ -11,6 +11,7 @@ export interface OpcoesDeTeste {
 
 let ativa = false;
 let finalizada = false;
+let ultimoRetornoEscala: unknown = undefined;
 
 function emitir(payload: Record<string, unknown>): void {
   process.stdout.write(`${PREFIXO}${JSON.stringify(payload)}\n`);
@@ -85,7 +86,7 @@ export function escala(caso: string, n: number, fn: () => unknown): void {
     throw new Error("iniciar() deve ser chamado antes de escala()");
   }
   const t0 = process.hrtime.bigint();
-  fn();
+  ultimoRetornoEscala = fn();
   const warmup = process.hrtime.bigint() - t0;
   let duracao: bigint;
   if (warmup >= 250_000_000n) {
@@ -94,13 +95,14 @@ export function escala(caso: string, n: number, fn: () => unknown): void {
     const amostras: bigint[] = [];
     for (let i = 0; i < 3; i++) {
       const inicio = process.hrtime.bigint();
-      fn();
+      ultimoRetornoEscala = fn();
       const d = process.hrtime.bigint() - inicio;
       amostras.push(d > 0n ? d : 1n);
     }
     amostras.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
     duracao = amostras[1];
   }
+  void ultimoRetornoEscala;
   emitir({
     tipo: "escala",
     caso,

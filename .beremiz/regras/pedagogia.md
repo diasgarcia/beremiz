@@ -59,6 +59,7 @@ Estrutura obrigatória do cabeçalho:
 
 - **Separação solução/testes:** o arquivo do aluno em `exercicios/<modulo>/` (ou `vida_real/<modulo>/` / `src/main/java/`) contém **apenas** o enunciado, a assinatura e a implementação; os casos de teste ficam no arquivo paralelo em `testes/<modulo>/` (ou `testes/vida_real/<modulo>/` / `src/test/java/`). O `beremiz-engine` pareia os dois automaticamente ao rodar `run` e aplica CCN e lint pedagógico AST **somente** sobre o arquivo de solução.
 - Mínimo de **6 casos de teste** relevantes cobrindo: casos comuns, entrada vazia, elemento único, extremos numéricos/lexicográficos (negativos, zeros, duplicados, valores grandes) e variações de posição (início, meio, fim).
+- **Oráculos auditados:** todo valor esperado nos testes e nos `Exemplos:` do enunciado deve ser verificado objetivamente (via cálculo efêmero no terminal quando envolver aritmética ou estruturas não triviais, nunca gravando solução em disco) e o rótulo do caso deve corresponder exatamente à entrada testada.
 - O retorno temporário do stub **deve falhar** em pelo menos parte dos testes — nunca crie testes onde o retorno padrão acerta tudo por coincidência.
 - Em exercícios onde complexidade assintótica (`O(n)` vs `O(n²)`, `O(log n)` vs `O(n)`) é central, inclua casos de **escala** (`escala(...)` no SDK) para que o motor colete o sinal empírico **não-bloqueante** de crescimento.
 - Chamadas de teste usam formatação limpa sem alinhamento artificial de colunas com espaços extras.
