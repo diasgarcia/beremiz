@@ -6,7 +6,7 @@
 
 - [Instalação](primeiros-passos/instalacao.md)
 - [Início rápido](primeiros-passos/inicio-rapido.md)
-- [Exemplo real (`exemplo-py`)](primeiros-passos/exemplo-real.md)
+- [Exemplos reais (`exemplo-py` e `exemplo-cpp`)](primeiros-passos/exemplo-real.md)
 
 # Guia de uso
 

@@ -67,6 +67,6 @@ Quando os testes passarem, chame o agente com **`revisar`** (ou diga "terminei, 
 
 ## Próximos passos
 
-- Quer ver como fica um repositório após concluir os 11 módulos? Veja o [Exemplo real (`exemplo-py`)](exemplo-real.md).
+- Quer ver como fica um repositório após concluir os 11 módulos? Veja os [Exemplos reais (`exemplo-py` e `exemplo-cpp`)](exemplo-real.md).
 - Quer dominar o fluxo completo de estudos? Leia [Ciclo de estudo e revisões](../guias/ciclo-de-estudo.md).
 - Quer consultar todos os subcomandos do terminal? Abra [Comandos da CLI](../referencia/cli.md).

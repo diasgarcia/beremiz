@@ -57,9 +57,9 @@ Inspirado em *O Homem que Calculava* (Malba Tahan), o **beremiz** transforma seu
     <span class="beremiz-card-cta">Ir para Início rápido →</span>
   </a>
   <a class="beremiz-card beremiz-card-link" href="primeiros-passos/exemplo-real.md">
-    <h3>Exemplo completo (exemplo-py)</h3>
-    <p>Explore um workspace real com os 11 módulos em Python concluídos, 46 Bosses, 22 guias de teoria e 1.874 testes passando.</p>
-    <span class="beremiz-card-cta">Ver exemplo real →</span>
+    <h3>Exemplos completos (Python e C++20)</h3>
+    <p>Explore as branches <code>exemplo-py</code> e <code>exemplo-cpp</code> com os 11 módulos concluídos, 46 Bosses, 22 guias de teoria e testes separados.</p>
+    <span class="beremiz-card-cta">Ver exemplos reais →</span>
   </a>
   <a class="beremiz-card beremiz-card-link" href="referencia/cli.md">
     <h3>Comandos da CLI</h3>
