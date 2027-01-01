@@ -23,4 +23,4 @@ O currículo completo está definido em `.beremiz/curriculo/modulos/` e soma **1
 | 10 | **Árvores** | DFS (pré/em/pós-ordem), altura/folhas, inversão/simetria, BFS por níveis, validação BST com limites `(min, max)`, LCA e diâmetro | `#104` Maximum Depth · `#226` Invert Binary Tree · `#102` Level Order Traversal · `#98` Validate BST |
 | 11 | **Grafos** | Lista de adjacência, DFS/BFS com visitados, grids 2D/componentes conexos, menor caminho não ponderado (BFS multi-origem), clonagem, ordenação topológica | `#200` Number of Islands · `#133` Clone Graph · `#994` Rotting Oranges · `#207` Course Schedule |
 
-> Quer ver todos os 11 módulos implementados e validados na prática? Explore o [Exemplo real (`exemplo-py`)](../primeiros-passos/exemplo-real.md).
+> Quer ver todos os 11 módulos implementados e validados na prática? Explore os [Exemplos reais (`exemplo-py` e `exemplo-cpp`)](../primeiros-passos/exemplo-real.md).
