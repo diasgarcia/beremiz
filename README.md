@@ -25,7 +25,8 @@
   <p>
     <a href="https://beremiz.diasgarcia.com/">Documentação</a> ·
     <a href="#início-rápido">Início rápido</a> ·
-    <a href="https://github.com/diasgarcia/beremiz/tree/exemplo-py">Exemplo real (Python)</a> ·
+    <a href="https://github.com/diasgarcia/beremiz/tree/exemplo-py">Exemplo Python</a> ·
+    <a href="https://github.com/diasgarcia/beremiz/tree/exemplo-cpp">Exemplo C++20</a> ·
     <a href="#linguagens-suportadas">Linguagens</a> ·
     <a href="#roadmap-de-módulos">Currículo</a> ·
     <a href="#skills-disponíveis">Skills</a>
@@ -85,7 +86,7 @@ cd beremiz
 - **Etapa opcional Vida Real:** ao concluir um módulo, o Beremiz oferece uma prática opcional em `trilhas/<lang>/vida_real/` liberando métodos prontos e idiomáticos da biblioteca padrão (`modo: "vida_real"`).
 - **Motor determinístico em Rust (`beremiz-engine`):** executa testes via protocolo universal `BEREMIZ_EVENT`, calcula CCN (`tree-sitter` em 10 gramáticas + fallback léxico universal), aplica lint pedagógico via AST e observa velocidade/escala Big-O com *warm-up* + mediana de 3 de forma **não bloqueante**.
 
-> Quer ver como fica um workspace completo? Confira a branch **[`exemplo-py`](https://github.com/diasgarcia/beremiz/tree/exemplo-py)** — trilha Python completa com todos os **11 módulos**, **115 exercícios de fundamentos**, **33 práticas de Vida Real**, **46 Bosses LeetCode**, **22 guias de teoria** (`teoria/` e `teoria/vida_real/`), testes separados e `PROGRESSO.md` sincronizado.
+> Quer ver como fica um workspace completo? Confira as branches **[`exemplo-py`](https://github.com/diasgarcia/beremiz/tree/exemplo-py)** (Python 3.11+, `1.874` testes) e **[`exemplo-cpp`](https://github.com/diasgarcia/beremiz/tree/exemplo-cpp)** (C++20 `-Wall -Wextra`, `1.624` testes) — ambas com os **11 módulos**, **115 exercícios de fundamentos**, **33 práticas de Vida Real**, **46 Bosses LeetCode**, **22 guias de teoria** (`teoria/` e `teoria/vida_real/`), testes separados e `PROGRESSO.md` sincronizado.
 
 ## Linguagens suportadas
 
@@ -146,7 +147,7 @@ A documentação completa está publicada em **[beremiz.diasgarcia.com](https://
 
 - [Introdução](https://beremiz.diasgarcia.com/) — visão geral, filosofia pedagógica e regra de ouro.
 - [Instalação](https://beremiz.diasgarcia.com/primeiros-passos/instalacao) e [Início rápido](https://beremiz.diasgarcia.com/primeiros-passos/inicio-rapido) — `npx @diasgarcia/beremiz@latest`, CLI global, Fork/Clone e onboarding.
-- [Exemplo real (`exemplo-py`)](https://beremiz.diasgarcia.com/primeiros-passos/exemplo-real) — vitrine completa dos 11 módulos em Python.
+- [Exemplos reais (`exemplo-py` e `exemplo-cpp`)](https://beremiz.diasgarcia.com/primeiros-passos/exemplo-real) — vitrines completas dos 11 módulos em Python e C++20.
 - [Ciclo de estudo](https://beremiz.diasgarcia.com/guias/ciclo-de-estudo) e [Skills e dicas](https://beremiz.diasgarcia.com/guias/skills-e-dicas) — fluxo `validar` → `revisar` → `proximo`, 14 skills e dicas 1–5.
 - [Currículo e Bosses](https://beremiz.diasgarcia.com/guias/curriculo-e-bosses) e [Vida Real e poliglota](https://beremiz.diasgarcia.com/guias/vida-real-e-poliglota) — competências, reforço adaptativo e prática idiomática.
 - [Agentes e adaptadores](https://beremiz.diasgarcia.com/configuracao/agentes-e-adaptadores), [Language Packs](https://beremiz.diasgarcia.com/configuracao/language-packs) e [Workspace e Git](https://beremiz.diasgarcia.com/configuracao/workspace-e-git).
