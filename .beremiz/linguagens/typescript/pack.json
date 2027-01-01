@@ -1,0 +1,37 @@
+{
+  "id": "typescript",
+  "nome": "TypeScript (Node 22+)",
+  "tier": "oficial",
+  "extensoes": [".ts"],
+  "gramatica_ccn": "typescript",
+  "doctor": {
+    "comando": "node",
+    "args": ["--version"],
+    "dica_instalacao": "Instale Node.js 22.6+ (ou 24 LTS) em https://nodejs.org/ para executar TypeScript nativamente."
+  },
+  "check": null,
+  "run": {
+    "comando": "node",
+    "args": ["{file}"]
+  },
+  "timeout_segundos": 15,
+  "convencoes": {
+    "arquivo_exercicio": "Exercicio{NN}.ts",
+    "arquivo_vida_real": "Pratica{NN}.ts",
+    "arquivo_teste": "Exercicio{NN}.test.ts",
+    "arquivo_teste_vida_real": "Pratica{NN}.test.ts",
+    "estilo_comentario": "jsdoc_texto_simples"
+  },
+  "restricoes_ast": {
+    "sem_metodos_prontos_colecao": ["map", "filter", "reduce", "forEach", "flatMap"],
+    "sem_ordenacao_pronta": ["sort", "toSorted"],
+    "sem_hash_antes_modulo_3": ["Map", "Set"],
+    "sem_regex": ["RegExp", "/regex/"]
+  },
+  "ccn_heuristico": {
+    "comentario_linha": "//",
+    "comentario_bloco_inicio": "/*",
+    "comentario_bloco_fim": "*/",
+    "palavras_decisao": ["if", "for", "while", "case", "catch"]
+  }
+}

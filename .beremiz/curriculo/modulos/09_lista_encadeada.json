@@ -1,0 +1,60 @@
+{
+  "id": "09_lista_encadeada",
+  "numero": 9,
+  "slug": "lista-encadeada",
+  "nome": "Lista encadeada",
+  "enigma_abertura": "O enigma dos elos da corrente: aqui não existem índices — perder a referência do próximo elo antes de reconectá-lo apaga o resto do caminho.",
+  "pre_requisitos": ["01_arrays_e_loops", "04_dois_ponteiros", "08_recursao_e_backtracking"],
+  "restricoes_abstratas": [
+    "sem_converter_lista_para_array_como_atalho",
+    "sem_bibliotecas_externas"
+  ],
+  "competencias": [
+    { "id": "percurso_nos_e_nulo", "nome": "Percorrer nós com segurança tratando lista vazia (null/None) e último nó" },
+    { "id": "no_sentinela_dummy", "nome": "Usar nó sentinela (dummy head) para eliminar casos especiais de inserção/remoção na cabeça" },
+    { "id": "inversao_ponteiros_in_place", "nome": "Inverter referências (anterior, atual, proximo) em O(1) de espaço sem perder nós" },
+    { "id": "mesclagem_listas_ordenadas", "nome": "Reconectar duas listas ordenadas preservando nós originais" },
+    { "id": "ponteiro_lento_e_rapido", "nome": "Encontrar meio da lista e detectar ciclos (algoritmo da tartaruga e lebre de Floyd)" },
+    { "id": "janela_entre_dois_ponteiros_lista", "nome": "Manter distância fixa n entre dois ponteiros para remover n-ésimo nó do fim em uma passagem" }
+  ],
+  "casos_extremos_obrigatorios": [
+    "lista_vazia",
+    "unico_no",
+    "dois_nos",
+    "remocao_da_cabeca",
+    "remocao_da_cauda",
+    "lista_com_ciclo_e_sem_ciclo",
+    "comprimento_par_e_impar"
+  ],
+  "bosses_leetcode": [
+    {
+      "numero": 206,
+      "titulo": "Reverse Linked List",
+      "dificuldade": "Easy",
+      "competencias_exigidas": ["percurso_nos_e_nulo", "inversao_ponteiros_in_place"]
+    },
+    {
+      "numero": 21,
+      "titulo": "Merge Two Sorted Lists",
+      "dificuldade": "Easy",
+      "competencias_exigidas": ["no_sentinela_dummy", "mesclagem_listas_ordenadas"]
+    },
+    {
+      "numero": 141,
+      "titulo": "Linked List Cycle",
+      "dificuldade": "Easy",
+      "competencias_exigidas": ["percurso_nos_e_nulo", "ponteiro_lento_e_rapido"]
+    },
+    {
+      "numero": 19,
+      "titulo": "Remove Nth Node From End of List",
+      "dificuldade": "Medium",
+      "competencias_exigidas": ["no_sentinela_dummy", "janela_entre_dois_ponteiros_lista"]
+    }
+  ],
+  "sugestoes_vida_real": [
+    "Implementar um cache LRU simplificado combinando mapa + lista duplamente encadeada (ou OrderedDict/LinkedHashMap)",
+    "Gerenciar uma playlist circular com próximo/anterior e remoção segura do item atual",
+    "Comparar estruturas encadeadas vs contíguas da biblioteca padrão em cenários de inserção no início/meio"
+  ]
+}

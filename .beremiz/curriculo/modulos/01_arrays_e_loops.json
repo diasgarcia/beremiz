@@ -1,0 +1,70 @@
+{
+  "id": "01_arrays_e_loops",
+  "numero": 1,
+  "slug": "arrays-e-loops",
+  "nome": "Arrays e loops",
+  "enigma_abertura": "O enigma da caravana em fila: antes de criar atalhos, é preciso saber caminhar por cada posição sem perder a conta nem sair da estrada.",
+  "pre_requisitos": [],
+  "restricoes_abstratas": [
+    "sem_metodos_prontos_colecao",
+    "sem_ordenacao_pronta",
+    "sem_hash_antes_modulo_3",
+    "sem_regex",
+    "sem_bibliotecas_externas"
+  ],
+  "competencias": [
+    { "id": "acumulacao_linear", "nome": "Acumular valores (soma/produto) em um único laço com elemento neutro correto" },
+    { "id": "contagem_condicional", "nome": "Contar elementos que atendem a uma condição" },
+    { "id": "extremos_max_min", "nome": "Encontrar maior e menor valor sem assumir zero como inicial (suportando negativos)" },
+    { "id": "busca_linear_existencia", "nome": "Verificar existência de um alvo com retorno antecipado (early return)" },
+    { "id": "busca_linear_indice", "nome": "Encontrar primeira e última posição de um alvo retornando sentinela quando ausente" },
+    { "id": "construcao_novo_array", "nome": "Construir novo array transformado ou invertido sem mutar a entrada" },
+    { "id": "comparacao_vizinhos", "nome": "Comparar elementos adjacentes controlando limites (evitando off-by-one)" },
+    { "id": "sequencia_consecutiva", "nome": "Rastrear maior sequência consecutiva resetando contador quando a condição quebra" },
+    { "id": "soma_prefixo", "nome": "Construir soma acumulada (prefix sum) e usar soma esquerda vs direita" },
+    { "id": "pares_forca_bruta", "nome": "Percorrer pares (i < j) com loops aninhados e compreender o custo O(n²)" },
+    { "id": "matriz_2d_basica", "nome": "Percorrer matrizes 2D acumulando linhas e colunas" }
+  ],
+  "casos_extremos_obrigatorios": [
+    "array_vazio",
+    "unico_elemento",
+    "todos_negativos",
+    "todos_zeros",
+    "todos_iguais",
+    "alvo_no_inicio",
+    "alvo_no_fim",
+    "alvo_ausente",
+    "valores_grandes"
+  ],
+  "bosses_leetcode": [
+    {
+      "numero": 1480,
+      "titulo": "Running Sum of 1d Array",
+      "dificuldade": "Easy",
+      "competencias_exigidas": ["acumulacao_linear", "construcao_novo_array", "soma_prefixo"]
+    },
+    {
+      "numero": 1672,
+      "titulo": "Richest Customer Wealth",
+      "dificuldade": "Easy",
+      "competencias_exigidas": ["acumulacao_linear", "extremos_max_min", "matriz_2d_basica"]
+    },
+    {
+      "numero": 485,
+      "titulo": "Max Consecutive Ones",
+      "dificuldade": "Easy",
+      "competencias_exigidas": ["contagem_condicional", "extremos_max_min", "sequencia_consecutiva"]
+    },
+    {
+      "numero": 724,
+      "titulo": "Find Pivot Index",
+      "dificuldade": "Easy",
+      "competencias_exigidas": ["acumulacao_linear", "soma_prefixo", "busca_linear_indice"]
+    }
+  ],
+  "sugestoes_vida_real": [
+    "Consolidar valor total e descontos de um carrinho de compras usando pipelines idiomáticos da stdlib (map/filter/reduce, Stream, comprehensions ou <algorithm>)",
+    "Filtrar e resumir transações financeiras mensais (receitas, despesas, maior lançamento)",
+    "Calcular métricas de SLA (latência máxima, média e percentual acima do limite) em um lote de logs"
+  ]
+}

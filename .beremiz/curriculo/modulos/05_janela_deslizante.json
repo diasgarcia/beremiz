@@ -1,0 +1,59 @@
+{
+  "id": "05_janela_deslizante",
+  "numero": 5,
+  "slug": "janela-deslizante",
+  "nome": "Janela deslizante",
+  "enigma_abertura": "O enigma da moldura móvel: em vez de recalcular toda uma faixa do zero a cada passo, basta somar quem entra pela direita e subtrair quem sai pela esquerda.",
+  "pre_requisitos": ["01_arrays_e_loops", "02_strings", "03_hashmap_e_hashset", "04_dois_ponteiros"],
+  "restricoes_abstratas": [
+    "sem_bibliotecas_externas"
+  ],
+  "competencias": [
+    { "id": "janela_tamanho_fixo", "nome": "Manter soma/métrica de janela fixa de tamanho k em O(n) removendo o elemento que sai" },
+    { "id": "janela_variavel_encolhimento", "nome": "Expandir borda direita e encolher borda esquerda (while) até restaurar invariante" },
+    { "id": "janela_sem_duplicados", "nome": "Manter unicidade dentro da janela com HashSet ou mapa de última posição" },
+    { "id": "janela_menor_comprimento_alvo", "nome": "Minimizar tamanho da janela que atinge soma/condição alvo" },
+    { "id": "janela_frequencia_e_substituicoes", "nome": "Controlar janela com mapa de frequências e orçamento de k violações/substituições" },
+    { "id": "janela_anagrama_ou_cobertura", "nome": "Comparar contagem de caracteres exigidos vs atendidos em O(1) por passo" }
+  ],
+  "casos_extremos_obrigatorios": [
+    "entrada_vazia",
+    "k_maior_que_tamanho",
+    "k_igual_a_1_ou_n",
+    "todos_caracteres_iguais",
+    "todos_caracteres_unicos",
+    "nenhuma_janela_valida",
+    "resposta_encostada_no_final"
+  ],
+  "bosses_leetcode": [
+    {
+      "numero": 121,
+      "titulo": "Best Time to Buy and Sell Stock",
+      "dificuldade": "Easy",
+      "competencias_exigidas": ["janela_variavel_encolhimento"]
+    },
+    {
+      "numero": 209,
+      "titulo": "Minimum Size Subarray Sum",
+      "dificuldade": "Medium",
+      "competencias_exigidas": ["janela_variavel_encolhimento", "janela_menor_comprimento_alvo"]
+    },
+    {
+      "numero": 3,
+      "titulo": "Longest Substring Without Repeating Characters",
+      "dificuldade": "Medium",
+      "competencias_exigidas": ["janela_variavel_encolhimento", "janela_sem_duplicados"]
+    },
+    {
+      "numero": 424,
+      "titulo": "Longest Repeating Character Replacement",
+      "dificuldade": "Medium",
+      "competencias_exigidas": ["janela_variavel_encolhimento", "janela_frequencia_e_substituicoes"]
+    }
+  ],
+  "sugestoes_vida_real": [
+    "Calcular média móvel de 7 dias sobre séries temporais de vendas ou métricas de CPU",
+    "Implementar rate limiter de janela deslizante por usuário em requisições de API",
+    "Detectar janela de maior pico de erros em um stream de eventos com timestamp"
+  ]
+}

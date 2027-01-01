@@ -1,0 +1,59 @@
+{
+  "id": "11_grafos",
+  "numero": 11,
+  "slug": "grafos",
+  "nome": "Grafos",
+  "enigma_abertura": "O enigma das pontes e cidades conectadas: quando os caminhos podem formar ciclos, marcar onde você já pisou é a diferença entre achar a saída e caminhar em círculos para sempre.",
+  "pre_requisitos": ["03_hashmap_e_hashset", "06_pilha_e_fila", "08_recursao_e_backtracking", "10_arvores"],
+  "restricoes_abstratas": [
+    "sem_bibliotecas_externas"
+  ],
+  "competencias": [
+    { "id": "representacao_lista_adjacencia", "nome": "Construir lista de adjacência (direcionada e não-direcionada) a partir de lista de arestas" },
+    { "id": "dfs_bfs_com_visitados", "nome": "Executar DFS e BFS marcando visitados no momento correto para evitar ciclos e duplicatas na fila" },
+    { "id": "componentes_conexos_e_grids", "nome": "Modelar matriz 2D como grafo implícito (4 direções) para contar componentes conexos / ilhas" },
+    { "id": "menor_caminho_nao_ponderado_bfs", "nome": "Usar BFS (inclusive multi-origem) para calcular distância mínima em grafos sem peso" },
+    { "id": "clonagem_grafo_mapa_nos", "nome": "Clonar estrutura com ciclos usando mapa de nó original -> cópia" },
+    { "id": "deteccao_ciclo_e_ordenacao_topologica", "nome": "Detectar ciclos em grafos direcionados (3 estados ou algoritmo de Kahn / grau de entrada)" }
+  ],
+  "casos_extremos_obrigatorios": [
+    "grafo_vazio_ou_sem_arestas",
+    "vertice_isolado",
+    "componentes_desconexos",
+    "auto_laco_e_ciclo_simples",
+    "grid_1x1_e_grid_tudo_agua_ou_terra",
+    "destino_inalcancavel",
+    "dependencia_circular"
+  ],
+  "bosses_leetcode": [
+    {
+      "numero": 200,
+      "titulo": "Number of Islands",
+      "dificuldade": "Medium",
+      "competencias_exigidas": ["dfs_bfs_com_visitados", "componentes_conexos_e_grids"]
+    },
+    {
+      "numero": 133,
+      "titulo": "Clone Graph",
+      "dificuldade": "Medium",
+      "competencias_exigidas": ["dfs_bfs_com_visitados", "clonagem_grafo_mapa_nos"]
+    },
+    {
+      "numero": 994,
+      "titulo": "Rotting Oranges",
+      "dificuldade": "Medium",
+      "competencias_exigidas": ["componentes_conexos_e_grids", "menor_caminho_nao_ponderado_bfs"]
+    },
+    {
+      "numero": 207,
+      "titulo": "Course Schedule",
+      "dificuldade": "Medium",
+      "competencias_exigidas": ["representacao_lista_adjacencia", "deteccao_ciclo_e_ordenacao_topologica"]
+    }
+  ],
+  "sugestoes_vida_real": [
+    "Resolver ordem de execução de tarefas/pacotes com dependências (mini-build system / package manager) detectando ciclos",
+    "Encontrar menor número de conexões entre dois usuários ou rotas entre serviços de microserviços",
+    "Detectar impacto em cascata quando um serviço cai em um mapa de dependências"
+  ]
+}

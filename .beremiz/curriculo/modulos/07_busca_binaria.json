@@ -1,0 +1,67 @@
+{
+  "id": "07_busca_binaria",
+  "numero": 7,
+  "slug": "busca-binaria",
+  "nome": "Busca binária",
+  "enigma_abertura": "O enigma das metades descartadas: se cada pergunta elimina metade das possibilidades, um milhão de opções se resolve em apenas vinte passos.",
+  "pre_requisitos": ["01_arrays_e_loops", "04_dois_ponteiros"],
+  "restricoes_abstratas": [
+    "sem_busca_binaria_pronta_da_stdlib",
+    "sem_bibliotecas_externas"
+  ],
+  "competencias": [
+    { "id": "busca_exata_intervalo_fechado", "nome": "Implementar busca binária exata com [esq, dir], cálculo seguro do meio e condição de parada sem loop infinito" },
+    { "id": "limite_esquerdo_lower_bound", "nome": "Encontrar primeira posição onde valor >= alvo (lower bound / ponto de inserção)" },
+    { "id": "limite_direito_upper_bound", "nome": "Encontrar última ocorrência ou fronteira direita em arrays com duplicados" },
+    { "id": "busca_em_matriz_ordenada", "nome": "Mapear índice 1D para coordenadas 2D em matriz ordenada" },
+    { "id": "busca_em_array_rotacionado", "nome": "Identificar qual metade está ordenada em array rotacionado para decidir o descarte" },
+    { "id": "busca_no_espaco_de_respostas", "nome": "Aplicar busca binária sobre uma função monotônica de viabilidade (binary search on answer)" }
+  ],
+  "casos_extremos_obrigatorios": [
+    "array_vazio",
+    "unico_elemento_encontrado_e_ausente",
+    "dois_elementos",
+    "alvo_menor_que_todos",
+    "alvo_maior_que_todos",
+    "todos_elementos_iguais",
+    "alvo_na_primeira_e_ultima_posicao",
+    "limites_grandes_risco_overflow"
+  ],
+  "bosses_leetcode": [
+    {
+      "numero": 704,
+      "titulo": "Binary Search",
+      "dificuldade": "Easy",
+      "competencias_exigidas": ["busca_exata_intervalo_fechado"]
+    },
+    {
+      "numero": 35,
+      "titulo": "Search Insert Position",
+      "dificuldade": "Easy",
+      "competencias_exigidas": ["busca_exata_intervalo_fechado", "limite_esquerdo_lower_bound"]
+    },
+    {
+      "numero": 34,
+      "titulo": "Find First and Last Position of Element in Sorted Array",
+      "dificuldade": "Medium",
+      "competencias_exigidas": ["limite_esquerdo_lower_bound", "limite_direito_upper_bound"]
+    },
+    {
+      "numero": 33,
+      "titulo": "Search in Rotated Sorted Array",
+      "dificuldade": "Medium",
+      "competencias_exigidas": ["busca_exata_intervalo_fechado", "busca_em_array_rotacionado"]
+    },
+    {
+      "numero": 875,
+      "titulo": "Koko Eating Bananas",
+      "dificuldade": "Medium",
+      "competencias_exigidas": ["limite_esquerdo_lower_bound", "busca_no_espaco_de_respostas"]
+    }
+  ],
+  "sugestoes_vida_real": [
+    "Usar busca binária da biblioteca padrão (bisect, std::lower_bound, Arrays.binarySearch) para consultar faixas de preços ou tabelas de impostos",
+    "Implementar um 'git bisect' simplificado para achar o primeiro commit que quebrou uma suíte de testes",
+    "Encontrar o primeiro evento de log após um timestamp específico em um arquivo ordenado"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "java",
+  "nome": "Java (JDK 17+)",
+  "tier": "oficial",
+  "extensoes": [".java"],
+  "gramatica_ccn": "java",
+  "doctor": {
+    "comando": "javac",
+    "args": ["-version"],
+    "dica_instalacao": "Instale o JDK 17+ (Adoptium Temurin ou Oracle JDK) e certifique-se de que 'java' e 'javac' estão no PATH."
+  },
+  "check": {
+    "comando": "javac",
+    "args": ["-encoding", "UTF-8", "-d", "{trilha_dir}/target/classes", "-sourcepath", "{trilha_dir}/src/main/java{path_sep}{trilha_dir}/src/test/java", "{file}"],
+    "criar_dirs": ["{trilha_dir}/target/classes"]
+  },
+  "run": {
+    "comando": "java",
+    "args": ["-Dfile.encoding=UTF-8", "-cp", "{trilha_dir}/target/classes", "{java_class}"]
+  },
+  "timeout_segundos": 20,
+  "convencoes": {
+    "arquivo_exercicio": "Exercicio{NN}.java",
+    "arquivo_vida_real": "Pratica{NN}.java",
+    "arquivo_teste": "Exercicio{NN}Test.java",
+    "arquivo_teste_vida_real": "Pratica{NN}Test.java",
+    "estilo_comentario": "javadoc_texto_simples"
+  },
+  "restricoes_ast": {
+    "sem_metodos_prontos_colecao": ["stream", "parallelStream", "Collectors", "Arrays"],
+    "sem_ordenacao_pronta": ["sort"],
+    "sem_hash_antes_modulo_3": ["HashMap", "HashSet", "LinkedHashMap", "TreeMap", "TreeSet"],
+    "sem_regex": ["Pattern", "Matcher", "matches", "replaceAll"],
+    "sem_busca_binaria_pronta_da_stdlib": ["binarySearch"]
+  },
+  "ccn_heuristico": {
+    "comentario_linha": "//",
+    "comentario_bloco_inicio": "/*",
+    "comentario_bloco_fim": "*/",
+    "palavras_decisao": ["if", "for", "while", "case", "catch"]
+  }
+}
